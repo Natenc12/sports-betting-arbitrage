@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An offline study of 12 MLB price gaps, with a millisecond replay and a record of what the feed actually reported.">
+<title>The second price · MLB market data</title>
+<style>
+:root {
+  color-scheme:light; --paper:#f8f8f3; --white:#fff; --ink:#112e30; --deep:#093c3d;
+  --quiet:#4a6462; --rule:#cbd6d0; --shade:#e9eee9; --mint:#bce8cf; --green:#066b60;
+  --red:#ae421a; --peach:#ffe7d4; --blue:#104d73;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased }
+main,nav,footer { width:min(1110px,92%); margin:auto }
+a { color:inherit; text-underline-offset:.22em; text-decoration-thickness:1px }
+a:hover { color:var(--green) }
+button,input,select { color:inherit; font:inherit; cursor:pointer; accent-color:var(--green) }
+button { border:1px solid var(--rule); background:none; border-radius:5px; padding:.54em .82em }
+button:hover { background:var(--shade) }
+button[aria-pressed=true] { background:var(--deep); border-color:var(--deep); color:white }
+:focus-visible { outline:3px solid #1875b5; outline-offset:4px }
+.skip { position:absolute; top:-8em; padding:10px; background:white; z-index:10 }
+.skip:focus { top:0 }
+nav,nav div,.row,.tabs,.caseTitle { display:flex; align-items:center; gap:20px; justify-content:space-between }
+nav { border-bottom:1px solid var(--rule); height:70px; font-size:14px }
+nav .mark { display:flex; align-items:center; gap:10px; font-weight:650; text-decoration:none }
+nav div a { text-decoration:none; color:var(--quiet) }
+.kicker,.label,.tag { text-transform:uppercase; letter-spacing:.105em; font:600 12px/1.45 var(--mono); color:var(--green) }
+.label { color:var(--quiet); font-weight:500; font-size:11px }
+#caseKey { text-transform:none; letter-spacing:.04em; font-size:13px }
+p,h1,h2,h3,figure { margin:0 }
+h1,h2 { font:400 clamp(38px,4.3vw,58px)/1.08 var(--serif); letter-spacing:-.038em; text-wrap:balance }
+h1 { font-size:clamp(51px,7.3vw,99px); margin:12px 0 18px }
+h2 { margin:11px 0 16px }
+h3 { font-size:19px; line-height:1.35; letter-spacing:-.02em }
+header { padding:56px 0 41px }
+header .lede { font-size:clamp(19px,2.1vw,25px); line-height:1.44; max-width:840px; color:#2b4645; letter-spacing:-.014em; text-wrap:pretty }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:5%; border-block:1px solid var(--rule); padding:24px 0 27px; margin:36px 0 19px }
+.num { display:flex; align-items:baseline; gap:.15em; font:400 clamp(42px,5vw,66px)/1.06 var(--serif); color:var(--deep); letter-spacing:-.04em }
+.num span { font:400 22px/1.2 var(--serif); color:var(--quiet);letter-spacing:0 }
+.strip { display:grid; grid-template-columns:repeat(12,1fr); gap:4px; height:7px; margin:15px 0 }
+.strip i { background:#d8dfdb; border-radius:2px }
+.strip i.on { background:var(--green) }
+.stat p,.small { color:var(--quiet); font-size:15px }
+.stat b { display:block; font-size:17px; margin-bottom:3px }
+.context { color:var(--quiet); font-size:15px; margin-bottom:8px }
+section { padding:50px 0 58px; border-top:1px solid var(--rule); scroll-margin-top:12px }
+section>p { max-width:785px; font-size:18px; color:#36504f; line-height:1.55; text-wrap:pretty }
+#example { padding-top:30px; border:0 }
+.box { margin-top:28px; border:1px solid var(--rule); background:white; border-radius:12px; overflow:hidden }
+.demo { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr) }
+.plot { padding:26px 30px 24px; min-width:0 }
+.plot .row { align-items:baseline; flex-wrap:wrap; gap:5px }
+.plot svg { display:block; width:100%; overflow:visible; margin:10px 0 0; cursor:crosshair; touch-action:pan-y; user-select:none }
+.plot svg text { font:14px var(--mono); fill:var(--quiet) }
+.plot svg .mark { fill:var(--green); font-weight:600 }
+.range { display:flex; align-items:center; gap:18px; margin:4px 0 16px }
+input[type=range] { flex:1; min-width:0; height:26px }
+output,td,th,.numbers,.nums { font-variant-numeric:tabular-nums }
+output { font:600 15px var(--mono); min-width:76px; text-align:right }
+.moments,.controls { display:flex; gap:6px; flex-wrap:wrap; font-size:14px }
+.moments button { flex:1 1 auto; white-space:nowrap; padding:7px 9px }
+.story { background:var(--deep); color:white; padding:30px 28px; display:flex; flex-direction:column; justify-content:center }
+.story .label,.story p { color:#d1e8df }
+#margin { display:block; color:var(--mint); font:400 clamp(40px,4.8vw,66px)/1.15 var(--serif); letter-spacing:-.025em; margin:6px 0 }
+#storyHeadline { margin:26px 0 9px; font:400 25px/1.23 var(--serif); min-height:2.46em }
+.story p { font-size:15px; min-height:6.05em }
+.story .cover { font-size:14px; color:#d1e8df }
+.note { margin-top:13px; font-size:14px; color:var(--quiet); line-height:1.55 }
+details { margin-top:20px; border-top:1px solid var(--rule) }
+summary { display:list-item; font-weight:600; padding:16px 0 6px; cursor:pointer; color:var(--green) }
+details p { margin:9px 0; max-width:780px }
+details code,footer code { font-size:.91em; font-family:var(--mono); overflow-wrap:anywhere }
+.tabs { margin-top:32px; flex-wrap:wrap; gap:12px; align-items:start }
+.tabs .label { display:block; margin-bottom:9px }
+.controls { font-variant-numeric:tabular-nums }
+.controls button { padding:7px 11px; white-space:nowrap; font-size:14px }
+.totals { display:grid; grid-template-columns:repeat(4,1fr); background:var(--shade); gap:12px; padding:22px 24px; margin-top:24px; border-radius:8px }
+.totals b { font-size:28px; font-weight:550; letter-spacing:-.035em; line-height:1.3; display:block }
+.totals small { color:var(--quiet); font-size:14px }
+#interpret { line-height:1.5; margin-top:14px; font-size:15px; min-height:3em; max-width:none }
+.tablebox { margin-top:6px; overflow:auto; scrollbar-color:var(--rule) var(--paper) }
+table { font-variant-numeric:tabular-nums; width:100%; border-collapse:collapse; font-size:14px; white-space:nowrap }
+th,td { border-bottom:1px solid var(--rule); text-align:right; padding:11px 10px }
+th { color:var(--quiet); font-size:13px; font-weight:550; line-height:1.3 }
+th:first-child,td:first-child { text-align:left; padding-left:2px }
+tr.highlight { background:#e0efe7 }
+tr:hover td { background:#e8eee8 }
+#comparison th { white-space:normal }
+#comparison th[scope=row] { font-size:14px; color:var(--ink) }
+#comparison tr > :nth-child(3) { background:#e0efe7; font-weight:600 }
+.narrowHint { display:none }
+td a { color:var(--green); font-weight:600 }
+td .venue { color:var(--quiet); font-size:12px; display:block }
+td .stamp { color:var(--quiet); font-family:var(--mono); font-size:12px }
+td.bad,.loss { color:var(--red); font-weight:600 }
+.win { color:var(--green); font-weight:600 }
+details table { font-size:13px; width:100% }
+.badge { display:inline-block; font-size:13px; line-height:1.5 }
+.badge.warn { color:#9a411e }
+.caseInfo { padding:20px 23px; border-left:4px solid var(--green); background:#e8efe9; margin:20px 0 0; scroll-margin-top:15px }
+.caseTitle { flex-wrap:wrap; gap:8px; margin:5px 0 10px }
+.caseTitle a { color:var(--green); font-size:14px }
+.caseInfo p { font-size:15px; margin-top:6px }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:36px }
+.grid h3 { margin-bottom:9px }
+.grid p { color:var(--quiet); font-size:15px; min-height:46px }
+.bars { margin:22px 0 }
+.bar { display:grid; grid-template-columns:80px 1fr 36px; align-items:center; font-size:15px; gap:15px; margin:18px 0; font-variant-numeric:tabular-nums }
+.bar .slot { background:#e2e9e3; height:14px; border-radius:3px; overflow:hidden }
+.bar i { display:block; height:100%; background:#558981 }
+.bar strong { text-align:right }
+.bar.active i { background:var(--deep) }
+.bar.active { font-weight:650 }
+.checks { margin-top:18px; display:flex; flex-direction:column; gap:12px; font-size:16px }
+.checks p { max-width:880px }
+#limits { display:grid; grid-template-columns:1fr 1.4fr; column-gap:7%; padding-bottom:36px }
+#limits p { margin:0 0 15px; color:#36504f }
+footer { border-top:1px solid var(--rule); padding:22px 0 38px; font-size:14px; color:var(--quiet); display:flex; gap:24px; justify-content:space-between }
+footer p { max-width:800px }
+.sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+@media(max-width:860px) {
+  .demo,#limits { grid-template-columns:1fr }
+  .story { padding:21px 25px; display:grid; grid-template-columns:1fr 1.9fr; gap:22px; align-items:center }
+  .story #storyHeadline,.story p { margin:0; min-height:0 }
+  .story #storyHeadline { margin:0 0 6px }
+  .stats { gap:4% } .stat b { font-size:16px }
+  .grid { gap:30px }
+  .bar { gap:8px }
+}
+@media(max-width:680px) {
+  nav { height:58px; font-size:13px }
+  nav div { gap:13px } nav div a:last-child { display:none }
+  header { padding:35px 0 10px }
+  h1 { font-size:clamp(46px,11.6vw,73px); margin-top:10px; margin-bottom:13px }
+  .kicker { font-size:11px }
+  .stats { grid-template-columns:1fr; gap:17px; margin:23px 0 15px; padding:20px 0 }
+  .stat { display:grid; grid-template-columns:75px auto; align-items:center; gap:0 14px }
+  .stat .num { font-size:38px; grid-row:1 / 3 }
+  .num span { font-size:17px }
+  .stat b { font-size:15px; margin-bottom:0 } .stat p { font-size:14px }
+  .strip { margin:8px 0 0; height:5px; grid-column:2; grid-row:2 }
+  .context { font-size:14px }
+  section { padding:35px 0 }
+  section>p { font-size:16px }
+  .demo,.story,.grid { grid-template-columns:1fr }
+  .story { gap:11px; padding:21px 18px }
+  .story #storyHeadline { font-size:22px }
+  .plot { padding:17px 13px }
+  .plot svg text { font-size:19px }
+  .moments { gap:4px } .moments button { font-size:13px; padding:8px 5px }
+  .caseInfo { padding:15px 13px }
+  .totals { grid-template-columns:1fr 1fr; padding:17px 14px }
+  .totals b { font-size:24px } .totals small { font-size:13px }
+  .tabs { margin-top:22px; gap:20px }
+  .grid p { min-height:0 } .grid { gap:10px }
+  .tablebox { margin-top:16px }
+  .detailCol { display:none }
+  #cases td,#cases th { padding:10px 4px; font-size:13px }
+  #cases th:first-child { padding-left:1px }
+  #comparison th,#comparison td { padding:9px 4px }
+  #comparison th,#comparison th[scope=row] { font-size:12px }
+  #comparison th:first-child { padding-left:1px }
+  .narrowHint { display:inline }
+  #interpret { min-height:0 }
+  .bar { grid-template-columns:88px 1fr 28px }
+  footer { flex-wrap:wrap }
+}
+@media print {
+  body { background:white; font-size:11pt }
+  nav,button,input,.skip { display:none!important }
+  header,section { padding:20px 0 }
+  h1 { font-size:50pt } h2 { font-size:26pt }
+  .stats,.demo,.grid,.totals,figure,.caseInfo,tr { break-inside:avoid }
+  .story { background:white; color:var(--ink); border:1px solid var(--rule) }
+  .story * { color:var(--ink)!important }
+  .tablebox { overflow:visible } table,td,th { font-size:9pt; padding:4px }
+  .detailCol { display:none }
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to study</a>
+<nav aria-label="Study sections">
+  <a class="mark" href="#main">
+    <svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true">
+      <rect width="28" height="28" rx="7" fill="#093c3d"/>
+      <path d="M5 8h4v12h5v-7h5V8h4" stroke="#bce8cf" fill="none" stroke-width="2.4"/>
+    </svg>
+    Market data study
+  </a>
+  <div><a href="#example">Replay</a><a href="#explore">All cases</a><a href="#checks">Checks</a></div>
+</nav>
+<noscript>This offline study needs JavaScript for the replay. The README and CSV tables contain the main results.</noscript>
+<main id="main">
+  <header>
+    <div class="kicker">Baseball odds &nbsp; / &nbsp; June–August 2026</div>
+    <h1>The second price</h1>
+    <p class="lede">An apparent profit depends on getting two bets accepted. Five seconds after an alert, how often did the feed actually report both prices again?</p>
+    <p class="note">The clock starts the first time two sportsbooks show opposing prices that cover assumed costs and a third offers a break-even backup. Each game ID gets one alert.</p>
+    <div class="stats" aria-label="Five seconds after the 12 alerts">
+      <div class="stat"><div class="num">12<span>/ 12</span></div><div class="strip" aria-hidden="true"></div>
+        <div><b>Still at the original prices</b><p>Or better, using each side’s last record.</p></div></div>
+      <div class="stat"><div class="num">11<span>/ 12</span></div><div class="strip" aria-hidden="true"></div>
+        <div><b>No recorded interruption</b><p>One price got worse and came back.</p></div></div>
+      <div class="stat"><div class="num">0<span>/ 12</span></div><div class="strip" aria-hidden="true"></div>
+        <div><b>Both sides reported again</b><p>At those prices on current boards.</p></div></div>
+    </div>
+    <p class="context"><b>22 of 24 selected prices had no new message in five seconds.</b> The archive records prices. It cannot tell us whether either bet would have been accepted.</p>
+  </header>
+
+  <section id="example">
+    <div class="kicker">01 &nbsp; / &nbsp; Cincinnati at Seattle &nbsp; · &nbsp; July 22</div>
+    <h2>What a one-second snapshot hides</h2>
+    <p>Suppose the first bet goes through at DraftKings. How much would be left after buying the opposite side? The replay moves to a backup when a quote gets too old. Advance the clock to see why the margin changes.</p>
+    <div class="box demo">
+      <div class="plot">
+        <div class="row"><h3>Simulated margin</h3><span class="label">$100 at entry &nbsp; · &nbsp; USD</span></div>
+        <figure>
+          <svg id="chart" viewBox="0 0 620 232" role="img" aria-labelledby="chartTitle chartDescription">
+            <title id="chartTitle">Simulated margin during the first second</title>
+            <desc id="chartDescription">The opening margin of $1.92 falls to $0.21 at 86 milliseconds, climbs to $1.25 at 276 and recovers at 674.</desc>
+            <g id="plotContent"></g>
+            <line id="cursor" stroke="#b44518" stroke-width="2" stroke-dasharray="3,3" y1="14" y2="190"/>
+            <circle id="point" r="6" fill="#b44518" stroke="white" stroke-width="2"/>
+          </svg>
+          <div class="range">
+            <label for="time" class="sr">Elapsed milliseconds</label>
+            <input type="range" id="time" min="0" max="1000" step="1" value="86">
+            <output for="time" id="clock">86 ms</output>
+          </div>
+          <div class="moments" id="moments" role="group" aria-label="Jump to a message or expiry"></div>
+        </figure>
+      </div>
+      <aside class="story" aria-live="polite" aria-atomic="true">
+        <div><div class="label">After cost allowance</div><span id="margin"></span><div class="cover" id="cover"></div></div>
+        <div><h3 id="storyHeadline"></h3><p id="storyText"></p></div>
+      </aside>
+    </div>
+    <p class="note">Each sportsbook needs prices for both outcomes no more than 60 seconds old. A missing companion price can disqualify an otherwise attractive offer. Expiry here is a rule of the simulation.</p>
+    <details>
+      <summary>Check the math and the two clocks</summary>
+      <p>The alert was recorded at <b>00:35:37.203 UTC on July 22</b>. Cincinnati +1.5 at decimal odds of 1.73529412 cost $59.03. Seattle −1.5 at 2.50 cost $40.97. With equal payouts, the winning bet would return $102.43 either way. Deducting $100 and a hypothetical $0.51 cost leaves $1.92.</p>
+      <p>At the alert, FanDuel’s Seattle price was 59,908 ms old. The opposite price on the same board was 59,915 ms old. At +86 ms that companion exceeded 60,000 ms. The replacement at bet365 cost $42.68. FanDuel reported Seattle at +273 ms and the other side at +276 ms. Seattle returned to 2.50 at +674 ms.</p>
+      <p>Dollar figures are rounded for display. The calculation holds the first stake and payout fixed while repricing the second side. Times are offsets between recorded messages. They cannot measure an order’s travel time.</p>
+    </details>
+  </section>
+
+  <section id="explore">
+    <div class="kicker">02 &nbsp; / &nbsp; The full set of alerts</div>
+    <h2>Follow all twelve pairs</h2>
+    <p>Assume the first bet succeeds. At each checkpoint, take the best eligible price for the other side at a different book. If none qualifies, the first stake is shown separately.</p>
+    <div class="tabs">
+      <div><span class="label">Delay after alert</span><div class="controls" id="delays" role="group" aria-label="Delay after alert"></div></div>
+      <div><span class="label">Cost per dollar returned</span><div class="controls" id="charges" role="group" aria-label="Cost allowance per dollar">
+        <button type="button" data-fee="net" aria-pressed="true">½ cent</button>
+        <button type="button" data-fee="net_full" aria-pressed="false">1 cent</button>
+      </div></div>
+    </div>
+    <p class="note">The cost switch keeps the same 12 alerts and order of bets. At 1 cent, 10 original pairs still cover costs at entry. Only three of their original backups break even or better.</p>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="totals">
+        <div><b id="count"></b><small>Pairs with a cover</small></div>
+        <div><b id="gain"></b><small>Priced margin only</small></div>
+        <div><b id="exposed"></b><small>First stakes exposed</small></div>
+        <div><b id="down"></b><small>If exposed stakes lose</small></div>
+      </div>
+      <p id="interpret"></p>
+    </div>
+    <div class="tablebox">
+      <table id="cases">
+        <caption class="sr">Original sides and repriced covers at the selected delay</caption>
+        <thead><tr><th scope="col">Matchup</th><th scope="col" class="detailCol">First price<br>last record</th><th scope="col" class="detailCol">Second price<br>last record</th><th scope="col">Original<br>limits</th><th scope="col">Best<br>cover</th><th scope="col">Margin</th></tr></thead>
+        <tbody id="casesBody"></tbody>
+      </table>
+    </div>
+    <p class="note">Select any matchup for its evidence. “Held” ignores age. “Back” means a price returned to its limit after a worse or invalid record. “Off” means at least one limit no longer holds. The cover can be a different book.</p>
+    <div class="caseInfo" id="ticket" tabindex="-1">
+      <span class="label" id="caseKey"></span>
+      <div class="caseTitle"><h3 id="caseName"></h3><a href="#cases">Back to table ↑</a></div>
+      <div id="caseDetails"></div>
+      <details id="ledger">
+        <summary>Every change affecting this replay</summary>
+        <p class="small">Offsets start at the alert. A negative value in the last-report columns means the record predates the alert. Changes include clock expiries. All rows use the selected cost allowance.<span class="narrowHint"> Scroll across the table to see each cover and margin.</span></p>
+        <div class="tablebox" role="region" aria-label="Change ledger, in milliseconds" tabindex="0">
+          <table><thead><tr><th scope="col">Start</th><th scope="col">First report</th><th scope="col">Second report</th><th scope="col">Both current<br>at limits</th><th scope="col">Cover</th><th scope="col">Margin</th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="checks">
+    <div class="kicker">03 &nbsp; / &nbsp; Robustness</div>
+    <h2>Where the sample comes from</h2>
+    <p>Out of 565 archive game IDs, 100 had a start-time change and 38 more had no screened rows. Across the remaining 427 IDs there were <strong>14,307,483 messages</strong>. Without a backup, 102 IDs qualified. A separate search requiring one yielded 12.</p>
+    <div class="tablebox" tabindex="0" role="region" aria-label="Three different entry rules at five seconds">
+      <table id="comparison"><caption class="sr">Five seconds after each rule first qualifies</caption>
+      <thead><tr><th scope="col">At 5 seconds</th><th scope="col">Pair only</th><th scope="col">Backup</th><th scope="col">Backup by change</th></tr></thead>
+      <tbody id="ruleRows"></tbody></table>
+    </div>
+    <p class="note">Each column starts at its own first alert per ID. “Pair only” drops the backup requirement. “Backup” is the main study. “Backup by change” still requires a backup, but an identical repeat no longer resets a price’s age.</p>
+    <p class="note">“Current” requires both boards to qualify at the original limits. “Refreshed” also requires a new record on each selected side.</p>
+    <div class="grid">
+      <div><h3>Change the age limit</h3>
+        <p>Maximum age for each side of every required board. Each row is a separate search with a backup.</p>
+        <div class="bars" id="ages"></div>
+        <p>Seven of the 12 primary alerts came later than the first qualifying pair without a backup. In two cases neither selected side reported at the instant the alert fired.</p>
+      </div>
+      <div><h3>Remove one sportsbook</h3>
+        <p>Number of qualifying IDs after a full rescan with one book excluded. All seven together yielded 12.</p>
+        <div id="omissions"></div>
+        <p class="note">All 236,968 priced BetRivers records show a size of zero. Six first sides and one second side used this book. The archive does not explain what its zero means.</p>
+      </div>
+    </div>
+    <div class="checks">
+      <p><b>Repeated prices.</b> At eight alerts, some required prices had stayed unchanged for over a minute. Of the 17 such prices, 10 belonged to the backup boards and just three were selected for the original pairs. Measuring from the start of each run halves the alert count.</p>
+      <p><b>Fixture identity.</b> Three alerts involved doubleheader dates. @@STRICT@@</p>
+      <p><b>Ambiguous timestamps.</b> The main test disables any selection with multiple rows at the same millisecond. Treating identical simultaneous prices as one raised the count from 12 to 16.</p>
+      <p><b>Ordinary periods.</b> Only two alerts had a close earlier comparison in the same game. Neither comparison had two new reports within five seconds. That is too little evidence to call the silence unusual.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div><div class="kicker">04 &nbsp; / &nbsp; Interpretation</div><h2>What the feed can tell us</h2></div>
+    <div>
+      <p><b>The difference between the latest quote and a new report is measurable.</b> A quiet price may still be available. Requiring a new report may favor unusually active markets. Neither rule measures the chance of getting both bets accepted.</p>
+      <p>Of 14,000,343 priced rows, 13,763,375 lacked a size and 236,968 listed zero. There was no positive size to support the simulated stakes. Price visibility alone cannot establish a repeatable profit.</p>
+      <p>This retrospective sample uses full-game spreads, totals and winners. The first qualifying time per ID had to be at least 15 minutes before the listed start. Settlement is assumed identical across books. No orders were placed.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Source &nbsp; <a href="https://huggingface.co/datasets/SmartStake/mlb-mainlines/tree/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8">SmartStake (2026), SmartStake MLB Mainline Odds (2026)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected, normalized and replayed for historical research. Schedule check against <a href="https://www.mlb.com/scores/2026-07-22">MLB</a>. See <code>METHODS.md</code> in the accompanying project for replication.</p>
+  <a href="#main">Top ↑</a>
+</footer>
+<script type="application/json" id="study">@@DATA@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const study = JSON.parse($("study").textContent);
+const example = study.cases.find(c => c.game === study.example);
+const venues = {bet365:"bet365",betmgm:"BetMGM",betrivers:"BetRivers",caesars:"Caesars",
+                draftkings:"DraftKings",fanatics:"Fanatics",fanduel:"FanDuel"};
+const teams = {
+  "Oakland Athletics":"ATH", "Washington Nationals":"WSH", "Pittsburgh Pirates":"PIT",
+  "Cleveland Guardians":"CLE", "Toronto Blue Jays":"TOR", "Chicago White Sox":"CWS",
+  "Baltimore Orioles":"BAL", "Houston Astros":"HOU", "Cincinnati Reds":"CIN",
+  "Seattle Mariners":"SEA", "New York Yankees":"NYY", "San Diego Padres":"SD",
+  "Atlanta Braves":"ATL", "Kansas City Royals":"KC", "Detroit Tigers":"DET",
+  "New York Mets":"NYM", "Los Angeles Angels":"LAA", "Milwaukee Brewers":"MIL",
+  "Los Angeles Dodgers":"LAD", "Chicago Cubs":"CHC", "Boston Red Sox":"BOS"
+};
+function money(x, sign=true) {
+  if (x === null) return "Unknown";
+  return (x < 0 ? "−" : sign ? "+" : "") + "$" + Math.abs(x).toFixed(2);
+}
+const wait = t => t === 0 ? "Entry" : t<1000 ? t+" ms" : t<60000 ? t/1000+" s" : t/60000+" min";
+const state = (c, t) => c.states.find(s => s.start_ms<=t && t<s.stop_ms);
+const number = x => x.toLocaleString("en-US");
+const flags = (r) => r.held ? r.uninterrupted ? "Held" : "Back" : "Off";
+const present = r => r.net !== null;
+const dated = x => (x>0 ? "+" : "")+number(x)+" ms";
+function addButton(parent, text, fn) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = text;
+  button.addEventListener("click",fn);
+  parent.append(button);
+  return button;
+}
+const main = study.checks.find(r => r.delay_ms === 5000);
+document.querySelectorAll(".strip").forEach((strip,i) => {
+  for (let j=0; j<main.games; ++j) {
+    const tick = document.createElement("i");
+    if (j < [main.held, main.uninterrupted, main.refreshed][i]) tick.className="on";
+    strip.append(tick);
+  }
+});
+
+// Price levels change at event or expiry times. Draw horizontal steps, never a slope.
+const X = t => 54 + 0.533*t, Y = v => 190 - 80*v;
+function draw() {
+  let svg = "";
+  for (const v of [0,1,2]) {
+    svg += '<path d="M54 '+Y(v)+'H587" stroke="#cbd6d0"/>'+
+      '<text x="39" y="'+(Y(v)+5)+'" text-anchor="end">$'+v+'</text>';
+  }
+  for (const t of [0,250,500,750,1000]) {
+    svg += '<text x="'+X(t)+'" y="219" text-anchor="middle">'+(t===1000?"1 s":t)+'</text>';
+  }
+  const steps = example.states.filter((r,i,a) => r.start_ms<=1000 &&
+    (!i || r.net!==a[i-1].net));
+  let path = "M54 "+Y(steps[0].net);
+  for (const r of steps.slice(1)) path += " H"+X(r.start_ms)+" V"+Y(r.net);
+  path += " H587";
+  svg += '<path d="'+path+' V190 H54 Z" fill="#e3efe9"/>'+
+    '<path d="'+path+'" fill="none" stroke="#066b60" stroke-width="3.5"/>';
+  for (const r of steps) {
+    const t=r.start_ms;
+    if (t>0) svg += '<text x="'+(X(t)+8)+'" y="'+(Y(r.net)-11)+'" class="mark">'+t+' ms</text>';
+  }
+  $("plotContent").innerHTML = svg;
+}
+const scenes = [
+  [0, "Both prices qualify", "The Seattle price is already 59.908 seconds old. Buying the two sides at the last recorded prices would cost $100."],
+  [86, "The companion expires", "An older price on FanDuel’s other side crosses the age limit. The replay now uses bet365. No new message caused this switch."],
+  [273, "A worse price arrives", "FanDuel reports Seattle at 2.46 instead of 2.50. The companion price is still too old, so the backup stays in place."],
+  [276, "The original book qualifies again", "FanDuel updates the companion price. Its Seattle offer is now the best eligible cover, even though the price is worse than it was at entry."],
+  [674, "The price recovers", "FanDuel returns to 2.50. The one-second endpoint looks just like the opening. It misses both the switch to the backup and the worse price."]
+];
+const jumps = scenes.map(([t]) => addButton($("moments"),wait(t),()=>scrub(t)));
+function scrub(t) {
+  $("time").value=String(t);
+  $("clock").textContent=t+" ms";
+  const row=state(example,t), pos=scenes.reduce((i,s,k)=>s[0]<=t?k:i,0);
+  $("cursor").setAttribute("x1",X(t));
+  $("cursor").setAttribute("x2",X(t));
+  $("point").setAttribute("cx",X(t));
+  $("point").setAttribute("cy",Y(row.net));
+  $("margin").textContent=money(row.net);
+  $("cover").textContent="Second side at "+venues[row.cover];
+  $("storyHeadline").textContent=scenes[pos][1];
+  $("storyText").textContent=scenes[pos][2];
+  jumps.forEach((b,i)=>b.setAttribute("aria-pressed",i===pos));
+}
+$("time").addEventListener("input",e=>scrub(Number(e.target.value)));
+$("chart").addEventListener("click",event=>{
+  const chart=$("chart"), pt=chart.createSVGPoint();
+  pt.x=event.clientX; pt.y=event.clientY;
+  const x=pt.matrixTransform(chart.getScreenCTM().inverse()).x;
+  scrub(Math.max(0,Math.min(1000,Math.round((x-54)/.533))));
+});
+draw();
+scrub(86);
+
+let selected = example, elapsed=60000, fee="net";
+const delayBtns = study.checks.map(r=>addButton($("delays"), wait(r.delay_ms),()=>{
+  elapsed=r.delay_ms;
+  overview();
+}));
+const charges=Array.from($("charges").querySelectorAll("button"));
+charges.forEach(b=>b.addEventListener("click",()=>{fee=b.dataset.fee;overview()}));
+function label(c,side) {
+  const club = side===0 ? teams[c.home] : teams[c.away];
+  if (c.market==="ml") return club+" to win";
+  if (c.market==="total") return (side===0 ? "Over " : "Under ")+c.line;
+  const points = side===0 ? c.line : -c.line;
+  return club+" "+(points>0 ? "+" : "−")+Math.abs(points);
+}
+function detail() {
+  const c=selected, row=state(c,elapsed), units=100/(c.p+c.q);
+  const hold=units*c.p, cover=present(row) ? units*(fee==="net" ? .995 : .99)-hold-row[fee] : null;
+  $("caseKey").textContent=c.game+"  /  "+wait(elapsed)+"  /  "+(fee==="net"?"½ cent":"1 cent");
+  $("caseName").textContent=c.away+" at "+c.home;
+  const latest = c.snapshot.filter(s=>s.report_age_ms===0).map(s=>venues[s.book]+" ("+s.role.replace("_"," ")+")");
+  const copy=[
+    "Alert at "+c.utc.replace("T"," ").replace("Z"," UTC")+". "+label(c,c.first_side)+" at "+
+    venues[c.first]+" cost "+money(hold,false)+". "+label(c,1-c.first_side)+" at "+
+    venues[c.second]+" cost "+money(units*c.q,false)+". The backup was "+venues[c.spare]+".",
+    (c.gap_ms ? "This alert followed the first qualifying two-book pair for this ID by "+number(c.gap_ms)+" ms." :
+      "The first two-book pair and this backup alert qualified together.")+
+      " Reports on the three boards at the alert came from "+latest.join(" and ")+".",
+    "Last recorded ages at this checkpoint were "+number(elapsed-row.first_offset)+" ms for the first side and "+
+    number(elapsed-row.second_offset)+" ms for the second. "+
+    (row.current?"Both boards pass the age and price checks.":"At least one board fails the age or price checks."),
+    present(row)?"With the first side fixed, "+venues[row.cover]+" shows the best cover at "+money(cover,false)+
+      ". The assumed payout is "+money(units,false)+", leaving "+money(row[fee])+" after the allowance.":
+      "No other current board qualifies. "+money(hold,false)+" is exposed if the first ticket went through."
+  ];
+  $("caseDetails").replaceChildren(...copy.map(text=>{
+    const p=document.createElement("p");p.textContent=text;return p;
+  }));
+  const body=$("ledgerBody");
+  body.replaceChildren();
+  for (const r of c.states) {
+    const tr=body.insertRow();
+    if (r===row) tr.className="highlight";
+    [dated(r.start_ms),dated(r.first_offset),dated(r.second_offset),r.current?"Yes":"No",
+      venues[r.cover] || "None",money(r[fee])].forEach(value=>tr.insertCell().textContent=value);
+  }
+}
+function overview() {
+  delayBtns.forEach((b,i)=>b.setAttribute("aria-pressed",elapsed===study.checks[i].delay_ms));
+  charges.forEach(b=>b.setAttribute("aria-pressed",fee===b.dataset.fee));
+  const states=study.cases.map(c=>state(c,elapsed));
+  const priced=states.filter(present);
+  const net=priced.reduce((sum,r)=>sum+r[fee],0);
+  const exposed=states.reduce((sum,r)=>sum+r.exposed,0);
+  const tally=key=>states.filter(r=>r[key]).length;
+  $("count").textContent=priced.length+" / "+states.length;
+  $("gain").textContent=money(priced.length?net:null);
+  $("exposed").textContent=money(exposed,false);
+  $("down").textContent=money(net-exposed);
+  $("down").className=net-exposed<0?"loss":"";
+  const intact=study.cases.filter(c=>c.states.every(r=>r.start_ms>elapsed||r.current)).length;
+  const since=priced.filter(r=>r.cover_offset>0).length;
+  $("interpret").textContent="Both original limits held in "+tally("held")+"/"+states.length+
+    " pairs. Both boards met the age limit at those prices in "+tally("current")+"/"+states.length+
+    " at this instant and "+intact+"/"+states.length+" throughout. Both sides had new qualifying reports in "+
+    tally("refreshed")+"/"+states.length+". The feed reported "+since+
+    " of "+priced.length+" selected covers after the alert.";
+  const body=$("casesBody");
+  body.replaceChildren();
+  study.cases.forEach((c,i)=>{
+    const r=states[i],tr=body.insertRow(),cell=tr.insertCell();
+    if (c===selected) tr.className="highlight";
+    const link=document.createElement("a");
+    link.href="#ticket";
+    link.textContent=teams[c.away]+" at "+teams[c.home];
+    link.setAttribute("aria-label","Inspect "+c.away+" at "+c.home);
+    link.addEventListener("click",()=>{
+      selected=c;
+      Array.from(body.rows).forEach(el=>el.classList.toggle("highlight",tr===el));
+      detail();
+    });
+    cell.append(link);
+    const sub=document.createElement("span");sub.className="venue";
+    sub.textContent=c.date.slice(5);cell.append(sub);
+    for (const key of ["first","second"]) {
+      const td=tr.insertCell();td.className="detailCol";
+      td.textContent=venues[c[key]];
+      const small=document.createElement("span");small.className="venue";
+      small.textContent=number(elapsed-r[key+"_offset"])+" ms ago";td.append(small);
+    }
+    const status=tr.insertCell();
+    status.textContent=flags(r);
+    if (!r.held) status.className="bad";
+    tr.insertCell().textContent=venues[r.cover]||"None";
+    const last=tr.insertCell();
+    last.className=r[fee]===null || r[fee]<0?"bad":"win";
+    last.textContent=money(r[fee]);
+  });
+  detail();
+}
+overview();
+const ruleColumns=["pair","primary","since_change"].map(key=>study.variants.find(v=>v.rule===key));
+for (const [key,label] of [["n","Alerts"],["held","Held"],["uninterrupted","Uninterrupted"],
+                           ["current","Current"],["refreshed","Refreshed"]]) {
+  const tr=$("ruleRows").insertRow();
+  const heading=document.createElement("th");
+  heading.scope="row";
+  heading.textContent=label;
+  tr.append(heading);
+  ruleColumns.forEach(v=>tr.insertCell().textContent=v[key]);
+}
+function bar(label,value,maximum,active) {
+  const el=document.createElement("div");
+  el.className="bar"+(active?" active":"");
+  const title=document.createElement("span");title.textContent=label;
+  const slot=document.createElement("span");slot.className="slot";
+  const fill=document.createElement("i");fill.style.width=(100*value/maximum)+"%";
+  slot.append(fill);
+  const count=document.createElement("strong");count.textContent=value;
+  el.append(title,slot,count);
+  return el;
+}
+for (const [age,plain,backed] of study.ages) {
+  $("ages").append(bar(age<60 ? age+" s" : age/60+" min",backed,Math.max(...study.ages.map(r=>r[2])),age===60));
+}
+const omitted=$("omissions");
+const tbl=document.createElement("table");
+tbl.innerHTML='<caption class="sr">Leave out one venue</caption><thead><tr><th scope="col">Excluded</th><th scope="col">IDs left</th><th scope="col">Change</th></tr></thead>';
+const tbody=tbl.createTBody();
+for (const [book,n] of study.omissions.slice().sort((a,b)=>a[1]-b[1])) {
+  const tr=tbody.insertRow();
+  [venues[book],n,n-study.cases.length].forEach(x=>tr.insertCell().textContent=x);
+}
+omitted.append(tbl);
+</script>
+</body>
+</html>
