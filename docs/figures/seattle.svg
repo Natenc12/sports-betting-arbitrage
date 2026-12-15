@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="474" viewBox="0 0 860 474" role="img" aria-labelledby="title desc">
+<title id="title">The same margin one second later</title>
+<desc id="desc">0 ms $1.92, 86 ms $0.21, 276 ms $1.25, 674 ms $1.92</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="474" fill="#f7f7f0"/>
+<g class="standard">
+<text x="30.000" y="35.000" font-size="15" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">CINCINNATI AT SEATTLE     /     JULY 22, 2026 UTC</text>
+<text x="30.000" y="78.000" font-size="34" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">The same margin one second later</text>
+<text x="30.000" y="110.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Simulated margin after costs on a $100 opening pair</text>
+</g>
+<g class="compact" display="none">
+<text x="30.000" y="43.000" font-size="39" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">One second in Seattle</text>
+<text x="30.000" y="82.000" font-size="28" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Simulated margin on $100, in milliseconds</text>
+</g>
+<path d="M84 310H803" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<g class="standard">
+<text x="69.000" y="316.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$0</text>
+</g>
+<g class="compact" display="none">
+<text x="69.000" y="319.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$0</text>
+</g>
+<path d="M84 228H803" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<g class="standard">
+<text x="69.000" y="234.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$1</text>
+</g>
+<g class="compact" display="none">
+<text x="69.000" y="237.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$1</text>
+</g>
+<path d="M84 146H803" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<g class="standard">
+<text x="69.000" y="152.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$2</text>
+</g>
+<g class="compact" display="none">
+<text x="69.000" y="155.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$2</text>
+</g>
+<rect x="84.00000" y="152.6909655292" width="61.83400" height="157.3090344708" fill="#d7e9df"/>
+<path d="M84.0 152.6909655292H145.834" stroke="#00665f" stroke-width="4" fill="none"/>
+<path d="M84.0 152.6909655292V310" stroke="#425f5d" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<circle cx="84.0" cy="152.6909655292" r="5" fill="#00665f"/>
+<g class="standard">
+<text x="114.917" y="184.691" font-size="19" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">$1.92</text>
+<text x="84.000" y="338.000" font-size="16" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">0 ms</text>
+</g>
+<g class="compact" display="none">
+<text x="114.917" y="137.691" font-size="31" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">$1.92</text>
+<text x="84.000" y="349.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">0</text>
+</g>
+<rect x="145.83400" y="292.6793915678" width="136.61000" height="17.320608432200004" fill="#f5dccb"/>
+<path d="M145.834 152.6909655292V292.6793915678" stroke="#425f5d" stroke-width="2" fill="none"/>
+<path d="M145.834 292.6793915678H282.44399999999996" stroke="#a63d1d" stroke-width="4" fill="none"/>
+<path d="M145.834 292.6793915678V310" stroke="#425f5d" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<circle cx="145.834" cy="292.6793915678" r="5" fill="#a63d1d"/>
+<g class="standard">
+<text x="214.139" y="275.679" font-size="19" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">$0.21</text>
+<text x="145.834" y="338.000" font-size="16" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">86 ms</text>
+</g>
+<g class="compact" display="none">
+<text x="214.139" y="274.679" font-size="31" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">$0.21</text>
+<text x="145.834" y="349.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">86</text>
+</g>
+<rect x="282.44400" y="207.32059520939998" width="286.16200" height="102.67940479060002" fill="#d7e9df"/>
+<path d="M282.44399999999996 292.6793915678V207.32059520939998" stroke="#425f5d" stroke-width="2" fill="none"/>
+<path d="M282.44399999999996 207.32059520939998H568.606" stroke="#00665f" stroke-width="4" fill="none"/>
+<path d="M282.44399999999996 207.32059520939998V310" stroke="#425f5d" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<circle cx="282.44399999999996" cy="207.32059520939998" r="5" fill="#00665f"/>
+<g class="standard">
+<text x="425.525" y="239.321" font-size="19" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">$1.25</text>
+<text x="282.444" y="338.000" font-size="16" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">276 ms</text>
+</g>
+<g class="compact" display="none">
+<text x="425.525" y="246.321" font-size="31" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">$1.25</text>
+<text x="282.444" y="349.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">276</text>
+</g>
+<rect x="568.60600" y="152.6909655292" width="234.39400" height="157.3090344708" fill="#d7e9df"/>
+<path d="M568.606 207.32059520939998V152.6909655292" stroke="#425f5d" stroke-width="2" fill="none"/>
+<path d="M568.606 152.6909655292H803.0" stroke="#00665f" stroke-width="4" fill="none"/>
+<path d="M568.606 152.6909655292V310" stroke="#425f5d" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<circle cx="568.606" cy="152.6909655292" r="5" fill="#00665f"/>
+<g class="standard">
+<text x="685.803" y="184.691" font-size="19" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">$1.92</text>
+<text x="568.606" y="338.000" font-size="16" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">674 ms</text>
+</g>
+<g class="compact" display="none">
+<text x="685.803" y="191.691" font-size="31" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">$1.92</text>
+<text x="568.606" y="349.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">674</text>
+</g>
+<g class="standard">
+<text x="803.000" y="338.000" font-size="16" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">1 s</text>
+<text x="30.000" y="384.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">86 ms</text>
+<text x="113.000" y="384.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">The other quote on FanDuel’s board ages out. The replay uses bet365.</text>
+<text x="30.000" y="411.000" font-size="17" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">674 ms</text>
+<text x="113.000" y="411.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Seattle’s original price returns after a 401 ms dip.</text>
+<text x="30.000" y="452.000" font-size="15" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">SmartStake MLB (2026)   /   Assumed first purchase   /   No orders observed</text>
+</g>
+<g class="compact" display="none">
+<text x="803.000" y="349.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">1,000</text>
+<text x="30.000" y="404.000" font-size="28" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">86 ms</text>
+<text x="155.000" y="404.000" font-size="28" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">The replay switches to the backup.</text>
+<text x="30.000" y="446.000" font-size="28" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">674 ms</text>
+<text x="155.000" y="446.000" font-size="28" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Seattle’s original price returns.</text>
+</g>
+</svg>

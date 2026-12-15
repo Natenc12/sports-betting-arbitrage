@@ -3,9 +3,9 @@
 import itertools
 import unittest
 
-from archive import identical_prices
-from diagnostics import aggregate, match, next_messages
-from engine import (
+from study.archive import identical_prices
+from study.diagnostics import aggregate, match, next_messages
+from study.engine import (
     BOOKS,
     CUTOFF,
     PRIMARY,

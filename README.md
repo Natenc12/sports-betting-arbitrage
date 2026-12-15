@@ -1,36 +1,66 @@
 # The second price
 
-**When two sportsbooks still show a profitable pair of prices five seconds later, how often did the data feed actually report both prices again?**
+**Five seconds after 12 MLB arbitrage alerts, all 12 pairs still looked profitable. None had a new report on both prices.**
 
-In this sample, all **12** pairs still showed the original prices or better after five seconds. **11** had no recorded interruption. **None** had new qualifying reports on both sides. Of 24 selected prices, 22 had no further message at all. Silence tells us little about what a customer could buy.
+Of the 24 prices, **22 had no new message**. The [three messages that arrived](cases/README.md#the-first-five-seconds) came from two games. Seattle’s price fell and recovered. The [Mets price](cases/braves-mets.md) repeated unchanged.
 
-The replay covers 14,307,483 pregame messages from seven sportsbooks in [SmartStake’s MLB archive](https://huggingface.co/datasets/SmartStake/mlb-mainlines). A simulated alert required two opposing prices that covered assumed costs and a break-even backup at a third book. The clock starts at the first such alert per game ID.
+[12 games](cases/README.md) · [Methods](docs/README.md) · [Checks](docs/sensitivity.md) · [Data](evidence/README.md) · [Code](study/README.md)
 
-**[Open the interactive study](index.html)** locally in a browser after downloading this folder. The file works offline. [Methods and replication](METHODS.md) · [Case-level evidence](evidence/paths.csv) · [Study design and later checks](design.md)
+## What a one-second snapshot missed
 
-![Seattle’s simulated margin dropped from $1.92 to $0.21 when a quote aged out, moved to $1.25 after new reports and recovered before the one-second snapshot.](figures/seattle.svg)
+The feed showed two prices that covered every result. DraftKings quoted 1.7353 on Cincinnati to win or lose by one run. FanDuel quoted 2.50 on Seattle to win by at least two. Splitting a hypothetical $100 across the two would pay **$102.43 either way** if both bets were accepted and graded alike. Setting aside half a cent per dollar paid out left **$1.92**.
 
-## Run it
+![Seattle’s simulated margin fell from $1.92 to $0.21 at 86 ms, rose to $1.25 at 276 ms and recovered to $1.92 at 674 ms.](docs/figures/seattle.svg)
 
-From this folder, with Python 3.9 or newer. The short replay needs no installation, credentials or internet.
+The first drop came from a rule. The replay required both sides of a book’s market to be at most 60 seconds old. FanDuel’s Cincinnati quote was already 59.915 seconds old. At **86 ms** the replay switched to bet365’s less favorable Seattle price of 2.40.
 
-```sh
-python3 replay.py
-python3 replay.py --game 'm~6476d5be' --ms 86
-python3 -m unittest discover -s tests
-```
+The Seattle price itself fell from 2.50 to 2.46 at **273 ms**. A new Cincinnati report made FanDuel eligible again at **276 ms**. By **674 ms** Seattle was back at 2.50. A check at one second would miss the whole sequence.
 
-The quick run reconstructs **810,060 messages** for the 12 selected IDs and 10 comparison IDs, then checks the resulting alerts and seven tables. The sample deliberately includes every primary alert. It cannot estimate how often an alert occurs. The [full replay](METHODS.md#rebuild-the-full-scan) uses the 37 pinned public source files to check selection, exclusions and controls from scratch.
+[Inspect Seattle’s prices and stakes](cases/reds-mariners.md) · [Work through the arithmetic](docs/README.md#seattle-by-hand)
 
-## What changes the answer?
+## What survived five seconds?
 
-- **Remove the backup requirement.** A separate scan found 102 qualifying game IDs. After five seconds 96 pairs held both prices, but none had new qualifying reports on both sides. Seven of the 12 primary alerts occurred later than the first two-book opportunity for that ID. [Compare the clocks](evidence/five_seconds.csv)
-- **Repeated prices.** Measuring from the last price change instead of the last report halved the count from 12 to six.
-- **Quote age.** Reducing the allowed age from 60 seconds to 5 leaves one qualifying game ID. Allowing 15 minutes raises the count to 43. Each rule rescans every eligible contract.
-- **Identity.** Requiring a unique matchup and exact agreement with a separate final schedule leaves nine alerts. All nine held at five seconds. None had both sides reported again at the limits.
-- **Recorded size.** Seven of the 12 pairs used BetRivers. Every priced BetRivers row showed zero size, whose meaning is unclear. Removing that book and searching again left five alerts.
-- **Missing prices.** At one minute, 11 simulated covers had a combined margin of +$7.36 after an assumed cost allowance. The remaining first purchase left $51.94 exposed. A missing price is neither a refusal nor a zero-dollar outcome.
+The replay screened **14,307,483 pregame messages** from seven sportsbooks across 427 MLB game IDs, June 30 to August 7, 2026. It took the first alert per game where opposing prices covered assumed costs and a third book offered a break-even backup. That left **12 alerts on 10 UTC dates**.
 
-The contribution is an auditable comparison of last recorded prices, changes between snapshots and new evidence on the same selections. It is a retrospective study of a short 2026 sample. No positive size was recorded on any of the 14,000,343 priced messages. There are no customer orders, accepted stakes or realized returns in this analysis.
+| Test on the two original selections | Games passing |
+| --- | ---: |
+| Both last recorded prices were at least as good as at the alert | 12 |
+| Neither price had a worse or invalid update along the way | 11 |
+| Both prices still met the limits on eligible boards at five seconds | 12 |
+| Both also had reports after the alert | **0** |
 
-[SmartStake (2026), *SmartStake MLB Mainline Odds (2026)*](https://huggingface.co/datasets/SmartStake/mlb-mainlines) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Attribution and transformations](DATA.md).
+A feed can carry a price forward without telling us whether a customer could buy it. The archive has no order receipts or accepted stakes. **These data cannot establish an executable profit or tell us how fast a program would need to be.**
+
+[Compare the wait for each of the 24 prices](cases/README.md#how-long-until-the-next-report) · [See the ten checkpoints](evidence/checkpoints.csv)
+
+## What if the first bet went through?
+
+Assume the first purchase succeeded. The replay then looks for the best price on the opposite outcome at any other qualifying book. This second purchase is the **cover**. Even a price that locks in a loss counts as a cover.
+
+At one minute, 11 simulated covers had a combined margin of **+$7.36**. [San Diego at Atlanta](cases/padres-braves.md) had no cover. Its **$51.94** first stake was exposed. If that stake lost, the combined result would be **−$44.58**. The archive records no actual purchase or settlement.
+
+![Five-minute timelines for all 12 games. Ten had a gap without a qualifying cover and four were missing a cover at the final check.](docs/figures/coverage.svg)
+
+Across five minutes, **10 games had at least one gap** under the replay rules. Only **4** lacked a cover at the final snapshot. The shortest of the 18 gaps lasted [636 milliseconds](cases/reds-mariners.md). A missing price tells us nothing about whether a sportsbook refused an order.
+
+[See each gap and its duration](cases/README.md#when-the-second-price-was-missing) · [Inspect the interval ledger](evidence/intervals.csv)
+
+## How much depends on the rules?
+
+Each search below starts over. **Refreshed** means both selected prices received later reports and still qualified at five seconds.
+
+| Entry rule | Alerts | Refreshed |
+| --- | ---: | ---: |
+| Allow two books without a backup | 102 | 0 |
+| Require the third-book backup | 12 | 0 |
+| Keep the backup and age each price from its last change | 6 | 0 |
+
+On the thinnest pair, [Kansas City at Detroit](cases/royals-tigers.md), the simulated margin was about a cent on $100.
+
+This is a retrospective study. The results were known before the standalone implementation. Seven pairs included BetRivers, whose priced records all showed zero size. The other 17 selected prices had no size recorded. Neither tells us how much a customer could stake.
+
+[Challenge the assumptions](docs/sensitivity.md) · [See when decisions were made](docs/design.md) · [Inspect the independent SQL check](tests/checkpoints.sql) · [Reproduce the study](docs/replication.md)
+
+---
+
+Prices from [SmartStake MLB Mainline Odds (2026)](https://huggingface.co/datasets/SmartStake/mlb-mainlines), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Selection, transformations and attribution](evidence/README.md). All dollar figures are simulations.

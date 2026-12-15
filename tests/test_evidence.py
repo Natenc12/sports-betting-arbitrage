@@ -1,4 +1,4 @@
-"""Check the reported findings against the extract, all intervals and both figures."""
+"""Check the reported findings against the extract, all intervals and native exhibits."""
 
 import re
 import unittest
@@ -6,12 +6,12 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from unittest.mock import patch
 
-import render
 import replay
-from archive import inventory
-from engine import BOOKS
 from replay import ROOT, check, compute, formatted, read
-from schedule_check import summary
+from study import render
+from study.archive import inventory
+from study.engine import BOOKS
+from study.schedule_check import summary
 
 
 class EvidenceTests(unittest.TestCase):
@@ -142,6 +142,73 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(len({r["game"] for r in first if r["status"] == "worse"}), 10)
         self.assertEqual(sum(r["control_ms"] is not None for r in self.tables["matches.csv"]), 2)
 
+    def test_selected_messages_are_not_counted_as_distinct_prices(self):
+        messages = sorted(
+            (e.contract.game, r.ms - e.ms, BOOKS[r.key // 2], r.decimal)
+            for e in self.entries
+            for r in self.tapes[e.contract]
+            if r.key in (e.first, e.second) and e.ms < r.ms <= e.ms + 5000
+        )
+        self.assertEqual(
+            messages,
+            [
+                ("m~6476d5be", 273, "fanduel", 2.46),
+                ("m~6476d5be", 674, "fanduel", 2.5),
+                ("m~9485478d", 282, "draftkings", 1.6993007),
+            ],
+        )
+        casebook = (ROOT / "cases/README.md").read_text(encoding="utf-8")
+        choices = {
+            "m~6476d5be": "[Mariners −1.5](reds-mariners.md)",
+            "m~9485478d": "[Mets +1.5](braves-mets.md)",
+        }
+        expected = [
+            f"| {ms} ms | {book} · {choices[game]} | {price:.2f} |".lower()
+            if book == "fanduel"
+            else f"| {ms} ms | {book} · {choices[game]} | {price} |".lower()
+            for game, ms, book, price in sorted(messages, key=lambda row: row[1])
+        ]
+        self.assertEqual(re.findall(r"^\| \d+ ms .+$", casebook.lower(), re.MULTILINE), expected)
+
+    def test_coverage_counts_time_without_double_counting_state_changes(self):
+        from study.charts import gaps
+
+        missing = {}
+        for e in self.entries:
+            game = e.contract.game
+            rows = [r for r in self.tables["intervals.csv"] if r["game"] == game]
+            absent = gaps(rows)
+            expected = sum(
+                min(300000, r["stop_ms"]) - r["start_ms"] for r in rows if r["net"] is None
+            )
+            self.assertEqual(sum(b - a for a, b in absent), expected, game)
+            for index, (a, b) in enumerate(absent):
+                self.assertLess(a, b)
+                if index:
+                    self.assertLess(absent[index - 1][1], a)
+            if absent:
+                missing[game] = absent
+        spans = [span for gaps_for_game in missing.values() for span in gaps_for_game]
+        self.assertEqual((len(missing), len(spans)), (10, 18))
+        self.assertEqual(sum(end == 300000 for start, end in spans), 4)
+        self.assertEqual(min(b - a for a, b in spans), 636)
+        self.assertEqual(missing["m~6476d5be"], [(298828, 299464)])
+        self.assertEqual(missing["m~7d21e2ff"], [(59902, 72922)])
+        self.assertEqual(
+            next(
+                r["start_ms"]
+                for r in self.tables["intervals.csv"]
+                if r["game"] == "m~9da8e750" and r["net"] is None
+            ),
+            60001,
+        )
+        seattle = [
+            r
+            for r in self.tables["intervals.csv"]
+            if r["game"] == "m~6476d5be" and r["start_ms"] < 1000 and not r["held"]
+        ]
+        self.assertEqual(sum(s["stop_ms"] - s["start_ms"] for s in seattle), 401)
+
     def test_sensitivity_counts(self):
         choices = render.context()
         self.assertEqual(
@@ -195,7 +262,10 @@ class EvidenceTests(unittest.TestCase):
     def test_figures_regenerate(self):
         for name, body in render.files().items():
             self.assertEqual((ROOT / name).read_text(encoding="utf-8") == body, True, name)
-        ET.parse(ROOT / "figures" / "seattle.svg")
+        for path in (ROOT / "docs/figures").glob("*.svg"):
+            figure = ET.parse(path)
+            for name in ("title", "desc"):
+                self.assertTrue(figure.findtext("{http://www.w3.org/2000/svg}" + name), path)
         steps = render.seattle_segments(render.context())
         self.assertEqual(
             [(t, round(p, 2)) for t, p in steps], [(0, 1.92), (86, 0.21), (276, 1.25), (674, 1.92)]
@@ -205,24 +275,28 @@ class EvidenceTests(unittest.TestCase):
         data = render.context()
         data["identity"] = [render.converted(r) for r in formatted(summary({}))]
         with patch.object(render, "context", return_value=data):
-            page = render.files()["index.html"]
+            page = render.files()["docs/interactive/index.html"]
         paragraph = next(line for line in page.splitlines() if "Fixture identity." in line)
         self.assertIn("0 IDs and 0 alerts", paragraph)
         self.assertNotIn("389 IDs", paragraph)
 
     def test_local_document_links(self):
-        for doc in ROOT.glob("*.md"):
-            for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
-                if link.startswith("https://"):
-                    continue
-                path, _, anchor = link.partition("#")
-                target = (ROOT / path).resolve() if path else doc
-                self.assertTrue(target.is_relative_to(ROOT) and target.exists(), (doc, link))
-                if anchor:
-                    headings = re.findall(
-                        r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.MULTILINE
-                    )
-                    self.assertIn(
-                        anchor,
-                        [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings],
-                    )
+        for pattern in ("*.md", "cases/*.md", "docs/**/*.md", "evidence/*.md", "study/*.md"):
+            for doc in ROOT.glob(pattern):
+                self.check_document(doc)
+
+    def check_document(self, doc):
+        for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+            if link.startswith("https://"):
+                continue
+            path, _, anchor = link.partition("#")
+            target = (doc.parent / path).resolve() if path else doc
+            self.assertTrue(target.is_relative_to(ROOT) and target.exists(), (doc, link))
+            if anchor:
+                headings = re.findall(
+                    r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.MULTILINE
+                )
+                self.assertIn(
+                    anchor,
+                    [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings],
+                )

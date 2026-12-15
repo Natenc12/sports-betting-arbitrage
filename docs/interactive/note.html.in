@@ -337,7 +337,7 @@ footer p { max-width:800px }
   </section>
 </main>
 <footer>
-  <p>Source &nbsp; <a href="https://huggingface.co/datasets/SmartStake/mlb-mainlines/tree/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8">SmartStake (2026), SmartStake MLB Mainline Odds (2026)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected, normalized and replayed for historical research. Schedule check against <a href="https://www.mlb.com/scores/2026-07-22">MLB</a>. See <code>METHODS.md</code> in the accompanying project for replication.</p>
+  <p>Source &nbsp; <a href="https://huggingface.co/datasets/SmartStake/mlb-mainlines/tree/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8">SmartStake (2026), SmartStake MLB Mainline Odds (2026)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected, normalized and replayed for historical research. Schedule check against <a href="https://www.mlb.com/scores/2026-07-22">MLB</a>. See <code>docs/replication.md</code> in the accompanying project for replication.</p>
   <a href="#main">Top ↑</a>
 </footer>
 <script type="application/json" id="study">@@DATA@@</script>

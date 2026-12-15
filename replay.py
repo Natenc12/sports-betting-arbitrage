@@ -9,9 +9,25 @@ import itertools
 from collections import Counter
 from pathlib import Path
 
-from archive import Fixture, csv_out, entry_row, sample_ids
-from diagnostics import aggregate, at_alert, influence, intervals, match, next_messages
-from engine import BOOKS, MARKETS, PRIMARY, Contract, Event, discover, keep_first, trace
+from study.archive import Fixture, csv_out, entry_row, sample_ids
+from study.diagnostics import (
+    aggregate,
+    at_alert,
+    influence,
+    intervals,
+    match,
+    next_messages,
+)
+from study.engine import (
+    BOOKS,
+    MARKETS,
+    PRIMARY,
+    Contract,
+    Event,
+    discover,
+    keep_first,
+    trace,
+)
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "evidence"

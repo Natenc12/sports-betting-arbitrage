@@ -12,7 +12,16 @@ from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from engine import BOOKS, MARKETS, PRIMARY, Contract, Event, discover, keep_first, trace
+from study.engine import (
+    BOOKS,
+    MARKETS,
+    PRIMARY,
+    Contract,
+    Event,
+    discover,
+    keep_first,
+    trace,
+)
 
 HERE = Path(__file__).resolve().parent
 REVISION = "2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8"
@@ -51,7 +60,7 @@ def shards(folder: Path) -> list[Path]:
         if not path.is_file():
             path = folder / ("mlb-mainlines-" + name.split("=")[1].replace("/", "-"))
         if not path.is_file():
-            raise FileNotFoundError(f"Missing {name} under {folder}. See METHODS.md")
+            raise FileNotFoundError(f"Missing {name} under {folder}. See docs/replication.md")
         if path.stat().st_size != int(row["bytes"]) or sha256(path) != row["sha256"]:
             raise ValueError(f"Size or SHA-256 mismatch for {name}")
         files.append(path.absolute())

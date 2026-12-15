@@ -8,18 +8,18 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from archive import fixtures, lines, shards
-from get_source import fetch
 from replay import DATA, read
-from reproduce import compare
-from schedule_check import subsets
+from study.archive import fixtures, lines, shards
+from study.get_source import fetch
+from study.reproduce import compare
+from study.schedule_check import subsets
 
 
 class InputTests(unittest.TestCase):
     def test_existing_file_mismatch_stops_before_network_or_overwrite(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
-            patch("get_source.subprocess.run") as curl,
+            patch("study.get_source.subprocess.run") as curl,
             patch("builtins.print"),
         ):
             root = Path(tmp)
@@ -39,7 +39,7 @@ class InputTests(unittest.TestCase):
             path.write_bytes(b"xyz")
             rows = [dict(path=path.relative_to(folder).as_posix(), bytes=3, sha256="0" * 64)]
             with (
-                patch("archive.inventory", return_value=rows),
+                patch("study.archive.inventory", return_value=rows),
                 self.assertRaisesRegex(ValueError, "SHA-256"),
             ):
                 shards(folder)
@@ -48,10 +48,11 @@ class InputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folders = [Path(tmp) / name for name in ("candidate", "reference")]
             for n, folder in enumerate(folders):
-                (folder / "figures").mkdir(parents=True)
+                (folder / "docs/figures").mkdir(parents=True)
+                (folder / "docs/interactive").mkdir()
                 (folder / "evidence").mkdir()
-                (folder / "index.html").write_text("test")
-                (folder / "figures/seattle.svg").write_text("test")
+                (folder / "docs/interactive/index.html").write_text("test")
+                (folder / "docs/figures/seattle.svg").write_text("test")
                 (folder / "evidence/data.csv.gz").write_bytes(
                     gzip.compress(str(n).encode(), mtime=0)
                 )

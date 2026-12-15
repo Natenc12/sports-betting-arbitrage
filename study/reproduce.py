@@ -6,10 +6,10 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import render
 import replay
-import schedule_check
-from archive import csv_out, evidence, sha256, shards
+
+from study import render, schedule_check
+from study.archive import csv_out, evidence, sha256, shards
 
 
 def rebuild(paths, schedule, root):
@@ -49,7 +49,9 @@ def compare(root: Path, reference: Path):
         for p in (reference / "evidence").iterdir()
         if p.is_file() and (p.name.endswith(".csv") or p.name.endswith(".csv.gz"))
     }
-    expected.update([Path("figures/seattle.svg"), Path("index.html")])
+    expected.update([Path("docs/figures/seattle.svg"), Path("docs/interactive/index.html")])
+    for pattern in ("docs/figures/*.svg", "cases/*.md"):
+        expected.update(p.relative_to(reference) for p in reference.glob(pattern) if p.is_file())
     if available != expected:
         raise ValueError(f"Unexpected or missing outputs: {sorted(available ^ expected)}")
     for path in sorted(expected):

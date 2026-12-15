@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from archive import REVISION, inventory, sha256
+from study.archive import REVISION, inventory, sha256
 
 BASE = f"https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/{REVISION}"
 

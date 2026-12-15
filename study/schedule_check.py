@@ -8,8 +8,9 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from archive import csv_out, sha256
 from replay import DATA, formatted, read
+
+from study.archive import csv_out, sha256
 
 SCHEDULE_HASH = "14860f7fe58508b884b7edf0eb89c7cb3c9ef05ef1deede82a62e95c8e2e8ec1"
 ALIASES = {
@@ -76,7 +77,7 @@ def load_schedule(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("schedule", type=Path, help="MLB schedule JSON, see METHODS.md")
+    parser.add_argument("schedule", type=Path, help="MLB schedule JSON, see docs/replication.md")
     parser.add_argument("--out", type=Path, help="Write a new CSV instead of comparing")
     args = parser.parse_args()
     if not args.schedule.is_file():

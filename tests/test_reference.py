@@ -8,7 +8,7 @@ shares neither the production board state nor its floating-point comparisons.
 from random import Random
 from unittest import TestCase
 
-from engine import PRIMARY, Contract, Event, discover
+from study.engine import PRIMARY, Contract, Event, discover
 
 
 def reference(rows):

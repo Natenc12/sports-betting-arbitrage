@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="644" viewBox="0 0 860 644" role="img" aria-labelledby="title desc">
+<title id="title">When was there no second price?</title>
+<desc id="desc">10 of 12 simulated positions had at least one gap. Triangles identify gaps too narrow to see easily at this scale.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="644" fill="#f7f7f0"/>
+<text x="28.000" y="44.000" font-size="35" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">When was there no second price?</text>
+<rect x="29.00000" y="74" width="23.00000" height="6" fill="#00665f"/>
+<rect x="204.00000" y="70" width="23.00000" height="14" fill="#a63d1d"/>
+<path d="M390.0000 72h14l-7 10z" stroke="none" stroke-width="1" fill="#a63d1d"/>
+<g class="standard">
+<text x="61.000" y="83.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Cover priced</text>
+<text x="240.000" y="83.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">No cover</text>
+<text x="416.000" y="83.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Brief gap</text>
+<text x="830.000" y="83.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Time missing</text>
+</g>
+<g class="compact" display="none">
+<text x="61.000" y="86.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Priced</text>
+<text x="240.000" y="86.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">No cover</text>
+<text x="416.000" y="86.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Brief gap</text>
+<text x="830.000" y="86.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Missing</text>
+</g>
+<path d="M222.0 106V543" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="222.000" y="568.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Alert</text>
+</g>
+<g class="compact" display="none">
+<text x="222.000" y="579.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Alert</text>
+</g>
+<path d="M314.8 106V543" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="314.800" y="568.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">1 min</text>
+</g>
+<g class="compact" display="none">
+<text x="314.800" y="579.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">1 min</text>
+</g>
+<path d="M407.6 106V543" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="407.600" y="568.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">2 min</text>
+</g>
+<g class="compact" display="none">
+<text x="407.600" y="579.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">2 min</text>
+</g>
+<path d="M500.4 106V543" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="500.400" y="568.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">3 min</text>
+</g>
+<g class="compact" display="none">
+<text x="500.400" y="579.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">3 min</text>
+</g>
+<path d="M593.2 106V543" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="593.200" y="568.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">4 min</text>
+</g>
+<g class="compact" display="none">
+<text x="593.200" y="579.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">4 min</text>
+</g>
+<path d="M686.0 106V543" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="686.000" y="568.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">5 min</text>
+</g>
+<g class="compact" display="none">
+<text x="686.000" y="579.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">5 min</text>
+</g>
+<g class="standard">
+<text x="28.000" y="132.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Nationals at Athletics</text>
+<text x="830.000" y="132.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">74.211 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="135.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Athletics</text>
+<text x="830.000" y="135.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">74.211 s</text>
+</g>
+<rect x="222.00000" y="123" width="464.00000" height="6" fill="#00665f"/>
+<rect x="385.63579" y="118" width="97.83595" height="16" fill="#a63d1d"/>
+<rect x="576.25472" y="118" width="8.15403" height="16" fill="#a63d1d"/>
+<rect x="677.21029" y="118" width="8.78971" height="16" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="168.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Pirates at Guardians</text>
+<text x="830.000" y="168.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="171.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Guardians</text>
+<text x="830.000" y="171.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0 s</text>
+</g>
+<rect x="222.00000" y="159" width="464.00000" height="6" fill="#00665f"/>
+<g class="standard">
+<text x="28.000" y="204.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">White Sox at Blue Jays</text>
+<text x="830.000" y="204.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0.860 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="207.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Blue Jays</text>
+<text x="830.000" y="207.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0.860 s</text>
+</g>
+<rect x="222.00000" y="195" width="464.00000" height="6" fill="#00665f"/>
+<rect x="245.01131" y="190" width="1.33013" height="16" fill="#a63d1d"/>
+<path d="M238.6764 184h14l-7 10z" stroke="none" stroke-width="1" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="240.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Orioles at Astros</text>
+<text x="830.000" y="240.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">2.963 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="243.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Astros</text>
+<text x="830.000" y="243.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">2.963 s</text>
+</g>
+<rect x="222.00000" y="231" width="464.00000" height="6" fill="#00665f"/>
+<rect x="415.87312" y="226" width="4.58277" height="16" fill="#a63d1d"/>
+<path d="M411.1645 220h14l-7 10z" stroke="none" stroke-width="1" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="276.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Reds at Mariners</text>
+<text x="830.000" y="276.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0.636 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="279.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Mariners</text>
+<text x="830.000" y="279.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0.636 s</text>
+</g>
+<rect x="222.00000" y="267" width="464.00000" height="6" fill="#00665f"/>
+<rect x="684.18731" y="262" width="0.98368" height="16" fill="#a63d1d"/>
+<path d="M677.6791 256h14l-7 10z" stroke="none" stroke-width="1" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="312.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Pirates at Yankees</text>
+<text x="830.000" y="312.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">97.648 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="315.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Yankees</text>
+<text x="830.000" y="315.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">97.648 s</text>
+</g>
+<rect x="222.00000" y="303" width="464.00000" height="6" fill="#00665f"/>
+<rect x="367.35573" y="298" width="17.92123" height="16" fill="#a63d1d"/>
+<rect x="552.89232" y="298" width="133.10768" height="16" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="348.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Padres at Braves</text>
+<text x="830.000" y="348.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">13.020 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="351.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Braves</text>
+<text x="830.000" y="351.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">13.020 s</text>
+</g>
+<rect x="222.00000" y="339" width="464.00000" height="6" fill="#00665f"/>
+<rect x="314.64843" y="334" width="20.13760" height="16" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="384.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Royals at Tigers</text>
+<text x="830.000" y="384.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">93.177 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="387.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Tigers</text>
+<text x="830.000" y="387.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">93.177 s</text>
+</g>
+<rect x="222.00000" y="375" width="464.00000" height="6" fill="#00665f"/>
+<rect x="314.80155" y="370" width="89.00448" height="16" fill="#a63d1d"/>
+<rect x="496.60757" y="370" width="18.88480" height="16" fill="#a63d1d"/>
+<rect x="608.29392" y="370" width="36.22448" height="16" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="420.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Braves at Mets</text>
+<text x="830.000" y="420.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="423.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Mets</text>
+<text x="830.000" y="423.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0 s</text>
+</g>
+<rect x="222.00000" y="411" width="464.00000" height="6" fill="#00665f"/>
+<g class="standard">
+<text x="28.000" y="456.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Brewers at Angels</text>
+<text x="830.000" y="456.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">1.590 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="459.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Angels</text>
+<text x="830.000" y="459.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">1.590 s</text>
+</g>
+<rect x="222.00000" y="447" width="464.00000" height="6" fill="#00665f"/>
+<rect x="585.05525" y="442" width="2.45920" height="16" fill="#a63d1d"/>
+<path d="M579.2849 436h14l-7 10z" stroke="none" stroke-width="1" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="492.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Dodgers at Cubs</text>
+<text x="830.000" y="492.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">159.049 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="495.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Cubs</text>
+<text x="830.000" y="495.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">159.049 s</text>
+</g>
+<rect x="222.00000" y="483" width="464.00000" height="6" fill="#00665f"/>
+<rect x="347.23824" y="478" width="19.03328" height="16" fill="#a63d1d"/>
+<rect x="459.03749" y="478" width="226.96251" height="16" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="528.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">White Sox at Red Sox</text>
+<text x="830.000" y="528.000" font-size="17" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">85.089 s</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="531.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">at Red Sox</text>
+<text x="830.000" y="531.000" font-size="26" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">85.089 s</text>
+</g>
+<rect x="222.00000" y="519" width="464.00000" height="6" fill="#00665f"/>
+<rect x="363.05600" y="514" width="11.42677" height="16" fill="#a63d1d"/>
+<rect x="467.28432" y="514" width="70.57749" height="16" fill="#a63d1d"/>
+<rect x="636.39995" y="514" width="49.60005" height="16" fill="#a63d1d"/>
+<g class="standard">
+<text x="28.000" y="608.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">SmartStake MLB (2026)   /   Five minutes per alert   /   A cover can imply a loss.</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="623.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">SmartStake MLB (2026)   /   Five minutes per alert</text>
+</g>
+</svg>

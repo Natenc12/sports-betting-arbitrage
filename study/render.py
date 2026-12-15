@@ -1,4 +1,4 @@
-"""Generate the standalone research note and its static GitHub figure from local CSVs."""
+"""Generate the GitHub casebook, charts and optional interactive replay from local CSVs."""
 
 from __future__ import annotations
 
@@ -9,11 +9,13 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
-from engine import AGES, BOOKS
 from replay import DATA, ROOT, read
 
+from study import cases, charts
+from study.engine import AGES, BOOKS
+
 EXAMPLE = "m~6476d5be"
-TEMPLATE = ROOT / "views" / "note.html.in"
+TEMPLATE = ROOT / "docs" / "interactive" / "note.html.in"
 
 
 def converted(row):
@@ -106,62 +108,6 @@ def seattle_segments(data):
     return out
 
 
-def figure(data):
-    series = seattle_segments(data)
-
-    def x(ms):
-        return 126 + 0.772 * ms
-
-    def y(v):
-        return 278 - 83 * v
-
-    lines = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="389" '
-        'viewBox="0 0 960 389" role="img" aria-labelledby="title desc">',
-        '<title id="title">One second in Seattle</title>',
-        '<desc id="desc">Conditional margin for a $100 opening. '
-        + escape(", ".join(f"{t} milliseconds +${v:.2f}" for t, v in series))
-        + ".</desc>",
-        '<rect width="960" height="389" fill="#f7f7f1"/>',
-        '<g font-family="Arial, sans-serif" fill="#183636">',
-        '<text x="48" y="39" font-weight="bold" font-size="14" letter-spacing="2.4">'
-        "SEATTLE  /  JUL 22, 2026</text>",
-        '<text x="48" y="79" font-family="Georgia,serif" font-size="31">'
-        "The margin recovered by the one-second snapshot.</text>",
-    ]
-    for value in (0, 1, 2):
-        lines += [
-            f'<path d="M126 {y(value)}H898" stroke="#ccd7d3"/>',
-            f'<text x="98" y="{y(value) + 6}" font-size="17" text-anchor="end">${value}</text>',
-        ]
-    path = f"M{x(0)} {y(series[0][1]):.2f}"
-    for t, value in series[1:]:
-        path += f" H{x(t):.2f} V{y(value):.2f}"
-    path += " H898"
-    lines += [
-        f'<path d="{path} V278 H126Z" fill="#dcebe3"/>',
-        f'<path d="{path}" fill="none" stroke="#0d6961" stroke-width="4"/>',
-    ]
-    for i, (t, value) in enumerate(series):
-        stop = series[i + 1][0] if i + 1 < len(series) else 1000
-        offset = 28 if value > 0.6 else -18
-        lines += [
-            f'<path d="M{x(t)} {y(value)} V278" stroke="#638783" stroke-dasharray="3 4"/>',
-            f'<circle cx="{x(t)}" cy="{y(value)}" r="5" fill="#0d6961"/>',
-            f'<text x="{x(t) + 2}" y="306" font-size="16" text-anchor="middle">{t} ms</text>',
-            f'<text x="{x((t + stop) / 2)}" y="{y(value) + offset}" text-anchor="middle" '
-            f'font-weight="bold" font-size="18">+${value:.2f}</text>',
-        ]
-    lines += [
-        '<text x="898" y="306" font-size="16" text-anchor="middle">1 s</text>',
-        '<text x="48" y="345" font-size="16">A quote aged out at 86 ms. The backup reduced the simulated margin until new reports arrived.</text>',
-        '<text x="48" y="371" font-size="14" fill="#49645e">SmartStake MLB Mainline Odds (2026), CC BY 4.0 '
-        " ·  Derived simulation on a $100 opening  ·  No fills observed</text>",
-        "</g></svg>",
-    ]
-    return "\n".join(lines) + "\n"
-
-
 def schedule_result(identity):
     """Render the actual schedule comparison, including a run with no matches."""
     (row,) = [item for item in identity if item["sample"] == "single_final_exact"]
@@ -187,8 +133,9 @@ def files(folder=DATA):
         raise ValueError("Expected one slot for each result in the template")
     page = page.replace("@@STRICT@@", escape(schedule_result(data["identity"])))
     return {
-        "index.html": page.replace("@@DATA@@", payload.replace("<", "\\u003c")),
-        "figures/seattle.svg": figure(data),
+        "docs/interactive/index.html": page.replace("@@DATA@@", payload.replace("<", "\\u003c")),
+        "docs/figures/seattle.svg": charts.seattle(seattle_segments(data)),
+        **cases.files(data, [converted(p) for p in read("paths.csv", folder)], folder),
     }
 
 

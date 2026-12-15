@@ -6,7 +6,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from math import fsum, isfinite
 
-from engine import EPS, Entry, Event, clocks
+from study.engine import EPS, Entry, Event, clocks
 
 
 def new_reports(entry: Entry, events: list[Event], start: int) -> int:
@@ -106,7 +106,7 @@ def next_messages(entry: Entry, events: list[Event]) -> list[dict]:
     """Record first post-alert batches, preserving collisions instead of picking a row."""
     from itertools import groupby
 
-    from engine import BOOKS
+    from study.engine import BOOKS
 
     result = []
     for role, key, cost in (("first", entry.first, entry.p), ("second", entry.second, entry.q)):
@@ -147,7 +147,7 @@ def intervals(entry: Entry, events: list[Event], horizon=300000) -> list[dict]:
     Each named price is valid through update+60000 inclusive. Between a message
     and an expiry nothing used by trace can change except the age itself.
     """
-    from engine import trace
+    from study.engine import trace
 
     boundaries = {0}
     for e in events:
@@ -186,7 +186,7 @@ def intervals(entry: Entry, events: list[Event], horizon=300000) -> list[dict]:
 
 def at_alert(entry: Entry, events: list[Event]) -> list[dict]:
     """Show the source of every selected side and its required companion as of the alert."""
-    from engine import BOOKS
+    from study.engine import BOOKS
 
     latest = {e.key: e for e in events if e.ms <= entry.ms}
     board = next((b for b in clocks(events) if b.now == entry.ms), None)

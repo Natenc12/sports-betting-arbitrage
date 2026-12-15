@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="370" viewBox="0 0 860 370" role="img" aria-labelledby="title desc">
+<title id="title">Margin after assumed costs</title>
+<desc id="desc">Conditional margin on the best available cover. Shaded spans have no qualifying cover. The first purchase is assumed.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="370" fill="#f7f7f0"/>
+<g class="standard">
+<text x="29.000" y="40.000" font-size="25" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">Margin after assumed costs</text>
+<path d="M445 34h26" stroke="#00665f" stroke-width="4" fill="none"/>
+<text x="481.000" y="40.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Priced</text>
+<rect x="558.00000" y="26" width="22.00000" height="14" fill="#f5dccb"/>
+<text x="590.000" y="40.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">No cover</text>
+<path d="M706.0000 28h14l-7 10z" stroke="none" stroke-width="1" fill="#a63d1d"/>
+<text x="726.000" y="40.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Brief gap</text>
+</g>
+<g class="compact" display="none">
+<text x="29.000" y="42.000" font-size="35" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">Simulated margin</text>
+<rect x="448.00000" y="22" width="28.00000" height="20" fill="#f5dccb"/>
+<text x="488.000" y="42.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">No cover</text>
+<path d="M657.0000 27h14l-7 10z" stroke="none" stroke-width="1" fill="#a63d1d"/>
+<text x="683.000" y="42.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Brief gap</text>
+</g>
+<rect x="812.17548" y="68" width="1.53276" height="200" fill="#f5dccb"/>
+<path d="M805.9419 57h14l-7 10z" stroke="none" stroke-width="1" fill="#a63d1d"/>
+<path d="M92.0 68V268" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="92.000" y="293.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Alert</text>
+</g>
+<g class="compact" display="none">
+<text x="92.000" y="304.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Alert</text>
+</g>
+<path d="M236.6 68V268" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="236.600" y="293.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">1 min</text>
+</g>
+<g class="compact" display="none">
+<text x="236.600" y="304.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">1 min</text>
+</g>
+<path d="M381.2 68V268" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="381.200" y="293.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">2 min</text>
+</g>
+<g class="compact" display="none">
+<text x="381.200" y="304.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">2 min</text>
+</g>
+<path d="M525.8 68V268" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="525.800" y="293.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">3 min</text>
+</g>
+<g class="compact" display="none">
+<text x="525.800" y="304.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">3 min</text>
+</g>
+<path d="M670.4 68V268" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="670.400" y="293.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">4 min</text>
+</g>
+<g class="compact" display="none">
+<text x="670.400" y="304.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">4 min</text>
+</g>
+<path d="M815.0 68V268" stroke="#c7d4cd" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<g class="standard">
+<text x="815.000" y="293.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">5 min</text>
+</g>
+<g class="compact" display="none">
+<text x="815.000" y="304.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">5 min</text>
+</g>
+<path d="M92 268H815" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<g class="standard">
+<text x="78.000" y="273.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">−$2</text>
+</g>
+<g class="compact" display="none">
+<text x="78.000" y="277.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">−$2</text>
+</g>
+<path d="M92 228H815" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<g class="standard">
+<text x="78.000" y="233.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">−$1</text>
+</g>
+<g class="compact" display="none">
+<text x="78.000" y="237.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">−$1</text>
+</g>
+<path d="M92 188H815" stroke="#425f5d" stroke-width="1.5" fill="none"/>
+<g class="standard">
+<text x="78.000" y="193.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$0</text>
+</g>
+<g class="compact" display="none">
+<text x="78.000" y="197.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$0</text>
+</g>
+<path d="M92 148H815" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<g class="standard">
+<text x="78.000" y="153.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$1</text>
+</g>
+<g class="compact" display="none">
+<text x="78.000" y="157.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$1</text>
+</g>
+<path d="M92 108H815" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<g class="standard">
+<text x="78.000" y="113.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$2</text>
+</g>
+<g class="compact" display="none">
+<text x="78.000" y="117.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$2</text>
+</g>
+<path d="M92 68H815" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<g class="standard">
+<text x="78.000" y="73.000" font-size="16" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$3</text>
+</g>
+<g class="compact" display="none">
+<text x="78.000" y="77.000" font-size="27" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$3</text>
+</g>
+<path d="M92.00000 111.2639 H92.20726 V179.5509 H92.65793 H92.66516 V137.9125 H93.62434 V111.2639 H235.14918 V137.9125 H237.68932 V111.2639 H240.08486 H382.28932 V215.8738 H383.78111 V137.9125 H385.56933 V111.2639 H524.90107 V137.9125 H525.98798 V111.2639 H666.12466 V137.9125 H667.57307 V111.2639 H812.17548 M813.70824 137.9125 H815.00000" stroke="#00665f" stroke-width="3" fill="none"/>
+<g class="standard">
+<text x="29.000" y="331.000" font-size="15" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">SmartStake MLB (2026)   /   Fixed first stake   /   Initial total outlay of $100</text>
+</g>
+<g class="compact" display="none">
+<text x="29.000" y="346.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">SmartStake MLB (2026)   /   Fixed first stake</text>
+</g>
+</svg>
