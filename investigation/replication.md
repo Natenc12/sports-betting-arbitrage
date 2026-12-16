@@ -1,18 +1,42 @@
 # How to check the results
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md) · [NBA decisions](orders/README.md) · [Sources](sources.md)
 
-Everything in the [research guide](README.md) is readable on GitHub. The commands below are for readers who want to check a claim. Run them from the repository root. The programs work on local files. There is no live feed, account connection or order interface.
+Everything in the [research guide](README.md) is readable on GitHub. The commands below are for readers who want to check a claim. Run them from the repository root. The programs work on local files. There is no live feed, account connection or order interface. The programs simulate the study’s orders. The [completed purchases](receipts.md) chapter also examines other people’s recorded trades.
+
+## Start here
+
+These five commands need only Python 3.9 or newer and the files in this repository. None of them uses the network.
+
+```sh
+python3 -m investigation
+python3 -m investigation.nba --signal S01
+python3 replay.py
+python3 -m investigation.montreal
+python3 -m study.cadence
+```
+
+| Command | What it shows | What it cannot show |
+| --- | --- | --- |
+| `python3 -m investigation` | Reconciles the headline figures with the evidence tables, then replays the NBA repeat test. It recomputes denominators, cross-checks related tables and stops on the first mismatch. | Whether a quoted price could have been bought. |
+| `python3 -m investigation.nba` | Replays the 22 repeat-test triggers at a fixed 5 ms each way from the [decision extract](orders/README.md). Add `--signal S16` to see the recorder’s decision times, limits, quantities, venue arrivals and charges for one signal. The total reconciles exactly to a net of **−$2.0339283**. `python3 -m investigation.decisions` prints the [decision table](orders/README.md#all-22-decisions). | The raw feed, which messages the recorder missed, lags that varied by order, and whether the venue would have accepted each order. |
+| `python3 replay.py` | Rebuilds the 12 [MLB alerts](../cases/README.md) from 810,060 included messages. [Baseball instructions](../docs/replication.md) | How often alerts occur across the full archive, because the extract was enriched with selected cases. |
+| `python3 -m investigation.montreal` | Proves with exact fractions that the four [Vegas at Montreal](scores.md#the-four-ticket-hockey-case) prices cover every legal final score and that no smaller set does. The modeled minimum at 72 shares each is +$13.9348656. With NumPy installed it repeats the check with a second, independent algorithm. | Whether the four orders would have filled. The [selected observations](scores.md#the-four-ticket-hockey-case) suffice to reconstruct the one-second hold and repair, but the full recording is excluded. |
+| `python3 -m study.cadence` | Checks the 12 MLB alerts and compares six of them with 75 earlier windows in the same games. [Cadence results](../docs/cadence.md) | The remaining six MLB alerts have no eligible comparison. The [three-league result](timing.md) also includes nine college football alerts. |
+
+The NBA replay is the most complete decision-level example. It fixes the delay at 5 ms. The other delays in [basketball.csv](ledger/basketball.csv) remain summary results.
 
 ## What is reproducible?
 
 | Claim | What is here | Where the check stops |
 | --- | --- | --- |
 | [Source volume](archive.md) | File metadata for [127 SmartStake files](ledger/files.csv), [22 hourly recordings](ledger/recordings.csv) and [194 NFL file versions](ledger/versions.csv) | Totals and consistency are checkable here. Verifying original file contents requires those files. |
-| [Baseball](../docs/baseball.md) | [810,060 selected messages](../evidence/README.md), exact decision histories, renderer and full scan code | The included extract is deliberately enriched with selected cases. Estimating frequency requires the full source. |
+| [Baseball](../docs/baseball.md) | [810,060 selected messages](../evidence/README.md), exact decision histories, renderer, full scan code and the [cadence comparison](../docs/cadence.md) | The included extract is deliberately enriched with selected cases. Estimating frequency requires the full source. |
 | [Three-league decisions](timing.md) | Fixture checks, eight screens, 972 decisions and 210 primary checkpoints | Rebuild from 101 public source files using the instructions below. |
 | [Monthly costs](costs.md) | Usage, preselected candidates, subscription alternatives, daily payout arithmetic | Repricing and choosing menus are reproducible. The initial raw sportsbook scan is summarized. |
-| [Basketball](basketball.md), [soccer](exchanges.md), [completed purchases](receipts.md) | Scenario tables, daily resampling, order logic, shared score and quantity checks | Reconstructing all quote arrivals or matching transactions requires source recordings, identities and the original processing pipeline. |
+| [Basketball repeat test](basketball.md) | Every 5 ms decision for the 22 triggers in the [order extract](orders/README.md), plus scenario tables and daily resampling | Delays other than 5 ms and the original 115-game study are summaries. Raw feed membership, varying lags and venue acceptance stay outside. |
+| [Soccer](exchanges.md) | [Settlement groups](ledger/soccer.csv) with YES and NO set counts and simulated payouts | Individual match decisions and quote arrivals require the source recordings. |
+| [Completed purchases](receipts.md) | Grouped matches, shared score and quantity checks | Individual transaction histories are excluded. Failed orders cannot be observed. |
 | [Score constraints](scores.md) | Exact payoff proof, feasibility solver and independent flow algorithm | The Montreal proof and synthetic comparisons run here. The 22 million interval search is reported in aggregate. |
 | [Lineups](lineups.md), [player prices](players.md) | Checks by date, market, rule and window | The date bootstrap runs here. Upstream identity joins and restricted observations are omitted. |
 | [C++ timing](compute.md) | Hourly measurements, alert timings, benchmark source and synthetic input | Timings depend on machine and input. Repeating the historical run needs the normalized tapes. |
@@ -31,6 +55,7 @@ python3 -m unittest discover -s tests
 
 | To inspect | Run |
 | --- | --- |
+| One [NBA decision](orders/README.md) with every attempt | `python3 -m investigation.nba --signal S01` |
 | Current [source manifest](archive.py) without source files | `python3 -m investigation.archive` |
 | [Daily result](costs.py) at one cent per dollar of payout | `python3 -m investigation.costs --bps 100 --fee 30` |
 | [456 monthly combinations](menus.py) and low-usage exceptions | `python3 -m investigation.menus` |
@@ -43,15 +68,32 @@ python3 -m unittest discover -s tests
 
 ## Optional dependencies
 
-The full checks were run with Python 3.12, DuckDB 2.0.1 and NumPy 2.5.5. To install the optional packages from an existing local wheel directory, replace `/path/to/wheels` below. The two native programs require a C++17 compiler named `c++` on the path. Use a little-endian system with IEEE binary64 doubles.
+The full checks were run with Python 3.12, DuckDB 2.0.1 and NumPy 2.5.5. The two native programs require a C++17 compiler named `c++` on the path. Use a little-endian system with IEEE binary64 doubles.
+
+**With internet access.** A normal install from the Python Package Index is the simplest route. It is a one-time step you run yourself.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r investigation/requirements.txt
+```
+
+**Without internet access.** Install from an existing local wheel directory. Replace `/path/to/wheels` with its location.
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install --no-index --find-links /path/to/wheels -r investigation/requirements.txt
+```
+
+Either way, the checks below then run offline.
+
+```sh
 .venv/bin/python -m investigation.resample
+.venv/bin/python -m investigation.montreal
 .venv/bin/python -m investigation.demo
 .venv/bin/python -m unittest discover -s tests
 ```
+
+No program in this repository installs packages, downloads data or sends orders on its own. The only download step is the explicit [baseball source fetch](../docs/replication.md#rebuild-the-full-scan).
 
 The [resampling code](resample.py) repeats the NBA calculation with seed 112023 and 10,000 draws, and the lineup calculation with seed 726 and 5,000 draws. [The native demo](demo.py) creates temporary synthetic data and compiles the [sportsbook screen](native/screen.cpp) and [exchange timing program](native/benchmark.cpp). The [score search tests](../tests/test_score_search.py) compare feasible outcomes and portfolio constraints using independent algorithms.
 

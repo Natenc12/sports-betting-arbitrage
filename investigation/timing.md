@@ -2,9 +2,11 @@
 
 [The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
-**Nineteen pairs still looked profitable. None had two new qualifying price reports.** Those statements can both be true. An archive can carry forward a price it has not seen again.
+**Nineteen of 21 pairs still looked profitable after five seconds. None had two new qualifying price reports.** Both statements can be true because an archive carries a price forward until it records a new one. The zero has to be read against how often these prices were reported at all. For the MLB selections, a new message within five seconds was rare, so this test cannot separate a price that stayed on offer from one that was withdrawn.
 
 This replay uses 112,407,210 pregame records across Major League Baseball, college football and the NFL. The [input audit](archive.md) follows the 371.8 million raw rows through eligibility. It is a separate experiment from the [periodic scan study](retail.md).
+
+The 21 alerts come from three leagues. Twelve are MLB games, which the [MLB study](../docs/baseball.md) and the [case histories](../cases/README.md) follow one by one. Nine are college football games. The NFL screen produced none. Figures quoted for the 12 MLB alerts describe that subset only.
 
 ## One decision per game
 
@@ -37,6 +39,19 @@ Both searches start from scratch. A later opportunity can qualify with a backup 
 
 At 120 seconds, one pair passed the new-report test. Its presence there says nothing about continuous availability. See the [individual checkpoints](ledger/checkpoints.csv) and [all rule summaries](ledger/clocks.csv).
 
+### How often did the selected MLB prices report?
+
+A count of zero fresh pairs is informative only if fresh reports were expected. I measured this for the 12 MLB alerts, whose 24 selected prices are the two sides chosen at each alert.
+
+| Selected MLB prices | Count |
+| --- | ---: |
+| Any later message within 5 seconds | 2 of 24 |
+| Any later message within 5 minutes | 22 of 24 |
+| No message within 5 minutes | 2 of 24 |
+| Median wait among the 22 observed | 60.07 s |
+
+The first new messages for those two prices arrived at 273 ms and 282 ms in different games. No MLB alert had a later message on both selected sides within five seconds. The strict matching rule found a comparison for just two of the 12 alerts. A [broader check](../docs/cadence.md) found 75 earlier five-second windows in six games, with no pair reporting on both sides. That makes silence weak evidence that a price disappeared. I have no equivalent measurement for the nine college football alerts. [First later message on each selected price](../evidence/next.csv)
+
 ## What was at risk?
 
 Keep the first stake fixed. Recalculate the second stake to obtain the same gross payout on either outcome. The priced margin includes the half-cent allowance. In the last column every unresolved first stake loses. Each row restarts from the original alerts.
@@ -54,14 +69,16 @@ Totals use unrounded stakes. A missing record is an unknown purchase outcome. Th
 
 ## What changed with the clock?
 
-| Maximum age at selection | Two books | Third-book backup |
-| --- | ---: | ---: |
-| 5 seconds | 52 | 1 |
-| 60 seconds | 213 | 21 |
-| 2 minutes | 245 | 35 |
-| 15 minutes | 331 | 74 |
+| Maximum age at selection | Two books, three leagues | Third-book backup, three leagues | Two books, MLB | Third-book backup, MLB |
+| --- | ---: | ---: | ---: | ---: |
+| 5 seconds | 52 | 1 | 28 | 1 |
+| 60 seconds | 213 | 21 | 102 | 12 |
+| 2 minutes | 245 | 35 | 121 | 20 |
+| 15 minutes | 331 | 74 | 152 | 43 |
 
-Those eight rules produce 972 first selections across 331 distinct IDs. The main calculation timestamps football price runs at their start. A separate sensitivity also credits their final resends as they arrive. Under that clock, the primary NFL count rises from zero to one. See the `ends` rows in [the clock comparison](ledger/clocks.csv).
+The MLB columns are a subset of the three-league columns. Moving the age limit from five seconds to 15 minutes takes the backup-qualified count from 1 to 74 across the three leagues and from 1 to 43 in MLB. The number of opportunities therefore depends mostly on how long a silent price is assumed to remain usable. [MLB age sensitivity](../docs/sensitivity.md#how-old-is-too-old)
+
+The eight three-league rules produce 972 first selections across 331 distinct IDs. The main calculation timestamps football price runs at their start. A separate sensitivity also credits their final resends as they arrive. Under that clock, the primary NFL count rises from zero to one. See the `ends` rows in [the clock comparison](ledger/clocks.csv).
 
 Of the 84,044,794 records with usable prices, the amount field was blank on 83,807,826 and zero on 236,968. **None recorded positive size.** A book can be quiet while willing to accept a purchase. A disconnected feed can be equally quiet. Neither condition establishes how fast a program would have to be.
 

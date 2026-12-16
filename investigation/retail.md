@@ -28,6 +28,8 @@ The full screen used the archive labels BetMGM, BetRivers, DraftKings, Fanatics,
 | Aug 24–Nov 1 | 1,939 | 4,828,128 | 189 | 23 | 22 | +$21.10 | +$9.92 |
 | Nov 2–Dec 13 | 2,939 | 3,997,476 | 393 | 45 | 39 | +$57.91 | +$38.02 |
 
+Across all three windows the 71 checked decisions cost $7,101.04 and returned $7,230.34 before the reserve. The result was **+$93.15** at half a cent per dollar of payout and **+$57.00** at one cent. I added the [unrounded margins](ledger/competitions.csv) before rounding to cents. Men’s college basketball supplied $52.56 at the lower reserve.
+
 Amounts are simulated on checked cases before any data bill. The one-cent column changes the charge on the same cases. It does not rerun selection. The six-week sample was examined first. The earlier periods tested the rule retrospectively using the same source. This is a comparison across seasons with different sport mixes and recording intervals. Annualizing it would be misleading.
 
 | Competition | Game IDs | Comparisons | Gap | First decision | Checked |

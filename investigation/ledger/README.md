@@ -1,12 +1,12 @@
 # Evidence by question
 
-[The second price](../../README.md) · [Research guide](../README.md) · [Sources](../sources.md) · [Reproduction guide](../replication.md)
+[The second price](../../README.md) · [Research guide](../README.md) · [Sources](../sources.md) · [NBA decisions](../orders/README.md) · [Reproduction guide](../replication.md)
 
-These **75 CSV tables** contain 8,077 rows of file information, selected public cases and numerical results. Each link opens a table directly on GitHub. The [separate MLB extract](../../evidence/README.md) contains the message-level history for the detailed baseball replay.
+These **75 CSV tables** contain 8,077 rows of file information, selected public cases and numerical results. Each link opens a table directly on GitHub. The following extracts sit outside this count. The [MLB extract](../../evidence/README.md) contains the message-level history for the detailed baseball replay. The [NBA decision extract](../orders/README.md) records every simulated attempt for the 22 repeat-test triggers at 5 ms. Its total equals the `stress` value of −2.0339283 in the reserved, cheaper-first, 5 ms row of `basketball`. The [hockey example](../scores.md#the-four-ticket-hockey-case) includes selected prices and sizes for one four-claim portfolio.
 
 **Units.** Monetary values are dollars unless listed as cents, unit stakes or percentages. An empty value means unavailable or inapplicable. A zero is a recorded or calculated zero. In the order replays `floor` generally subtracts purchase costs and recorded fees. `stress` also deducts the chosen reserve. Time conventions vary by source. Check the linked chapter before joining tables.
 
-**Scope.** Variant rows often use the same prices. Comparing rules is appropriate. Adding their dollar results or sample sizes is usually meaningless. The original source recordings, address histories and restricted player quotes stay outside this repository.
+**Scope.** Variant rows often use the same prices. Comparing rules is appropriate. Adding their dollar results or sample sizes is usually meaningless. The original source recordings, address histories and restricted player quotes stay outside this repository. [Sources](../sources.md) gives the attribution and terms for each table's inputs.
 
 
 ## [Source coverage](../archive.md)
@@ -69,7 +69,7 @@ These **75 CSV tables** contain 8,077 rows of file information, selected public 
 | [snapshots](snapshots.csv) | 14 | Compact market comparisons by sport and contract relationship. `episodes` counts positive runs. |
 | [recheck](recheck.csv) | 12 | Earlier starts compared with full books on the venue or collector clock. `lag` is milliseconds. |
 | [soccer_scope](soccer_scope.csv) | 3 | One row per feed family for the 15 soccer hours. `games_hit` counts matches with at least one signal before the kickoff filter. |
-| [soccer](soccer.csv) | 4 | 167 matches after scheduled kickoff. `gain` grades the remaining risk at recorded scores. `low` and `high` bound it. |
+| [soccer](soccer.csv) | 4 | 167 matches after scheduled kickoff. `gain` grades the remaining risk at recorded scores. `low` and `high` bound it. `yes` and `no` count sets by contract type. At five shares a YES set pays $5 and a NO set pays $10. `payout` totals the simulated payout, using final scores for exposed positions. |
 | [pregame](pregame.csv) | 7 | Independent matches in the same hours. `triggers` counts matches and `positives` counts qualifying times. |
 | [passive](passive.csv) | 4 | Pregame soccer bids with the specified activation delay and matching proxy. |
 

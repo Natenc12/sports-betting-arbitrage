@@ -13,7 +13,8 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 from investigation import audit, costs, demo, menus, plots, resample
-from investigation.archive import MANIFEST, audit as audit_manifest
+from investigation.archive import MANIFEST
+from investigation.archive import audit as audit_manifest
 from investigation.tables import LEDGER, read, total
 
 ROOT = LEDGER.parents[1]
@@ -24,7 +25,7 @@ class PublishedChecks(unittest.TestCase):
     def test_all_csv_tables_have_descriptions_and_counts(self):
         index = (LEDGER / "README.md").read_text(encoding="utf-8")
         found = re.findall(
-            r"^\| \[[^\]]+\]\(([a-z_]+)\.csv\) \| ([\d,]+) \|", index, re.M
+            r"^\| \[[^\]]+\]\(([a-z_]+)\.csv\) \| ([\d,]+) \|", index, re.MULTILINE
         )
         self.assertCountEqual(
             [n for n, _ in found], [p.stem for p in LEDGER.glob("*.csv")]
@@ -38,7 +39,7 @@ class PublishedChecks(unittest.TestCase):
 
     def test_designs_cover_every_number_once(self):
         source = (LEDGER.parent / "protocols" / "README.md").read_text(encoding="utf-8")
-        plans = re.findall(r"^- \[(\d+)\. ", source, re.M)
+        plans = re.findall(r"^- \[(\d+)\. ", source, re.MULTILINE)
         self.assertEqual(sorted(int(x) for x in plans), list(range(1, 67)))
 
     def test_distinct_archives_and_distinct_workloads(self):
@@ -60,15 +61,17 @@ class PublishedChecks(unittest.TestCase):
     def test_no_recording_can_contribute_twice_under_a_new_hour(self):
         records = read("recordings")
         records[-1]["sha256"] = records[0]["sha256"]
-        with patch.object(
-            audit,
-            "read",
-            side_effect=lambda name, **kw: (
-                records if name == "recordings" else read(name, **kw)
+        with (
+            patch.object(
+                audit,
+                "read",
+                side_effect=lambda name, **kw: (
+                    records if name == "recordings" else read(name, **kw)
+                ),
             ),
+            self.assertRaisesRegex(ValueError, "Duplicate key"),
         ):
-            with self.assertRaisesRegex(ValueError, "Duplicate key"):
-                audit.recordings()
+            audit.recordings()
 
     def test_exchanges(self):
         self.assertEqual(audit.exchange(), (22375273, Decimal("-2.0339283")))
@@ -151,6 +154,7 @@ class PublishedChecks(unittest.TestCase):
             "72,530,789",
             "9,368,825",
             "4,931,317,180",
+            "+6.97",
             "-2.03",
             "42,655",
             "2,291",

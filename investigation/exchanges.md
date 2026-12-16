@@ -4,7 +4,7 @@
 
 An exchange shows how many shares are offered at a price. A sportsbook price history often leaves that out. Visible quantity gives the replay a stricter test. It still leaves open who got to buy first.
 
-The strongest demonstration was a **three-outcome soccer market**. Back home, draw and away on common settlement terms. One pays. Even the positions eventually covered on all three outcomes lost **$47.50** in the delay model.
+The strongest demonstration was a **three-outcome soccer market**. Home, draw and away settle on common terms, so exactly one of them happens. A complete set can be bought in either direction. YES on all three pays on one contract. NO on all three pays on two. At five shares a contract, a complete YES set returns $5 and a complete NO set returns $10. Even the positions eventually covered on all three outcomes lost **$47.50** in the delay model.
 
 ## Three prices and two deadlines
 
@@ -23,15 +23,17 @@ Use the first qualifying instant per match on the recorder clock. The three book
 
 **Second deadline.** If only some purchases succeed, wait another 100 ms for their replies. Use prices now visible to set new limits on each missing side once. Repeat the same timing. Each side buys all five shares or none. The modeled order never changes the book.
 
-| Result | Matches | At submitted limits | With every better price |
-| --- | ---: | ---: | ---: |
-| Covered on the first try | 57 | +$7.81 | +$9.62 |
-| Covered after retry | 78 | −$55.32 | −$35.45 |
-| Still exposed, using the scores | 30 | −$6.95 | −$2.05 |
-| Bought nothing | 2 | $0.00 | $0.00 |
-| **Total** | **167** | **−$54.46** | **−$27.88** |
+| Result | Matches | YES sets | NO sets | Payout | At submitted limits | With every better price |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Covered on the first try | 57 | 21 | 36 | $465 | +$7.81 | +$9.62 |
+| Covered after retry | 78 | 34 | 44 | $610 | −$55.32 | −$35.45 |
+| Still exposed, using the scores | 30 | 16 | 14 | $115 | −$6.95 | −$2.05 |
+| Bought nothing | 2 | 1 | 1 | $0 | $0.00 | $0.00 |
+| **Total** | **167** | **72** | **95** | **$1,190** | **−$54.46** | **−$27.88** |
 
-The initial quotes implied **+$29.53**. At submitted limits, purchases cost $1,244.46. The 30 uncovered positions make the final result score-dependent. Allowing all outcomes takes the total from **−$124.46 to +$25.54**. At the actual scores 13 of 15 days lost money. Totals use unrounded values.
+The initial quotes implied **+$29.53**. At submitted limits, purchases cost $1,244.46 and returned $1,190 at the recorded scores. A covered set pays the same whatever the score, so its payout follows from the direction alone. On the first try 21 YES sets at $5 and 36 NO sets at $10 return $465. Counting one winning contract per set would give $285.
+
+The 30 uncovered positions hold some legs of a set and miss others. Their $115 is what the recorded scores paid. Across all possible scores they could have returned between $45 and $195. Allowing all outcomes takes the total from **−$124.46 to +$25.54**. At the actual scores 13 of 15 days lost money. The two matches that bought nothing are counted at zero. Totals use unrounded values.
 
 A separate test used **227 other matches** during the same hours. Of 196 eligible matches, six showed a pregame gap before fees. None qualified after fees across 364,993 eligible times. A simulation offering prices in advance found no qualifying trade for 57 bids.
 

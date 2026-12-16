@@ -7,7 +7,7 @@ from decimal import Decimal
 from itertools import combinations
 from statistics import median
 
-from . import costs
+from . import costs, earnings, nba
 from .archive import MANIFEST, audit
 from .scores import MONTREAL, payoff_floor
 from .tables import close, read, require, total, unique
@@ -35,6 +35,13 @@ def recordings():
 
 
 def soccer():
+    """Reconcile each soccer group with the payout its contracts allow.
+
+    A set holds five shares on each of home, draw and away. Exactly one result
+    happens, so a complete YES set pays one contract and a complete NO set pays two.
+    """
+    shares = Decimal(5)
+    complete = {"yes": shares, "no": 2 * shares}
     summary = read("soccer")
     bins = unique(summary, "outcome")
     require(
@@ -51,10 +58,50 @@ def soccer():
         "Recording days",
     )
     for item in summary:
-        floor, grade, ceiling = (Decimal(item[k]) for k in ("low", "gain", "high"))
+        label = item["outcome"]
+        matches, yes, no = (int(item[k]) for k in ("matches", "yes", "no"))
+        require(
+            min(yes, no) >= 0 and yes + no == matches,
+            f"YES and NO sets must add up to the {label} matches",
+        )
+        cost, floor, grade, ceiling, payout = (
+            Decimal(item[k]) for k in ("cost", "low", "gain", "high", "payout")
+        )
+        require(
+            cost + grade == payout,
+            f"Cost plus gain must equal payout for {label}",
+        )
         require(floor <= grade <= ceiling, "Soccer settlement outside possible range")
-        if item["outcome"] != "exposed":
-            require(floor == ceiling, "A covered position must pay once")
+        require(payout % shares == 0, f"Whole contracts of five shares for {label}")
+        full = yes * complete["yes"] + no * complete["no"]
+        if label in ("first", "retry"):
+            require(floor == ceiling, "A covered position has one possible payout")
+            require(
+                payout == full,
+                f"A complete set pays $5 for YES and $10 for NO in {label}",
+            )
+        elif label == "exposed":
+            # Each partial set can land one contract either way, depending on the score.
+            least, most = cost + floor, cost + ceiling
+            require(
+                ceiling - floor == shares * matches
+                and 0 <= least <= payout <= most <= full
+                and least <= full - shares * matches,
+                "Exposed payout outside what the held legs allow",
+            )
+        else:
+            require(
+                all(
+                    Decimal(item[k]) == 0
+                    for k in ("cost", "gain", "improved", "low", "high", "payout")
+                ),
+                "Unfilled matches cost and pay nothing",
+            )
+        if label in ("first", "retry", "exposed"):
+            require(
+                Decimal(item["improved"]) >= grade,
+                f"Price improvement cannot lower the gain for {label}",
+            )
     return n, *(round(total(summary, k), 2) for k in ("ideal", "gain", "low", "high"))
 
 
@@ -83,6 +130,11 @@ def grades():
     )
 
 
+def retail_margins(cells):
+    """Sum all windows before rounding to cents, holding selection fixed."""
+    return total(cells, "half_cent"), total(cells, "one_cent")
+
+
 def retail():
     cells = read("competitions")
     unique(cells, "period", "league")
@@ -91,6 +143,11 @@ def retail():
             int(r[k]) for k in ("boards", "games", "buffered", "decisions", "checked")
         ]
         require(counts == sorted(counts, reverse=True) and counts[-1] >= 0, str(r))
+        for field, rate in (("half_cent", "0.005"), ("one_cent", "0.01")):
+            # Three amounts per decision, each rounded to ten decimal places.
+            rounding = Decimal("0.00000000015") * counts[-1]
+            net = Decimal(r["payout"]) * (1 - Decimal(rate)) - Decimal(r["outlay"])
+            close(net, r[field], f"{r['period']} {r['league']} {field}", rounding)
     for label in ("first", "twice"):
         require(
             total(read("pools", strategy=label, period="total"), "n_sets")
@@ -382,6 +439,10 @@ def report():
     print(
         f"Retail       {boards:,} comparisons, {games:,} IDs, {gaps} with a gap, {decisions} first decisions, {checked} checked"
     )
+    half, full = retail_margins(read("competitions"))
+    print(
+        f"Before data  {half:+.2f} after a half-cent reserve, {full:+.2f} after a full cent"
+    )
     alerts, paths, n, held, renewed = mainlines(counts)
     print(
         f"Mainlines    {alerts} decisions across eight rules, {paths} primary checkpoints"
@@ -395,7 +456,10 @@ def report():
     )
     states, net = exchange()
     print(f"Score test   {states:,} states including empty intervals")
-    print(f"Separate NBA games   ${net:+.2f} at an assumed 5 ms each way")
+    original = earnings.original()
+    replayed = nba.verify()
+    require(replayed == net, f"NBA replay {replayed} differs from ledger {net}")
+    print(f"NBA at 5 ms each way   original ${original:+.2f}   repeat ${replayed:+.2f}")
     separate, joint, actual = receipts()
     print(
         f"Completed pairs   sum of minima {separate:+.6f}, shared score {joint:+.6f}, on final scores {actual:+.6f}"

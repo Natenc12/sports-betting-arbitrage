@@ -2,7 +2,11 @@
 
 import csv
 import unittest
+from decimal import Decimal
+from unittest.mock import patch
 
+from investigation import audit
+from investigation.tables import read
 from replay import ROOT
 
 DATA = ROOT / "investigation" / "ledger"
@@ -39,12 +43,46 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(sum(int(f["rows"]) for f in files), 1_251_154_157)
         self.assertEqual(len({f["dataset"] for f in files}), 6)
 
+    def test_retail_margins_add_before_rounding(self):
+        totals = audit.retail_margins(read("competitions"))
+        self.assertEqual(totals, (Decimal("93.1476832596"), Decimal("56.9959968909")))
+        self.assertEqual([f"{x:.2f}" for x in totals], ["93.15", "57.00"])
+
+    def test_retail_catches_an_incorrect_sign_in_each_reserve(self):
+        for field in ("half_cent", "one_cent"):
+            with self.subTest(field=field):
+                cells = read("competitions")
+                row = next(
+                    r for r in cells if r["league"] == "ncaab" and r["period"] == "six"
+                )
+                row[field] = str(-Decimal(row[field]))
+
+                def changed(name, *, cells=cells, **filters):
+                    return cells if name == "competitions" else read(name, **filters)
+
+                error = self.assertRaisesRegex(ValueError, f"ncaab.*{field}")
+                with patch.object(audit, "read", changed), error:
+                    audit.retail()
+
     def test_competitions_include_the_zeros(self):
         cells = rows("competitions")
         self.assertEqual(len({(r["period"], r["league"]) for r in cells}), len(cells))
         self.assertEqual(
             {r["league"] for r in cells},
-            set("mlb kbo nfl ncaaf nba ncaab wnba nhl worldcup epl laliga ucl".split()),
+            {
+                "mlb",
+                "kbo",
+                "nfl",
+                "ncaaf",
+                "nba",
+                "ncaab",
+                "wnba",
+                "nhl",
+                "worldcup",
+                "epl",
+                "laliga",
+                "ucl",
+            },
         )
         self.assertEqual(sum(int(r["games"]) for r in cells), 5893)
         self.assertEqual(sum(int(r["boards"]) for r in cells), 9_368_825)

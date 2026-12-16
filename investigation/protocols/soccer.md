@@ -22,7 +22,7 @@ Use the same **19:00–20:00 UTC** hour on all six Saturdays and Sundays for thr
 
 One of the three YES shares pays one. Two of the three NO shares pay one each. Require recent two-sided quotes no more than five seconds old, at least five shares per leg, positive locked margin at the published fees and no gap at the moment of choosing. Compare no fees, the 0.05 schedule, and an added 0.005 of cost per unit of payout. Also check the selling equivalent through the opposite token, price coherence and larger size. Use a second screen that permits quiet books. Interpret every result as a quote test subject to identical resolution and full execution. Do not treat the odds as proof of a fill. Count first episodes per game under each separate policy, including a quick screen and a wait-for-persistence policy. Check the effects of 100 ms, 1 s and 5 s of extra delay. Use the capture clock for discovery and the market clock for the price check, subject to publisher timestamps, ordering ambiguity, available coverage and an explicit record of missing observations. Show a monitor based on prices alone as a favorable upper scenario if size is unobservable. A minute or an hour cut is censoring, never a free zero.
 
-No income extrapolation. Do not change the project decision standard in PLAN.md.
+No income extrapolation. Do not change the project decision standard in [the original plan](scope.md#15-what-would-make-this-worth-building).
 
 ---
 

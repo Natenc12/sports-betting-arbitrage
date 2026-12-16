@@ -2,7 +2,7 @@
 
 [The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
-**The cleanest exception was a hockey game.** Four prices could collectively cover every possible final score. Throw away any one of the four and some score loses. The prices coexisted for 22 milliseconds. The market had a one-second order delay.
+**The cleanest exception was a hockey game.** Four prices could collectively cover every possible final score. Throw away any one of the four and some score loses. The recorder showed all four prices together for a single 22-millisecond price-state interval. That figure describes the recorder's view only. The full price history is omitted, and the interval does not measure how long all four purchases were possible at the venue. The market had a one-second order delay.
 
 ## The four-ticket hockey case
 
@@ -21,7 +21,7 @@ The totals cover every result except **eight goals**. When the total is eight, t
 
 A 4–4 tie would break the proof. So would grading a total at the end of regulation and the other tickets after overtime. The rule matters as much as the price.
 
-**From proof to simulated purchases.** The cheapest share costs 1.4 cents. At least 72 are needed for a $1 purchase. Taking 72 of each costs $57.71 including modeled fees and pays at least $72 if all four go through. Reserving $0.36 leaves **+$13.93**. See [the exact arithmetic](certificates.py).
+**From proof to simulated purchases.** The cheapest share costs 1.4 cents. Buying 72 of each is the smallest equal quantity that spends at least $1 before fees on every claim. Taking 72 of each costs $57.71 including modeled fees and pays at least $72 if all four go through. Reserving $0.36 leaves **+$13.93**. See [the exact arithmetic](certificates.py).
 
 | Same four original limits, 5 ms of extra travel | Shares acquired in full on | Minimum simulated result |
 | --- | ---: | ---: |
@@ -30,6 +30,34 @@ A 4–4 tie would break the proof. So would grading a total at the end of regula
 | Same hold, then one attempt to repair missing sides | 3 of 4 | −$72.84 |
 
 The last row shows how a second attempt can increase exposure. This is a worst-case payoff on the acquired claims, before asking which team won. [All hockey variants](ledger/hockey.csv) · [Hockey design](protocols/scores.md)
+
+**Rerun it from the four prices.** `python3 -m investigation.montreal` rebuilds the 72-share position with exact fractions. Each share is charged its price plus a modeled fee of 5% × p × (1 − p).
+
+| Claim | Stake | Modeled fee | Cost |
+| --- | ---: | ---: | ---: |
+| Vegas wins by at least two | $16.560 | $0.6375600 | $17.1975600 |
+| Montreal wins by at least two | $1.008 | $0.0496944 | $1.0576944 |
+| At most seven goals | $28.080 | $0.8564400 | $28.9364400 |
+| At least nine goals | $10.080 | $0.4334400 | $10.5134400 |
+| Total | $55.728 | $1.9771344 | $57.7051344 |
+
+Every legal final score pays at least $72. The reserve is half a cent per dollar of that payout, or $0.36. The exact minimum is **+$13.9348656**. The command requires this to equal the published row at 5 ms of extra travel and the [exact certificate](certificates.py). Changing one price or the share count makes it fail.
+
+**Rebuilding the one-second hold.** The same command replays the held orders and the single repair from a compact set of recovered book observations. Each observation gives the best ask and the whole shares offered at that ask. All four books passed the quote quality checks at every observed time. Times are milliseconds after the four opening limits were sent. The observations are a small transformed extract of the [exchange recordings](sources.md#exchange-books-and-prices) from pendulumflow's Polymarket Orderbook Archive, used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) with the [collector's credits and terms](https://archive.pendulumflow.com/credits). The recordings themselves are not included. Every fill below is simulated.
+
+| Time and clock | Vegas by 2+ | Montreal by 2+ | At most 7 goals | At least 9 goals |
+| --- | ---: | ---: | ---: | ---: |
+| 0 ms, limits sent | 85 at $0.230 | 375 at $0.014 | 100 at $0.390 | 75 at $0.140 |
+| 5 ms, venue with no hold | 85 at $0.230 | 375 at $0.014 | 100 at $0.390 | 75 at $0.140 |
+| 1,005 ms, venue after the hold | 187 at $0.31, above limit | 375 at $0.014, **fills** | 85 at $0.66, above limit | 50 at $0.13, too few shares |
+| 1,010 ms, recorder decides repairs | 187 at $0.31, repair sent | Already held | 85 at $0.66, repair sent | 50 at $0.13, no repair |
+| 2,015 ms, venue receives repairs | 84 at $0.24, **fills** | Already held | 85 at $0.66, **fills** | 125 at $0.13, nothing sent |
+
+Each simulated order asks for all 72 shares. It fills when the ask is at or below its limit and at least 72 shares are offered. With no hold, all four fill at 5 ms. After the hold, only the Montreal claim fills. Its cost of $1.0576944 matches the ledger spend, and no other single claim has that cost. That claim pays nothing in some legal scores, so the minimum is −$1.4176944 after the $0.36 reserve.
+
+After at least one opening fills, the simulation checks each missing claim at 1,010 ms. It sends one repair at the current ask, provided the recorder shows at least 72 shares worth at least $1 before fees. The nine-goal book shows only 50 shares, so that claim gets no repair. Its 125 shares at 2,015 ms do not reopen the decision. Both repairs fill at 2,015 ms and are charged at their submitted limits. The Vegas claim therefore costs $0.31 a share although the ask had fallen to $0.24. The repairs add $23.09004 and $48.32784, bringing spend to $72.4755744. Without the nine-goal claim, a nine-goal game decided by one goal pays nothing. The reserve still applies to the planned $72 position, so the minimum is −$72.8355744. The command computes every one of these figures from the observations and stops if any differs from [hockey.csv](ledger/hockey.csv). It never copies a ledger value into its result.
+
+The same four prices also go through both solvers. Each price becomes a bound on cumulative probability, using its cost divided by 0.995 to absorb the reserve. The [network-flow check](score_flow.py) runs on the standard library and finds that no legal distribution of final scores fits the prices. With NumPy, the [threshold solver](score_constraints.py) finds that, after dividing each cost by 0.995, one unit of payout costs 0.1945124 less than it pays. Its certificate buys exactly the four claims in the table. Scaling back by 0.995 and 72 shares gives the same $13.9348656. As a synthetic control, raising the nine-or-more price from 14 to 35 cents removes the opportunity in both solvers, and the threshold solver then returns no certificate. The tests are in [test_montreal.py](../tests/test_montreal.py).
 
 ## Did that pattern recur?
 

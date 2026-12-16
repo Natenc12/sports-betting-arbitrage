@@ -2,7 +2,7 @@
 
 [Full investigation](../README.md) · [MLB study](baseball.md) · [Selection rules](README.md) · [Design history](design.md) · [All games](../cases/README.md)
 
-The number of alerts is highly sensitive to quote age and the backup requirement. A narrower finding held across three separate searches. At five seconds, no pair had both later reports and current boards at the original limits.
+The number of alerts depends heavily on quote age and the backup requirement. With a backup, MLB yields 1, 12, 20 and 43 alerts as the age limit moves from five seconds to 15 minutes. A narrower finding held across three separate searches. At five seconds, no pair had both later reports and current boards at the original limits. That zero says little about whether the prices stayed on offer, because only 2 of the 24 selected prices received any later message within five seconds.
 
 ## Three searches with different clocks
 
@@ -35,7 +35,7 @@ Every row below searches the archive again. The sample, event time and selected 
 | 120 seconds | 121 | 20 |
 | 900 seconds | 152 | 43 |
 
-A 15-minute cutoff allows quotes that a five-second rule has long discarded. The number of opportunities therefore depends on an assumption about how long silent prices remain usable. [Entry ledger](../evidence/entries.csv)
+A 15-minute cutoff allows quotes that a five-second rule has long discarded. The number of opportunities therefore depends on an assumption about how long silent prices remain usable. The same pattern holds in the [three-league replay](../investigation/timing.md#what-changed-with-the-clock), where the backup rule gives 1, 21, 35 and 74 alerts across MLB, college football and the NFL at the same four limits. The MLB counts above are part of those totals. [Entry ledger](../evidence/entries.csv)
 
 ## Does one provider drive the count?
 
@@ -67,7 +67,9 @@ Separately, **1,848,143** messages shared a selection key and timestamp with ano
 
 ## Is five seconds unusually quiet?
 
-A useful comparison would hold the game, books, sides, line and recent reporting pattern fixed. Only **two of 12** alerts had a suitable earlier comparison in the prior two hours. Neither those alerts nor their comparisons had a usable later report on each side in five seconds. That leaves too little evidence to attribute silence to arbitrage. [Matching rule](design.md#additional-diagnostics-chosen-for-the-standalone-study) · [Matches including failures](../evidence/matches.csv)
+The selected prices reported slowly. Only **2 of 24** received any later message within five seconds. Of the 22 that received one within five minutes, the median wait was **60.07 seconds**. The other 2 had no message in five minutes. At that pace two fresh reports within five seconds would be uncommon whether or not the prices stayed on offer. The five-second zero therefore cannot show that a price was live or withdrawn. [MLB reporting cadence](cadence.md)
+
+A useful comparison would hold the game, books, sides, line and recent reporting pattern fixed. Only **two of 12** alerts had a suitable earlier comparison in the prior two hours. Neither those alerts nor their comparisons had a usable later report on each side in five seconds. Two matched cases are too few to estimate how often both sides should have reported, or to attribute the silence to the alert. A [broader comparison](cadence.md) found no pair with two new reports in 75 earlier windows across six games. Two games supplied 62 of those windows. [Matching rule](design.md#additional-diagnostics-chosen-for-the-standalone-study) · [Matches including failures](../evidence/matches.csv)
 
 Over five minutes the first later batch was worse for 12 sides, unchanged for six, better for three, ambiguous for one and absent for two. Ten games had at least one initially worse report. Selecting unusually favorable prices can itself precede reversals. [First later reports](../evidence/next.csv)
 
