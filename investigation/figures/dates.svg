@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="476" viewBox="0 0 860 476" role="img" aria-labelledby="title desc">
+<title id="title">Which date fits the disputed grades?</title>
+<desc id="desc">-2 days: 495 matches in 1,667 available comparisons. -1 day: 472 matches in 1,636 available comparisons. +1 day: 2,291 matches in 2,302 available comparisons. +2 days: 533 matches in 1,677 available comparisons. +3 days: 528 matches in 1,788 available comparisons.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="476" fill="#f7f7f0"/>
+<rect x="0.00000" y="0" width="860.00000" height="5" fill="#00665f"/>
+<text x="29.000" y="53.000" font-size="34" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="start">Which date fits the disputed grades?</text>
+<g class="standard">
+<text x="30.000" y="87.000" font-size="20" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Share matching the same player and statistic on a nearby baseball date</text>
+</g>
+<g class="compact" display="none">
+<text x="30.000" y="94.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Share matching a nearby date</text>
+</g>
+<text x="29.000" y="153.000" font-size="26" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">-2 days</text>
+<rect x="160.00000" y="130" width="420.00000" height="30" fill="#e1e7de"/>
+<rect x="160.00000" y="130" width="124.71506" height="30" fill="#40577c"/>
+<text x="824.000" y="153.000" font-size="28" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">29.7%</text>
+<g class="standard">
+<text x="714.000" y="152.000" font-size="19" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">495/1,667</text>
+</g>
+<g class="compact" display="none">
+</g>
+<text x="29.000" y="212.000" font-size="26" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">-1 day</text>
+<rect x="160.00000" y="189" width="420.00000" height="30" fill="#e1e7de"/>
+<rect x="160.00000" y="189" width="121.17359" height="30" fill="#40577c"/>
+<text x="824.000" y="212.000" font-size="28" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">28.9%</text>
+<g class="standard">
+<text x="714.000" y="211.000" font-size="19" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">472/1,636</text>
+</g>
+<g class="compact" display="none">
+</g>
+<text x="29.000" y="271.000" font-size="26" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">+1 day</text>
+<rect x="160.00000" y="248" width="420.00000" height="30" fill="#e1e7de"/>
+<rect x="160.00000" y="248" width="417.99305" height="30" fill="#00665f"/>
+<text x="824.000" y="271.000" font-size="28" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">99.5%</text>
+<g class="standard">
+<text x="714.000" y="270.000" font-size="19" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">2,291/2,302</text>
+</g>
+<g class="compact" display="none">
+</g>
+<text x="29.000" y="330.000" font-size="26" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">+2 days</text>
+<rect x="160.00000" y="307" width="420.00000" height="30" fill="#e1e7de"/>
+<rect x="160.00000" y="307" width="133.48837" height="30" fill="#40577c"/>
+<text x="824.000" y="330.000" font-size="28" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">31.8%</text>
+<g class="standard">
+<text x="714.000" y="329.000" font-size="19" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">533/1,677</text>
+</g>
+<g class="compact" display="none">
+</g>
+<text x="29.000" y="389.000" font-size="26" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">+3 days</text>
+<rect x="160.00000" y="366" width="420.00000" height="30" fill="#e1e7de"/>
+<rect x="160.00000" y="366" width="124.02685" height="30" fill="#40577c"/>
+<text x="824.000" y="389.000" font-size="28" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">29.5%</text>
+<g class="standard">
+<text x="714.000" y="388.000" font-size="19" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">528/1,788</text>
+</g>
+<g class="compact" display="none">
+</g>
+<g class="standard">
+<text x="30.000" y="446.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Day 0 is the disputed game. Denominators vary with the available box scores.</text>
+</g>
+<g class="compact" display="none">
+<text x="30.000" y="448.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Day 0 is the disputed game.</text>
+</g>
+</svg>

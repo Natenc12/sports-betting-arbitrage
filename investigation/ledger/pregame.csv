@@ -1,0 +1,8 @@
+policy,games,reported,eligible,clocks,positives,triggers,episodes
+ask_only,227,203,203,404593,0,0,0
+fresh60,227,203,196,575897,0,0,0
+no_fee,227,203,196,364993,479,6,155
+no_size,227,203,203,404593,0,0,0
+published,227,203,196,364993,0,0,0
+wait1000,227,203,196,364993,0,0,0
+wait500,227,203,196,364993,0,0,0

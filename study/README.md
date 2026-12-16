@@ -1,6 +1,6 @@
-# How to follow a price through the code
+# How to follow an MLB price through the code
 
-[Main study](../README.md) · [Methods](../docs/README.md) · [Evidence](../evidence/README.md) · [Reproduction](../docs/replication.md)
+[Full investigation](../README.md) · [MLB study](../docs/baseball.md) · [Methods](../docs/README.md) · [Evidence](../evidence/README.md) · [Reproduction](../docs/replication.md)
 
 Start with [Cincinnati at Seattle](../cases/reds-mariners.md). Its archive ID is `m~6476d5be`. To see why the projected margin falls at 86 ms, follow that ID across three files.
 
@@ -23,4 +23,4 @@ Start with [Cincinnati at Seattle](../cases/reds-mariners.md). Its archive ID is
 
 [The SQL check](../tests/checkpoints.sql) looks backward from each checkpoint in the raw extract. The Python engine moves forward through messages. Both must give the same result for every field of every game and delay. This test assumes the chosen entries. The [synthetic reference](../tests/test_reference.py) separately exercises selection and tie-breaking.
 
-[Read the test cases](../tests/test_engine.py) · [Return to the study](../README.md)
+[Read the test cases](../tests/test_engine.py) · [Return to the MLB study](../docs/baseball.md)

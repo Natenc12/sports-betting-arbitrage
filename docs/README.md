@@ -1,6 +1,6 @@
-# How the replay works
+# How the MLB replay works
 
-[Main study](../README.md) · [12 games](../cases/README.md) · [Sensitivity tests](sensitivity.md) · [Reproduction](replication.md)
+[Full investigation](../README.md) · [MLB study](baseball.md) · [12 games](../cases/README.md) · [Sensitivity tests](sensitivity.md) · [Reproduction](replication.md)
 
 **Each alert starts two different comparisons.** First, track the original two prices even if a competing book later offers more. Second, assume the first purchase went through and look for any eligible way to cover it. The original pair can fail the first test and still have a replacement in the second.
 

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="579" viewBox="0 0 860 579" role="img" aria-labelledby="title desc">
+<title id="title">The original pair and the fallback</title>
+<desc id="desc">Both at limits 21, 19, 18, 15, 9, 6, 2. Never worse 21, 18, 16, 13, 7, 4, 0. Both current 21, 19, 14, 10, 2, 1, 0. Both reported¹ 0, 0, 0, 0, 0, 1, 0. Any cover 21, 21, 19, 18, 16, 17, 11</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="579" fill="#f7f7f0"/>
+<text x="26.000" y="48.000" font-size="38" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">The original pair and the fallback</text>
+<g class="standard">
+<text x="28.000" y="86.000" font-size="20" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">At each checkpoint, how many of 21 games still had a usable price?</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="91.000" font-size="30" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">21 games across three leagues</text>
+</g>
+<text x="305.000" y="140.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">Alert</text>
+<text x="386.000" y="140.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">5 s</text>
+<text x="467.000" y="140.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">15 s</text>
+<text x="548.000" y="140.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">30 s</text>
+<text x="629.000" y="140.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">60 s</text>
+<text x="710.000" y="140.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">2 min</text>
+<text x="791.000" y="140.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">5 min</text>
+<text x="28.000" y="197.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Both at limits</text>
+<rect x="267.00000" y="158" width="76.00000" height="62" fill="#00665f"/>
+<text x="305.000" y="199.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">21</text>
+<rect x="348.00000" y="158" width="76.00000" height="62" fill="#00665f"/>
+<text x="386.000" y="199.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">19</text>
+<rect x="429.00000" y="158" width="76.00000" height="62" fill="#386a66"/>
+<text x="467.000" y="199.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">18</text>
+<rect x="510.00000" y="158" width="76.00000" height="62" fill="#386a66"/>
+<text x="548.000" y="199.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">15</text>
+<rect x="591.00000" y="158" width="76.00000" height="62" fill="#90b7ab"/>
+<text x="629.000" y="199.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">9</text>
+<rect x="672.00000" y="158" width="76.00000" height="62" fill="#90b7ab"/>
+<text x="710.000" y="199.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">6</text>
+<rect x="753.00000" y="158" width="76.00000" height="62" fill="#d9e9df"/>
+<text x="791.000" y="199.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">2</text>
+<text x="28.000" y="265.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Never worse</text>
+<rect x="267.00000" y="226" width="76.00000" height="62" fill="#00665f"/>
+<text x="305.000" y="267.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">21</text>
+<rect x="348.00000" y="226" width="76.00000" height="62" fill="#386a66"/>
+<text x="386.000" y="267.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">18</text>
+<rect x="429.00000" y="226" width="76.00000" height="62" fill="#386a66"/>
+<text x="467.000" y="267.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">16</text>
+<rect x="510.00000" y="226" width="76.00000" height="62" fill="#386a66"/>
+<text x="548.000" y="267.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">13</text>
+<rect x="591.00000" y="226" width="76.00000" height="62" fill="#90b7ab"/>
+<text x="629.000" y="267.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">7</text>
+<rect x="672.00000" y="226" width="76.00000" height="62" fill="#d9e9df"/>
+<text x="710.000" y="267.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">4</text>
+<rect x="753.00000" y="226" width="76.00000" height="62" fill="#e3e6df"/>
+<text x="791.000" y="267.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">0</text>
+<text x="28.000" y="333.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Both current</text>
+<rect x="267.00000" y="294" width="76.00000" height="62" fill="#00665f"/>
+<text x="305.000" y="335.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">21</text>
+<rect x="348.00000" y="294" width="76.00000" height="62" fill="#00665f"/>
+<text x="386.000" y="335.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">19</text>
+<rect x="429.00000" y="294" width="76.00000" height="62" fill="#386a66"/>
+<text x="467.000" y="335.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">14</text>
+<rect x="510.00000" y="294" width="76.00000" height="62" fill="#90b7ab"/>
+<text x="548.000" y="335.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">10</text>
+<rect x="591.00000" y="294" width="76.00000" height="62" fill="#d9e9df"/>
+<text x="629.000" y="335.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">2</text>
+<rect x="672.00000" y="294" width="76.00000" height="62" fill="#d9e9df"/>
+<text x="710.000" y="335.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">1</text>
+<rect x="753.00000" y="294" width="76.00000" height="62" fill="#e3e6df"/>
+<text x="791.000" y="335.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">0</text>
+<text x="28.000" y="401.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Both reported¹</text>
+<rect x="267.00000" y="362" width="76.00000" height="62" fill="#e3e6df"/>
+<text x="305.000" y="403.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">0</text>
+<rect x="348.00000" y="362" width="76.00000" height="62" fill="#e3e6df"/>
+<text x="386.000" y="403.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">0</text>
+<rect x="429.00000" y="362" width="76.00000" height="62" fill="#e3e6df"/>
+<text x="467.000" y="403.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">0</text>
+<rect x="510.00000" y="362" width="76.00000" height="62" fill="#e3e6df"/>
+<text x="548.000" y="403.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">0</text>
+<rect x="591.00000" y="362" width="76.00000" height="62" fill="#e3e6df"/>
+<text x="629.000" y="403.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">0</text>
+<rect x="672.00000" y="362" width="76.00000" height="62" fill="#d9e9df"/>
+<text x="710.000" y="403.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">1</text>
+<rect x="753.00000" y="362" width="76.00000" height="62" fill="#e3e6df"/>
+<text x="791.000" y="403.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">0</text>
+<text x="28.000" y="484.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Any cover</text>
+<rect x="267.00000" y="445" width="76.00000" height="62" fill="#00665f"/>
+<text x="305.000" y="486.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">21</text>
+<rect x="348.00000" y="445" width="76.00000" height="62" fill="#00665f"/>
+<text x="386.000" y="486.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">21</text>
+<rect x="429.00000" y="445" width="76.00000" height="62" fill="#00665f"/>
+<text x="467.000" y="486.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">19</text>
+<rect x="510.00000" y="445" width="76.00000" height="62" fill="#386a66"/>
+<text x="548.000" y="486.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">18</text>
+<rect x="591.00000" y="445" width="76.00000" height="62" fill="#386a66"/>
+<text x="629.000" y="486.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">16</text>
+<rect x="672.00000" y="445" width="76.00000" height="62" fill="#386a66"/>
+<text x="710.000" y="486.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">17</text>
+<rect x="753.00000" y="445" width="76.00000" height="62" fill="#90b7ab"/>
+<text x="791.000" y="486.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">11</text>
+<path d="M28 435 H830" stroke="#c7d4cd" stroke-width="2" fill="none"/>
+<text x="28.000" y="552.000" font-size="23" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">¹ Both current with new reports since the alert.</text>
+</svg>

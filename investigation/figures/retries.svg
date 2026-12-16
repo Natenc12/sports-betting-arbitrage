@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="383" viewBox="0 0 860 383" role="img" aria-labelledby="title desc">
+<title id="title">Every opening was covered</title>
+<desc id="desc">The 12 first-try covers earned $1.11. Seven positions needing retries lost $3.15. Combined net on unrounded values was negative $2.03.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="383" fill="#f7f7f0"/>
+<text x="28.000" y="51.000" font-size="39" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">Every opening was covered</text>
+<g class="standard">
+<text x="29.000" y="90.000" font-size="20" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">62 separate NBA games   ·   22 signals   ·   Assumed delay of 5 ms each way</text>
+</g>
+<g class="compact" display="none">
+<text x="29.000" y="94.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">22 signals in 62 separate NBA games</text>
+</g>
+<text x="28.000" y="150.000" font-size="26" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">3   No purchase</text>
+<path d="M281 132h19v19h-19Z" stroke="#425f5d" stroke-width="2" fill="none"/>
+<path d="M312 132h19v19h-19Z" stroke="#425f5d" stroke-width="2" fill="none"/>
+<path d="M343 132h19v19h-19Z" stroke="#425f5d" stroke-width="2" fill="none"/>
+<text x="828.000" y="150.000" font-size="31" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">$0.00</text>
+<text x="28.000" y="207.000" font-size="26" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">12   First try</text>
+<rect x="280.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="311.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="342.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="373.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="404.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="435.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="466.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="497.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="528.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="559.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="590.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<rect x="621.00000" y="188" width="21.00000" height="21" fill="#00665f"/>
+<text x="828.000" y="207.000" font-size="31" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">+$1.11</text>
+<text x="28.000" y="264.000" font-size="26" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">7   After a retry</text>
+<rect x="280.00000" y="245" width="21.00000" height="21" fill="#a63d1d"/>
+<rect x="311.00000" y="245" width="21.00000" height="21" fill="#a63d1d"/>
+<rect x="342.00000" y="245" width="21.00000" height="21" fill="#a63d1d"/>
+<rect x="373.00000" y="245" width="21.00000" height="21" fill="#a63d1d"/>
+<rect x="404.00000" y="245" width="21.00000" height="21" fill="#a63d1d"/>
+<rect x="435.00000" y="245" width="21.00000" height="21" fill="#a63d1d"/>
+<rect x="466.00000" y="245" width="21.00000" height="21" fill="#a63d1d"/>
+<text x="828.000" y="264.000" font-size="31" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">−$3.15</text>
+<rect x="0.00000" y="302" width="860.00000" height="81" fill="#14393c"/>
+<text x="28.000" y="353.000" font-size="28" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">19 positions covered</text>
+<text x="828.000" y="356.000" font-size="40" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="end">−$2.03</text>
+</svg>

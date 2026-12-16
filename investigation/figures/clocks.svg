@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="566" viewBox="0 0 860 566" role="img" aria-labelledby="title desc">
+<title id="title">Two clocks, two answers</title>
+<desc id="desc">At 0 ms, venue 32 and recorder 35. At 5 ms, venue 32 and recorder 35. At 10 ms, venue 29 and recorder 35. At 15 ms, venue 20 and recorder 32. At 25 ms, venue 12 and recorder 25. At 50 ms, venue 8 and recorder 12. At 100 ms, venue 5 and recorder 6.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="566" fill="#f7f7f0"/>
+<text x="28.000" y="51.000" font-size="39" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">Two clocks, two answers</text>
+<g class="standard">
+<text x="29.000" y="88.000" font-size="20" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Original NBA pairs still offered in the required size, out of 35 first alerts</text>
+</g>
+<g class="compact" display="none">
+<text x="29.000" y="94.000" font-size="30" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Pairs still visible out of 35 NBA alerts</text>
+</g>
+<circle cx="41.000" cy="138.000" r="10" fill="#00665f"/>
+<text x="63.000" y="147.000" font-size="26" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Venue time</text>
+<rect x="316.00000" y="128" width="20.00000" height="20" fill="#40577c"/>
+<text x="349.000" y="147.000" font-size="26" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Recorder time</text>
+<path d="M171.0 173V506" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<text x="171.000" y="540.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">0</text>
+<path d="M253.0 173V506" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<text x="253.000" y="540.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">5</text>
+<path d="M335.0 173V506" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<text x="335.000" y="540.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">10</text>
+<path d="M417.0 173V506" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<text x="417.000" y="540.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">15</text>
+<path d="M499.0 173V506" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<text x="499.000" y="540.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">20</text>
+<path d="M581.0 173V506" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<text x="581.000" y="540.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">25</text>
+<path d="M663.0 173V506" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<text x="663.000" y="540.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">30</text>
+<path d="M745.0 173V506" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<text x="745.000" y="540.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">35</text>
+<text x="137.000" y="206.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0 ms</text>
+<path d="M695.8 197H745.0" stroke="#90b7ab" stroke-width="5" fill="none"/>
+<circle cx="695.800" cy="197.000" r="10" fill="#00665f"/>
+<text x="676.800" y="206.000" font-size="26" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">32</text>
+<rect x="736.00000" y="188" width="18.00000" height="18" fill="#40577c"/>
+<text x="763.000" y="206.000" font-size="26" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">35</text>
+<text x="137.000" y="254.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">5 ms</text>
+<path d="M695.8 245H745.0" stroke="#90b7ab" stroke-width="5" fill="none"/>
+<circle cx="695.800" cy="245.000" r="10" fill="#00665f"/>
+<text x="676.800" y="254.000" font-size="26" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">32</text>
+<rect x="736.00000" y="236" width="18.00000" height="18" fill="#40577c"/>
+<text x="763.000" y="254.000" font-size="26" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">35</text>
+<text x="137.000" y="302.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">10 ms</text>
+<path d="M646.5999999999999 293H745.0" stroke="#90b7ab" stroke-width="5" fill="none"/>
+<circle cx="646.600" cy="293.000" r="10" fill="#00665f"/>
+<text x="627.600" y="302.000" font-size="26" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">29</text>
+<rect x="736.00000" y="284" width="18.00000" height="18" fill="#40577c"/>
+<text x="763.000" y="302.000" font-size="26" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">35</text>
+<text x="137.000" y="350.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">15 ms</text>
+<path d="M499.0 341H695.8" stroke="#90b7ab" stroke-width="5" fill="none"/>
+<circle cx="499.000" cy="341.000" r="10" fill="#00665f"/>
+<text x="480.000" y="350.000" font-size="26" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">20</text>
+<rect x="686.80000" y="332" width="18.00000" height="18" fill="#40577c"/>
+<text x="713.800" y="350.000" font-size="26" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">32</text>
+<text x="137.000" y="398.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">25 ms</text>
+<path d="M367.79999999999995 389H581.0" stroke="#90b7ab" stroke-width="5" fill="none"/>
+<circle cx="367.800" cy="389.000" r="10" fill="#00665f"/>
+<text x="348.800" y="398.000" font-size="26" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">12</text>
+<rect x="572.00000" y="380" width="18.00000" height="18" fill="#40577c"/>
+<text x="599.000" y="398.000" font-size="26" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">25</text>
+<text x="137.000" y="446.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">50 ms</text>
+<path d="M302.2 437H367.79999999999995" stroke="#90b7ab" stroke-width="5" fill="none"/>
+<circle cx="302.200" cy="437.000" r="10" fill="#00665f"/>
+<text x="283.200" y="446.000" font-size="26" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">8</text>
+<rect x="358.80000" y="428" width="18.00000" height="18" fill="#40577c"/>
+<text x="385.800" y="446.000" font-size="26" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">12</text>
+<text x="137.000" y="494.000" font-size="26" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">100 ms</text>
+<path d="M253.0 485H269.4" stroke="#90b7ab" stroke-width="5" fill="none"/>
+<circle cx="253.000" cy="485.000" r="10" fill="#00665f"/>
+<text x="234.000" y="494.000" font-size="26" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">5</text>
+<rect x="260.40000" y="476" width="18.00000" height="18" fill="#40577c"/>
+<text x="287.400" y="494.000" font-size="26" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">6</text>
+</svg>

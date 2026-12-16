@@ -1,0 +1,17 @@
+stat,batches_back,replaced,matched,current,mixed,new,lost,min_hours,median_hours
+receiving_yards,1,milestone,2905,19,60,43,2,7.89750000,23.99250000
+receiving_yards,1,under,2205,12,11,0,1,7.89750000,23.98138889
+receiving_yards,2,milestone,1744,10,49,42,3,16.84361111,32.02888889
+receiving_yards,2,under,1063,6,6,0,0,16.84361111,32.01722222
+rushing_yards,1,milestone,1571,6,21,18,3,7.89750000,23.99805556
+rushing_yards,1,under,1131,1,1,0,0,7.89750000,16.21611111
+rushing_yards,2,milestone,969,3,18,17,2,16.84361111,32.02944444
+rushing_yards,2,under,584,0,0,0,0,16.84361111,32.01861111
+receptions,1,milestone,3427,53,58,20,15,7.89750000,23.98472222
+receptions,1,under,3934,66,78,23,11,7.89750000,23.99250000
+receptions,2,milestone,1845,25,36,19,8,16.84361111,32.01861111
+receptions,2,under,2304,30,38,18,10,16.84361111,32.02611111
+passing_yards,1,milestone,1036,1,6,5,0,7.89750000,24.00194444
+passing_yards,1,under,707,0,0,0,0,7.89750000,23.99055556
+passing_yards,2,milestone,666,0,4,4,0,16.84361111,32.03000000
+passing_yards,2,under,347,0,0,0,0,16.84361111,32.01861111

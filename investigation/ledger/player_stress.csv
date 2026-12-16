@@ -1,0 +1,13 @@
+period,stat,window,selected,order,scenario,attempts,played,listed_cents,all_affected_cents,positive_if_affected,worst_one_cents,worst_batch_cents
+later,receptions,late,True,365_first,drift,22,22,2603,-1759,5,2355,1839
+later,receptions,late,True,365_first,backup,22,22,2603,-6815,4,1426,1313
+later,receptions,late,True,365_first,uncovered,22,22,2603,-106522,0,-3193,-16110
+later,receptions,late,True,365_last,drift,22,22,2603,-2019,3,2359,1722
+later,receptions,late,True,365_last,backup,22,22,2603,-23804,0,305,-3080
+later,receptions,late,True,365_last,uncovered,22,22,2603,-117878,0,-3877,-20572
+rank,receptions,late,True,365_first,drift,15,15,1359,-1699,2,1112,679
+rank,receptions,late,True,365_first,backup,15,15,1359,-5847,2,350,-151
+rank,receptions,late,True,365_first,uncovered,15,15,1359,-74894,0,-4556,-15465
+rank,receptions,late,True,365_last,drift,15,15,1359,-1764,2,1107,746
+rank,receptions,late,True,365_last,backup,15,15,1359,-14399,0,-346,-2977
+rank,receptions,late,True,365_last,uncovered,15,15,1359,-78106,0,-4870,-13325

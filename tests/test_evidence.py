@@ -281,7 +281,7 @@ class EvidenceTests(unittest.TestCase):
         self.assertNotIn("389 IDs", paragraph)
 
     def test_local_document_links(self):
-        for pattern in ("*.md", "cases/*.md", "docs/**/*.md", "evidence/*.md", "study/*.md"):
+        for pattern in ("*.md", "cases/*.md", "docs/**/*.md", "evidence/*.md", "study/*.md", "investigation/**/*.md"):
             for doc in ROOT.glob(pattern):
                 self.check_document(doc)
 

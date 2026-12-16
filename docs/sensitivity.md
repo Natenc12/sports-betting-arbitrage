@@ -1,6 +1,6 @@
-# Which assumptions change the result?
+# Which assumptions change the MLB result?
 
-[Main study](../README.md) · [Selection rules](README.md) · [Design history](design.md) · [All games](../cases/README.md)
+[Full investigation](../README.md) · [MLB study](baseball.md) · [Selection rules](README.md) · [Design history](design.md) · [All games](../cases/README.md)
 
 The number of alerts is highly sensitive to quote age and the backup requirement. A narrower finding held across three separate searches. At five seconds, no pair had both later reports and current boards at the original limits.
 
@@ -82,4 +82,4 @@ This comparison **fixes the original selections, ordering and times**. The reser
 
 At 60 seconds both rows leave [$51.94 exposed in Atlanta](../cases/padres-braves.md). The subtotals exclude that unresolved position. At five seconds, separately excluding the best game or the best UTC alert day reduced the half-cent subtotal to +$12.87 or +$10.95. These are conditional sums across hypothetical purchases. [Influence](../evidence/influence.csv) · [Amounts at each delay](../evidence/checkpoints.csv)
 
-[Back to the study](../README.md) · [Reproduce the comparisons](replication.md)
+[Back to the MLB study](baseball.md) · [Reproduce the comparisons](replication.md)

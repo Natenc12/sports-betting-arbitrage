@@ -1,0 +1,4 @@
+sample,games,states,observed_states,pair_games,extra_games,extra_states,extra_ms
+nba,115,13716680,13716570,50,0,0,0
+nhl,75,1367232,1366478,0,2,18,1126
+reserved,62,7291361,7291284,23,0,0,0

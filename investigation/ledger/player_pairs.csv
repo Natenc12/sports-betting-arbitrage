@@ -1,0 +1,12 @@
+stat,early_available,late_available,matched,games,games_early,games_late,weeks,early_ahead,late_ahead,min_lead_omit_week,early,late,both,early_above_2,late_above_2,early_grid_positive,late_grid_positive,early_only,late_only
+receptions,485,1885,316,78,22,6,17,10,2,15.000000,25,7,2,4,0,4,0,23,5
+passing_interceptions,151,265,139,91,21,6,16,11,1,13.000000,22,6,3,7,1,8,0,19,3
+passing_tds,272,352,214,139,18,10,18,9,2,5.000000,18,11,3,5,0,5,1,15,8
+rushing_attempts,121,314,49,42,0,0,15,0,0,0.000000,0,0,0,0,0,0,0,0,0
+longest_reception,214,759,66,44,0,0,17,0,0,0.000000,0,0,0,0,0,0,0,0,0
+receiving_yards,67,376,4,4,0,0,3,0,0,0.000000,0,0,0,0,0,0,0,0,0
+rushing_yards,43,210,5,4,0,1,4,0,1,-1.000000,0,1,0,0,1,0,1,0,1
+passing_yards,5,11,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0
+longest_rush,46,293,22,17,0,1,11,0,1,-1.000000,0,1,0,0,0,0,1,0,1
+longest_completion,28,169,20,19,0,0,13,0,0,0.000000,0,0,0,0,0,0,0,0,0
+attempts,102,189,43,39,1,0,16,1,0,0.000000,1,0,0,0,0,0,0,1,0

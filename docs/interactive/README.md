@@ -1,6 +1,6 @@
 # Optional offline replay
 
-[Read the study](../../README.md) · [All 12 games](../../cases/README.md) · [Methods](../README.md)
+[Read the MLB study](../baseball.md) · [All 12 games](../../cases/README.md) · [Methods](../README.md)
 
 The interactive version adds a time slider and a cost switch. The [Seattle case](../../cases/reds-mariners.md) and [all ten checkpoints](../../evidence/checkpoints.csv) are also available directly on GitHub.
 

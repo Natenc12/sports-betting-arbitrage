@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="554" viewBox="0 0 860 554" role="img" aria-labelledby="title desc">
+<title id="title">When the total is eight</title>
+<desc id="desc">All valid scores pay one or two claims. 0–2 pays 2. 3–5 pays 1. 4–6 pays 2. 1–0 pays 1. 5–4 pays 1. 2–0 pays 2. 5–3 pays 1. 6–4 pays 2.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="554" fill="#f7f7f0"/>
+<text x="28.000" y="50.000" font-size="40" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">When the total is eight</text>
+<g class="standard">
+<text x="29.000" y="88.000" font-size="20" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Vegas at Montreal   ·   Example final scores, shown as Montreal–Vegas</text>
+</g>
+<g class="compact" display="none">
+<text x="29.000" y="93.000" font-size="30" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Score order is Montreal–Vegas</text>
+</g>
+<text x="316.000" y="144.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">≤ 7 goals</text>
+<text x="530.000" y="144.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">8 goals</text>
+<text x="744.000" y="144.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">≥ 9 goals</text>
+<text x="28.000" y="216.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Vegas</text>
+<text x="28.000" y="248.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">by 2+</text>
+<rect x="212.00000" y="164" width="208.00000" height="117" fill="#d9e9df"/>
+<text x="316.000" y="215.000" font-size="38" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">0–2</text>
+<text x="316.000" y="253.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Two pay</text>
+<rect x="426.00000" y="164" width="208.00000" height="117" fill="#00665f"/>
+<text x="530.000" y="215.000" font-size="38" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">3–5</text>
+<text x="530.000" y="253.000" font-size="23" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Vegas by 2+</text>
+<rect x="640.00000" y="164" width="208.00000" height="117" fill="#d9e9df"/>
+<text x="744.000" y="215.000" font-size="38" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">4–6</text>
+<text x="744.000" y="253.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Two pay</text>
+<text x="28.000" y="339.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Either side</text>
+<text x="28.000" y="371.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">by one</text>
+<rect x="212.00000" y="287" width="208.00000" height="117" fill="#00665f"/>
+<text x="316.000" y="338.000" font-size="38" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">1–0</text>
+<text x="316.000" y="376.000" font-size="23" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Under 7½</text>
+<rect x="426.00000" y="287" width="208.00000" height="117" fill="#f5dccb"/>
+<text x="530.000" y="341.000" font-size="28" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">Impossible</text>
+<text x="530.000" y="376.000" font-size="24" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Even margin</text>
+<rect x="640.00000" y="287" width="208.00000" height="117" fill="#00665f"/>
+<text x="744.000" y="338.000" font-size="38" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">5–4</text>
+<text x="744.000" y="376.000" font-size="23" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Over 8½</text>
+<text x="28.000" y="462.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Montreal</text>
+<text x="28.000" y="494.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">by 2+</text>
+<rect x="212.00000" y="410" width="208.00000" height="117" fill="#d9e9df"/>
+<text x="316.000" y="461.000" font-size="38" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">2–0</text>
+<text x="316.000" y="499.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Two pay</text>
+<rect x="426.00000" y="410" width="208.00000" height="117" fill="#00665f"/>
+<text x="530.000" y="461.000" font-size="38" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">5–3</text>
+<text x="530.000" y="499.000" font-size="23" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Montreal by 2+</text>
+<rect x="640.00000" y="410" width="208.00000" height="117" fill="#d9e9df"/>
+<text x="744.000" y="461.000" font-size="38" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">6–4</text>
+<text x="744.000" y="499.000" font-size="23" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Two pay</text>
+</svg>

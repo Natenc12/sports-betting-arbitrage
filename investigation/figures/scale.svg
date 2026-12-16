@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="398" viewBox="0 0 860 398" role="img" aria-labelledby="title desc">
+<title id="title">Source files and separate workloads</title>
+<desc id="desc">SmartStake: 1,251,154,157 rows before filtering. Exchange recordings: 2,368,166,294 rows before filtering. Sportsbooks   ·   12 competitions: 9,368,825 price comparisons. NBA   ·   One benchmark pass: 4,931,317,180 candidate pair checks.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="398" fill="#f7f7f0"/>
+<rect x="0.00000" y="0" width="860.00000" height="5" fill="#00665f"/>
+<rect x="431.00000" y="30" width="1.00000" height="191" fill="#c7d4cd"/>
+<rect x="0.00000" y="239" width="860.00000" height="159" fill="#14393c"/>
+<rect x="431.00000" y="265" width="1.00000" height="107" fill="#638583"/>
+<g class="standard">
+<text x="30.000" y="51.000" font-size="19" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">SMARTSTAKE</text>
+<text x="30.000" y="117.000" font-size="52" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="start">1,251,154,157</text>
+<text x="30.000" y="151.000" font-size="21" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">rows before filtering</text>
+<text x="30.000" y="200.000" font-size="19" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Six datasets   ·   127 files</text>
+<text x="460.000" y="51.000" font-size="19" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">EXCHANGE RECORDINGS</text>
+<text x="460.000" y="117.000" font-size="52" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="start">2,368,166,294</text>
+<text x="460.000" y="151.000" font-size="21" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">rows before filtering</text>
+<text x="460.000" y="200.000" font-size="19" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">22 full hours   ·   All markets</text>
+<text x="30.000" y="298.000" font-size="44" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="start">9,368,825</text>
+<text x="30.000" y="335.000" font-size="23" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">price comparisons</text>
+<text x="30.000" y="370.000" font-size="18" fill="#c6ded5" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Sportsbooks   ·   12 competitions</text>
+<text x="460.000" y="298.000" font-size="44" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="start">4,931,317,180</text>
+<text x="460.000" y="335.000" font-size="23" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">candidate pair checks</text>
+<text x="460.000" y="370.000" font-size="18" fill="#c6ded5" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">NBA   ·   One benchmark pass</text>
+</g>
+<g class="compact" display="none">
+<text x="30.000" y="53.000" font-size="33" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">SmartStake</text>
+<text x="30.000" y="115.000" font-size="47" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="start">1,251,154,157</text>
+<text x="30.000" y="156.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">source rows</text>
+<text x="30.000" y="206.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">127 files</text>
+<text x="460.000" y="53.000" font-size="33" fill="#40577c" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Exchange</text>
+<text x="460.000" y="115.000" font-size="47" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="start">2,368,166,294</text>
+<text x="460.000" y="156.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">source rows</text>
+<text x="460.000" y="206.000" font-size="27" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">22 full hours</text>
+<text x="30.000" y="296.000" font-size="47" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="start">9,368,825</text>
+<text x="30.000" y="337.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">comparisons</text>
+<text x="30.000" y="374.000" font-size="27" fill="#c6ded5" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">12 competitions</text>
+<text x="460.000" y="296.000" font-size="47" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="start">4,931,317,180</text>
+<text x="460.000" y="337.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">pair checks</text>
+<text x="460.000" y="374.000" font-size="27" fill="#c6ded5" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">One NBA pass</text>
+</g>
+</svg>

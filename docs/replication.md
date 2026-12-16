@@ -1,6 +1,6 @@
-# Reproduce the study
+# Reproduce the MLB study
 
-[Main study](../README.md) · [Model and rules](README.md) · [Data dictionary](../evidence/README.md) · [Code guide](../study/README.md)
+[Full investigation](../README.md) · [MLB study](baseball.md) · [Model and rules](README.md) · [Data dictionary](../evidence/README.md) · [Code guide](../study/README.md)
 
 ## Replay the included history
 

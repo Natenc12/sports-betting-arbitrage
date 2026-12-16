@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="746" viewBox="0 0 860 746" role="img" aria-labelledby="title desc">
+<title id="title">Where the periodic screen found a gap</title>
+<desc id="desc">Men’s college basketball 1789 game IDs, 308 buffered, 34 checked. MLB 1155 game IDs, 205 buffered, 13 checked. College football 946 game IDs, 4 buffered, 0 checked. NHL 514 game IDs, 42 buffered, 6 checked. NBA 385 game IDs, 94 buffered, 8 checked. KBO 343 game IDs, 17 buffered, 5 checked. NFL 224 game IDs, 0 buffered, 0 checked. WNBA 179 game IDs, 39 buffered, 5 checked. Premier League 160 game IDs, 0 buffered, 0 checked. World Cup 104 game IDs, 3 buffered, 0 checked. Champions League 54 game IDs, 0 buffered, 0 checked. La Liga 40 game IDs, 0 buffered, 0 checked.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="746" fill="#f7f7f0"/>
+<path d="M28 148H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 191H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 234H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 277H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 320H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 363H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 406H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 449H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 492H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 535H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 578H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<path d="M28 621H832" stroke="#c7d4cd" stroke-width="1" fill="none"/>
+<rect x="0.00000" y="682" width="860.00000" height="64" fill="#d9e9df"/>
+<text x="28.000" y="724.000" font-size="28" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Total</text>
+<text x="548.000" y="724.000" font-size="28" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">5,893</text>
+<text x="688.000" y="724.000" font-size="28" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">712</text>
+<text x="830.000" y="724.000" font-size="28" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">71</text>
+<g class="standard">
+<text x="28.000" y="46.000" font-size="33" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">Where the periodic screen found a gap</text>
+<text x="29.000" y="79.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">One ID per event in the provider’s records. A game can have many comparisons.</text>
+<text x="28.000" y="128.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Competition</text>
+<text x="548.000" y="128.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Game IDs</text>
+<text x="688.000" y="128.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">With a gap</text>
+<text x="830.000" y="128.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Checked</text>
+<text x="28.000" y="177.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Men’s college basketball</text>
+<rect x="255.00000" y="163.14" width="212.00000" height="13.14" fill="#00665f"/>
+<text x="548.000" y="177.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">1,789</text>
+<text x="688.000" y="177.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">308</text>
+<text x="830.000" y="177.000" font-size="18" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">34</text>
+<text x="28.000" y="220.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">MLB</text>
+<rect x="255.00000" y="206.14" width="136.86976" height="13.14" fill="#00665f"/>
+<text x="548.000" y="220.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">1,155</text>
+<text x="688.000" y="220.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">205</text>
+<text x="830.000" y="220.000" font-size="18" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">13</text>
+<text x="28.000" y="263.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">College football</text>
+<rect x="255.00000" y="249.14" width="112.10285" height="13.14" fill="#00665f"/>
+<text x="548.000" y="263.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">946</text>
+<text x="688.000" y="263.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">4</text>
+<text x="830.000" y="263.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="306.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NHL</text>
+<rect x="255.00000" y="292.14" width="60.91001" height="13.14" fill="#00665f"/>
+<text x="548.000" y="306.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">514</text>
+<text x="688.000" y="306.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">42</text>
+<text x="830.000" y="306.000" font-size="18" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">6</text>
+<text x="28.000" y="349.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NBA</text>
+<rect x="255.00000" y="335.14" width="45.62325" height="13.14" fill="#00665f"/>
+<text x="548.000" y="349.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">385</text>
+<text x="688.000" y="349.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">94</text>
+<text x="830.000" y="349.000" font-size="18" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">8</text>
+<text x="28.000" y="392.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">KBO</text>
+<rect x="255.00000" y="378.14" width="40.64617" height="13.14" fill="#00665f"/>
+<text x="548.000" y="392.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">343</text>
+<text x="688.000" y="392.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">17</text>
+<text x="830.000" y="392.000" font-size="18" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">5</text>
+<text x="28.000" y="435.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NFL</text>
+<rect x="255.00000" y="421.14" width="26.54444" height="13.14" fill="#00665f"/>
+<text x="548.000" y="435.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">224</text>
+<text x="688.000" y="435.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0</text>
+<text x="830.000" y="435.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="478.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">WNBA</text>
+<rect x="255.00000" y="464.14" width="21.21185" height="13.14" fill="#00665f"/>
+<text x="548.000" y="478.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">179</text>
+<text x="688.000" y="478.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">39</text>
+<text x="830.000" y="478.000" font-size="18" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">5</text>
+<text x="28.000" y="521.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Premier League</text>
+<rect x="255.00000" y="507.14" width="18.96031" height="13.14" fill="#00665f"/>
+<text x="548.000" y="521.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">160</text>
+<text x="688.000" y="521.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0</text>
+<text x="830.000" y="521.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="564.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">World Cup</text>
+<rect x="255.00000" y="550.14" width="12.32420" height="13.14" fill="#00665f"/>
+<text x="548.000" y="564.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">104</text>
+<text x="688.000" y="564.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">3</text>
+<text x="830.000" y="564.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="607.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Champions League</text>
+<rect x="255.00000" y="593.14" width="6.39911" height="13.14" fill="#00665f"/>
+<text x="548.000" y="607.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">54</text>
+<text x="688.000" y="607.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0</text>
+<text x="830.000" y="607.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="650.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">La Liga</text>
+<rect x="255.00000" y="636.14" width="4.74008" height="13.14" fill="#00665f"/>
+<text x="548.000" y="650.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">40</text>
+<text x="688.000" y="650.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0</text>
+<text x="830.000" y="650.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+</g>
+<g class="compact" display="none">
+<text x="28.000" y="53.000" font-size="46" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">12 competitions</text>
+<text x="28.000" y="95.000" font-size="30" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Game IDs, gaps and checked decisions</text>
+<text x="28.000" y="138.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">League</text>
+<text x="548.000" y="138.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">IDs</text>
+<text x="688.000" y="138.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Gap</text>
+<text x="830.000" y="138.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Kept</text>
+<text x="28.000" y="177.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NCAAB</text>
+<rect x="240.00000" y="154.67" width="227.00000" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="177.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">1,789</text>
+<text x="688.000" y="177.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">308</text>
+<text x="830.000" y="177.000" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">34</text>
+<text x="28.000" y="220.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">MLB</text>
+<rect x="240.00000" y="197.67" width="146.55394" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="220.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">1,155</text>
+<text x="688.000" y="220.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">205</text>
+<text x="830.000" y="220.000" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">13</text>
+<text x="28.000" y="263.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NCAAF</text>
+<rect x="240.00000" y="240.67" width="120.03466" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="263.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">946</text>
+<text x="688.000" y="263.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">4</text>
+<text x="830.000" y="263.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="306.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NHL</text>
+<rect x="240.00000" y="283.67" width="65.21968" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="306.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">514</text>
+<text x="688.000" y="306.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">42</text>
+<text x="830.000" y="306.000" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">6</text>
+<text x="28.000" y="349.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NBA</text>
+<rect x="240.00000" y="326.67" width="48.85131" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="349.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">385</text>
+<text x="688.000" y="349.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">94</text>
+<text x="830.000" y="349.000" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">8</text>
+<text x="28.000" y="392.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">KBO</text>
+<rect x="240.00000" y="369.67" width="43.52208" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="392.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">343</text>
+<text x="688.000" y="392.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">17</text>
+<text x="830.000" y="392.000" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">5</text>
+<text x="28.000" y="435.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NFL</text>
+<rect x="240.00000" y="412.67" width="28.42258" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="435.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">224</text>
+<text x="688.000" y="435.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0</text>
+<text x="830.000" y="435.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="478.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">WNBA</text>
+<rect x="240.00000" y="455.67" width="22.71269" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="478.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">179</text>
+<text x="688.000" y="478.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">39</text>
+<text x="830.000" y="478.000" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">5</text>
+<text x="28.000" y="521.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">EPL</text>
+<rect x="240.00000" y="498.67" width="20.30184" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="521.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">160</text>
+<text x="688.000" y="521.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0</text>
+<text x="830.000" y="521.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="564.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">WORLDCUP</text>
+<rect x="240.00000" y="541.67" width="13.19620" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="564.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">104</text>
+<text x="688.000" y="564.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">3</text>
+<text x="830.000" y="564.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="607.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">UCL</text>
+<rect x="240.00000" y="584.67" width="6.85187" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="607.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">54</text>
+<text x="688.000" y="607.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0</text>
+<text x="830.000" y="607.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+<text x="28.000" y="650.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">LALIGA</text>
+<rect x="240.00000" y="627.67" width="5.07546" height="21.169999999999998" fill="#00665f"/>
+<text x="548.000" y="650.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">40</text>
+<text x="688.000" y="650.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">0</text>
+<text x="830.000" y="650.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">0</text>
+</g>
+</svg>

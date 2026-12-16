@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="416" viewBox="0 0 860 416" role="img" aria-labelledby="title desc">
+<title id="title">The scope of the investigation</title>
+<desc id="desc">Source rows, periodic price comparisons and benchmark work are different units. MLB player markets 621,391,637. Game lines in three leagues 371,813,323. NFL records on three dates 172,918,661. MLB lineup windows 85,030,536</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="416" fill="#f7f7f0"/>
+<rect x="0.00000" y="0" width="860.00000" height="5" fill="#00665f"/>
+<rect x="32.00000" y="141" width="393.33717" height="33" fill="#00665f"/>
+<rect x="32.00000" y="196" width="14.00000" height="14" fill="#00665f"/>
+<rect x="427.33717" y="141" width="234.55231" height="33" fill="#40577c"/>
+<rect x="32.00000" y="231" width="14.00000" height="14" fill="#40577c"/>
+<rect x="663.88948" y="141" width="108.01303" height="33" fill="#cc8b38"/>
+<rect x="448.00000" y="196" width="14.00000" height="14" fill="#cc8b38"/>
+<rect x="773.90250" y="141" width="52.09750" height="33" fill="#90b7ab"/>
+<rect x="448.00000" y="231" width="14.00000" height="14" fill="#90b7ab"/>
+<rect x="0.00000" y="271" width="860.00000" height="145" fill="#14393c"/>
+<rect x="428.00000" y="295" width="1.00000" height="97" fill="#688885"/>
+<g class="standard">
+<text x="32.000" y="43.000" font-size="15" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">SMARTSTAKE   /   SIX ARCHIVES</text>
+<text x="828.000" y="43.000" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">127 Parquet files   ·   2026</text>
+<text x="30.000" y="112.000" font-size="66" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="start">1,251,154,157</text>
+<text x="828.000" y="106.000" font-size="22" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">source rows before filtering</text>
+<text x="56.000" y="209.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">MLB player markets</text>
+<text x="409.000" y="209.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">621,391,637</text>
+<text x="56.000" y="244.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Game lines in three leagues</text>
+<text x="409.000" y="244.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">371,813,323</text>
+<text x="472.000" y="209.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">NFL records on three dates</text>
+<text x="825.000" y="209.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">172,918,661</text>
+<text x="472.000" y="244.000" font-size="17" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">MLB lineup windows</text>
+<text x="825.000" y="244.000" font-size="18" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">85,030,536</text>
+<text x="33.000" y="325.000" font-size="39" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="start">9,368,825</text>
+<text x="33.000" y="357.000" font-size="21" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">price comparisons</text>
+<text x="33.000" y="387.000" font-size="17" fill="#c6ded5" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">12 competitions in periodic scans</text>
+<text x="447.000" y="325.000" font-size="39" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="start">4,931,317,180</text>
+<text x="447.000" y="357.000" font-size="21" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">pair checks</text>
+<text x="447.000" y="387.000" font-size="17" fill="#c6ded5" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">One NBA benchmark pass</text>
+</g>
+<g class="compact" display="none">
+<text x="30.000" y="51.000" font-size="33" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">SmartStake   ·   127 files</text>
+<text x="27.000" y="117.000" font-size="66" fill="#123837" font-family="Georgia,serif" font-weight="bold" text-anchor="start">1,251,154,157 rows</text>
+<text x="57.000" y="209.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">MLB players</text>
+<text x="409.000" y="209.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">621.4M</text>
+<text x="57.000" y="244.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Game lines</text>
+<text x="409.000" y="244.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">371.8M</text>
+<text x="473.000" y="209.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">NFL ticks</text>
+<text x="825.000" y="209.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">172.9M</text>
+<text x="473.000" y="244.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">MLB lineups</text>
+<text x="825.000" y="244.000" font-size="29" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">85.0M</text>
+<text x="33.000" y="314.000" font-size="29" fill="#c6ded5" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Retail scans</text>
+<text x="33.000" y="360.000" font-size="44" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="start">9,368,825</text>
+<text x="33.000" y="393.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">comparisons</text>
+<text x="447.000" y="314.000" font-size="29" fill="#c6ded5" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">NBA benchmark</text>
+<text x="447.000" y="360.000" font-size="44" fill="#f7f7f0" font-family="Georgia,serif" font-weight="bold" text-anchor="start">4,931,317,180</text>
+<text x="447.000" y="393.000" font-size="29" fill="#f7f7f0" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">pair checks</text>
+</g>
+</svg>

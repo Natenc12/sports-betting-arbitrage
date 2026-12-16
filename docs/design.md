@@ -1,6 +1,6 @@
-# When the research decisions were made
+# When the MLB research decisions were made
 
-[Main study](../README.md) · [Methods](README.md) · [Sensitivity tests](sensitivity.md) · [Cases](../cases/README.md)
+[Full investigation](../README.md) · [MLB study](baseball.md) · [Methods](README.md) · [Sensitivity tests](sensitivity.md) · [Cases](../cases/README.md)
 
 This is a retrospective measurement study. It uses the baseball portion of an earlier multi-sport investigation. The sample, headline counts and one temporary price reversal were known before this standalone implementation. There is no untouched test set. No model is tuned for returns.
 

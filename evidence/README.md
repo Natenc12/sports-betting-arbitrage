@@ -1,6 +1,6 @@
-# Data and attribution
+# MLB data and attribution
 
-[Main study](../README.md) · [Game pages](../cases/README.md) · [Methods](../docs/README.md) · [Column guide](#reading-the-files)
+[Full investigation](../README.md) · [MLB study](../docs/baseball.md) · [Game pages](../cases/README.md) · [Methods](../docs/README.md) · [Column guide](#reading-the-files)
 
 For a first look, compare the [ten checkpoints](checkpoints.csv) with [the first later report for each price](next.csv). The [full ledger](intervals.csv) shows the changes between those snapshots.
 

@@ -1,0 +1,15 @@
+sport,kind,tests,both,eligible,anchors,any_depth,free,fee03,fee05,fresh1,equal_ms,fresh60,qty25,qty100,episodes,maker_attempts
+counter-strike,margin,13,10,10,867,0,0,0,0,0,0,0,0,0,0,9
+mlb,margin,173,173,172,14473,14,10,10,10,6,0,51,1,0,5,63
+mlb,total,312,309,306,7485,1,1,1,1,1,0,3,0,0,1,21
+ufc,method,26,26,26,5924,12,24,12,12,8,0,13,9,0,3,178
+ufc,total,29,29,29,2618,0,0,0,0,0,0,0,0,0,0,145
+world-cup-final,exact_exclusive,272,272,272,252507,0,0,0,0,0,0,0,0,0,0,5
+world-cup-final,exact_no,2,2,2,1435,107,1354,998,53,0,0,63,24,20,4,0
+world-cup-final,exact_yes,2,2,2,1679,0,0,0,0,0,0,0,0,0,0,0
+world-cup-final,margin,111,100,100,72107,0,0,0,0,0,0,0,0,0,0,0
+world-cup-final,stat,321,320,317,5500,0,0,0,0,0,0,0,0,0,0,43
+world-cup-final,three_exclusive,22,22,22,48357,42,135,55,41,37,1,41,37,33,6,19
+world-cup-final,three_no,8,8,8,29728,740,9218,1319,572,485,1,606,475,214,88,0
+world-cup-final,three_yes,8,8,8,30164,33,782,182,32,27,0,38,29,23,10,0
+world-cup-final,total,147,147,147,55004,3,2,2,2,2,0,2,0,0,1,47

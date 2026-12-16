@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="516" viewBox="0 0 860 516" role="img" aria-labelledby="title desc">
+<title id="title">How much extra cost erased the best month?</title>
+<desc id="desc">Half a cent per dollar leaves $12.05. A full cent leaves a loss of $15.36.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}</style>
+<rect x="0.00000" y="0" width="860.00000" height="516" fill="#f7f7f0"/>
+<g class="standard">
+<text x="30.000" y="45.000" font-size="32" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">How much extra cost erased the best month?</text>
+<text x="31.000" y="80.000" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Fixed 54 games after a $30 bill. Costs vary per dollar of payout.</text>
+</g>
+<g class="compact" display="none">
+<text x="27.000" y="49.000" font-size="41" fill="#123837" font-family="Georgia,serif" font-weight="normal" text-anchor="start">The best month after data</text>
+<text x="28.000" y="91.000" font-size="29" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start">Same games at different costs</text>
+</g>
+<path d="M105 392.0H827" stroke="#c7d4cd" stroke-width="1.6" fill="none" stroke-dasharray="4 5"/>
+<text x="94.000" y="400.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">−$20</text>
+<path d="M105 307.0H827" stroke="#123837" stroke-width="1.6" fill="none"/>
+<text x="94.000" y="315.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$0</text>
+<path d="M105 222.0H827" stroke="#c7d4cd" stroke-width="1.6" fill="none" stroke-dasharray="4 5"/>
+<text x="94.000" y="230.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$20</text>
+<path d="M105 137.0H827" stroke="#c7d4cd" stroke-width="1.6" fill="none" stroke-dasharray="4 5"/>
+<text x="94.000" y="145.000" font-size="24" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="end">$40</text>
+<text x="112.000" y="447.000" font-size="25" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">0¢</text>
+<text x="270.750" y="447.000" font-size="25" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">0.25¢</text>
+<text x="429.500" y="447.000" font-size="25" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">0.5¢</text>
+<text x="588.250" y="447.000" font-size="25" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">0.75¢</text>
+<text x="747.000" y="447.000" font-size="25" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">1¢</text>
+<text x="430.000" y="493.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">Cost per dollar of payout</text>
+<path d="M112.0 139.29013524175002L569.0648153318197 307.0" stroke="#00665f" stroke-width="5" fill="none"/>
+<path d="M569.0648153318197 307.0L747.0 372.2893960668805" stroke="#a63d1d" stroke-width="5" fill="none"/>
+<circle cx="112.000" cy="139.290" r="8" fill="#00665f"/>
+<text x="128.000" y="125.290" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">+$39.46</text>
+<circle cx="429.500" cy="255.790" r="8" fill="#00665f"/>
+<text x="425.500" y="229.790" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">+$12.05</text>
+<circle cx="747.000" cy="372.289" r="8" fill="#a63d1d"/>
+<text x="725.000" y="388.289" font-size="29" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">−$15.36</text>
+<circle cx="569.065" cy="307.000" r="9" fill="#123837"/>
+<path d="M569.0648153318197 294V213" stroke="#425f5d" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<text x="569.065" y="196.000" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">Break-even at 0.72¢</text>
+</svg>
