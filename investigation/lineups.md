@@ -26,6 +26,8 @@ Most disputes, 2,294, involved games whose local start date differed from the UT
 
 **Interpretation.** A date or game-key mismatch would explain this pattern. The provider’s internal process is unknown. The return calculations below use the independent grades. In a May–June subset of 181 entries with both sources, switching grades changed seven win/loss labels and moved the return from −7.56% to −5.94%.
 
+**Later follow-up.** The [baseball data audit](../audit/README.md) uses a separate one-minute sample. In 441 player pairs, one archive game ID covered games on consecutive dates. Archive grades reversed the ranking of two fixed forecasts in that subset. Across all 3,306 pairs the ranking held. Those scores recompute from [included data](../audit/hits.csv). This chapter’s identity joins stay omitted. [Methods](../audit/methods.md)
+
 [Statistics compared](ledger/grades.csv) · [All five date offsets](ledger/grade_dates.csv) · [Sources](sources.md)
 
 ## Could a lineup change predict a price move?

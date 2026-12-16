@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="412" viewBox="0 0 860 412" role="img" aria-labelledby="title desc">
+<title id="title">How often did the same two predictions get credit?</title>
+<desc id="desc">441 hitter comparisons across 55 pairs of games with reused IDs. The vertical scale runs from 50% to 80% correct. Repeat yesterday scores 75.5% with SmartStake and 55.1% with Retrosheet. Always predict a hit scores 65.1% with SmartStake and 64.2% with Retrosheet.</desc>
+<style>@media (max-width: 580px){.standard{display:none}.compact{display:inline}}@media (prefers-color-scheme: dark){.f-bg{fill:#0d1117}.s-bg{stroke:#0d1117}.f-ink{fill:#e6edf3}.s-ink{stroke:#e6edf3}.f-muted{fill:#9db0ad}.s-muted{stroke:#9db0ad}.f-grid{fill:#2e3b3a}.s-grid{stroke:#2e3b3a}.f-teal{fill:#4cc2b3}.s-teal{stroke:#4cc2b3}.f-rust{fill:#f0916c}.s-rust{stroke:#f0916c}}</style>
+<rect class="f-bg" width="860" height="412" fill="#f7f7f0"/>
+<path class="s-teal" d="M0 2H860" stroke="#00665f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path class="s-grid" d="M253 344.0 H607" stroke="#c7d4cd" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+<path class="s-grid" d="M253 260.0 H607" stroke="#c7d4cd" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+<path class="s-grid" d="M253 176.0 H607" stroke="#c7d4cd" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+<path class="s-grid" d="M253 92.0 H607" stroke="#c7d4cd" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+<path class="s-grid" d="M253 92 V344" stroke="#c7d4cd" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path class="s-grid" d="M607 92 V344" stroke="#c7d4cd" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path class="s-rust" d="M253 129.71L607 301.14" stroke="#a63d1d" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle class="f-rust s-bg" cx="253" cy="129.71" r="9" fill="#a63d1d" stroke="#f7f7f0" stroke-width="3"/>
+<circle class="f-rust s-bg" cx="607" cy="301.14" r="9" fill="#a63d1d" stroke="#f7f7f0" stroke-width="3"/>
+<path class="s-teal" d="M253 217.33L607 224.95" stroke="#00665f" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle class="f-teal s-bg" cx="253" cy="217.33" r="9" fill="#00665f" stroke="#f7f7f0" stroke-width="3"/>
+<circle class="f-teal s-bg" cx="607" cy="224.95" r="9" fill="#00665f" stroke="#f7f7f0" stroke-width="3"/>
+<g class="standard">
+<text class="f-ink" x="253.0" y="42.0" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">Archive grades</text>
+<text class="f-muted" x="253.0" y="67.0" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">SmartStake</text>
+<text class="f-ink" x="607.0" y="42.0" font-size="25" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">Box scores</text>
+<text class="f-muted" x="607.0" y="67.0" font-size="17" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">Retrosheet</text>
+<text class="f-muted s-bg" x="265.0" y="338.0" font-size="14" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start" stroke="#f7f7f0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">50%</text>
+<text class="f-muted s-bg" x="265.0" y="254.0" font-size="14" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start" stroke="#f7f7f0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">60%</text>
+<text class="f-muted s-bg" x="265.0" y="170.0" font-size="14" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start" stroke="#f7f7f0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">70%</text>
+<text class="f-muted s-bg" x="265.0" y="86.0" font-size="14" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="start" stroke="#f7f7f0" stroke-width="6" stroke-linejoin="round" paint-order="stroke">80%</text>
+<text class="f-rust" x="231.0" y="129.7" font-size="33" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">75.5%</text>
+<text class="f-rust" x="231.0" y="153.7" font-size="19" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Repeat yesterday</text>
+<text class="f-rust" x="629.0" y="301.1" font-size="33" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">55.1%</text>
+<text class="f-rust" x="629.0" y="325.1" font-size="19" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Repeat yesterday</text>
+<text class="f-teal" x="231.0" y="217.3" font-size="33" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">65.1%</text>
+<text class="f-teal" x="231.0" y="241.3" font-size="19" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Always predict a hit</text>
+<text class="f-teal" x="629.0" y="225.0" font-size="33" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">64.2%</text>
+<text class="f-teal" x="629.0" y="249.0" font-size="19" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Always predict a hit</text>
+<text class="f-muted" x="430.0" y="386.0" font-size="18" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">441 comparisons with reused IDs   ·   55 pairs of games   ·   204 hitters</text>
+</g>
+<g class="compact" display="none">
+<text class="f-ink" x="253.0" y="56.0" font-size="34" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">Archive grades</text>
+<text class="f-ink" x="607.0" y="56.0" font-size="34" fill="#123837" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">Box scores</text>
+<text class="f-rust" x="231.0" y="129.7" font-size="45" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">75.5%</text>
+<text class="f-rust" x="231.0" y="163.7" font-size="29" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Repeat</text>
+<text class="f-rust" x="629.0" y="301.1" font-size="45" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">55.1%</text>
+<text class="f-rust" x="629.0" y="335.1" font-size="29" fill="#a63d1d" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Repeat</text>
+<text class="f-teal" x="231.0" y="217.3" font-size="45" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">65.1%</text>
+<text class="f-teal" x="231.0" y="251.3" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="end">Always hit</text>
+<text class="f-teal" x="629.0" y="225.0" font-size="45" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">64.2%</text>
+<text class="f-teal" x="629.0" y="259.0" font-size="29" fill="#00665f" font-family="Arial,sans-serif" font-weight="bold" text-anchor="start">Always hit</text>
+<text class="f-muted" x="430.0" y="389.0" font-size="28" fill="#425f5d" font-family="Arial,sans-serif" font-weight="normal" text-anchor="middle">441 comparisons with reused game IDs</text>
+</g>
+</svg>

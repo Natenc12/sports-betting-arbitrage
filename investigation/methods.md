@@ -34,7 +34,7 @@ Each study applies four rules in order. I fixed them before reading the outcome 
 - **Eligibility.** Check game, teams, time, player and contract rules before comparing prices. Some screens remove games with later identity conflicts or use a closed catalog. That gives historical knowledge a real-time observer would lack.
 - **Discovery.** Use only messages received by the candidate time. Freeze the first qualifying decision under the stated rule. A new age limit or third-book requirement can select a different opportunity. Do not subtract the results as if the same cases were nested.
 - **Execution.** A price carried forward, a new report, uninterrupted availability and a successful purchase are four different facts. [The MLB histories](../cases/README.md) show why even a brief interruption matters. The exchange replay separates receipt, simulated travel, release, acknowledgment and retry.
-- **Grading.** Use compatible settlement assumptions. Separate missing information from a documented refusal. Show how much was left exposed and, where possible, what the actual score paid. The [independent grade audit](lineups.md) caught errors a comparison to the source’s own labels could miss.
+- **Grading.** Use compatible settlement assumptions. Separate missing information from a documented refusal. Show how much was left exposed and, where possible, what the actual score paid. The [independent grade audit](lineups.md) caught errors a comparison to the source’s own labels could miss. A [later test](../audit/README.md) found reused game IDs that reversed a forecast ranking in one subset.
 
 ## Costs and sampling
 

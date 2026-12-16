@@ -15,7 +15,7 @@ Source licenses apply to the corresponding data and extracts. I have not assigne
 
 > The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
 
-[Retrosheet's 2026 files](https://www.retrosheet.org/downloads/csvdownloads.html) provided the independent box scores and lineup records. See the [notice](https://www.retrosheet.org/notice.txt). The [lineup study](lineups.md) matched team, local date, player and statistic, removed ambiguous cases and compared grade revisions. [SmartStake’s lineup timing analysis](https://www.smartstake.app/learn/mlb-lineup-drops) informed the timing caveat.
+[Retrosheet's 2026 files](https://www.retrosheet.org/downloads/csvdownloads.html) provided the independent box scores and lineup records. See the [notice](https://www.retrosheet.org/notice.txt). The [lineup study](lineups.md) matched team, local date, player and statistic, removed ambiguous cases and compared grade revisions. The [baseball data audit](../audit/README.md) uses the same 18 MLB player prop files at revision `7cedfd3fe29f2de4f675039410a48160739323fc`, with [pinned digests](../audit/inputs.sha256). [SmartStake’s lineup timing analysis](https://www.smartstake.app/learn/mlb-lineup-drops) informed the timing caveat.
 
 ## Sportsbook history
 

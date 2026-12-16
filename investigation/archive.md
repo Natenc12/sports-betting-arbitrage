@@ -10,7 +10,7 @@
 
 | SmartStake dataset, 2026 | File dates | Files | Rows before screening | Research use |
 | --- | --- | ---: | ---: | --- |
-| MLB player props | Mar–Jul | 18 | 621,391,637 | [Player identity and grade audit](lineups.md) |
+| MLB player props | Mar–Jul | 18 | 621,391,637 | [Player identity and grade audit](lineups.md) · [Repeated game IDs](../audit/README.md) |
 | NFL odds ticks | Oct 4, 8, 18 | 3 | 172,918,661 | [Individual price updates](players.md) |
 | College football mainlines | Aug 27–Oct 31 | 40 | 172,700,424 | [Game prices](timing.md) |
 | MLB mainlines | Jun 30–Aug 7 | 37 | 149,734,016 | [Game prices and detailed cases](../docs/baseball.md) |

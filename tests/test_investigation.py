@@ -21,6 +21,11 @@ class ScopeTests(unittest.TestCase):
     def test_reader_can_open_the_studies_from_the_front_page(self):
         front = (ROOT / "README.md").read_text(encoding="utf-8")
         for page in (
+            "audit/README.md",
+            "audit/methods.md",
+            "audit/hits.csv",
+            "audit/games.csv",
+            "audit/starts.sql",
             "investigation/README.md",
             "investigation/archive.md",
             "investigation/retail.md",

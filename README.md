@@ -1,108 +1,76 @@
-# The second price
+# The Second Price
 
-**Can you buy both sides of a sports bet before the profit disappears?**
+**In 465 of 10,407 matched MLB records (4.5%), a betting archive and independent box scores disagreed on whether a hitter got a hit.**
 
-I ran **9,368,825 sportsbook comparisons across 12 competitions** in football, basketball, baseball, hockey and soccer. The 71 cases that passed my checks earned a simulated **+$93.15 before data costs**. In a separate NBA exchange test, every open position was covered and the strategy still lost **$2.03**.
+I found this while testing sports arbitrage. Before trusting a simulated profit, I wanted to know whether the bet really won and whether I could have bought it at that price. Here’s how to check both.
 
-**I wouldn’t fund a trading system on this evidence.** The sportsbook result assumes the first purchase succeeds. The exchange replay shows what can go wrong on the second. I used historical recordings and placed no orders.
+[Baseball data audit](audit/README.md) · [NBA order replay](investigation/orders/README.md) · [Full multi-sport study](investigation/README.md)
 
-[Research guide](investigation/README.md) · [Every NBA decision](investigation/orders/README.md) · [75 evidence tables](investigation/ledger/README.md) · [66 study designs](investigation/protocols/README.md) · [Methods](investigation/methods.md)
+## A night game and a day game with the same ID
 
-## What the second purchase cost
+[SmartStake’s MLB archive](https://huggingface.co/datasets/SmartStake/mlb-player-props) lists two Seattle–Texas games under `m~019f63ae`. Here’s how it recorded Brandon Nimmo’s hits compared with [Retrosheet’s box scores](audit/methods.md#primary-file). The dates link to a second check at Baseball Almanac.
 
-Buy the cheaper side first. Once it’s confirmed, buy the cheapest contract that guarantees at least one payout, even if that locks in a loss.
+| Game in Texas | Archive | Retrosheet |
+| --- | ---: | ---: |
+| [April 7, 2026](https://www.baseball-almanac.com/box-scores/boxscore.php?boxid=202604070TEX) | 0 | 0 |
+| [April 8, 2026](https://www.baseball-almanac.com/box-scores/boxscore.php?boxid=202604080TEX) | 0 | **2** |
 
-I developed the rule on 115 NBA games, where it earned a simulated **+$6.97**. Two dates with no recorded fee accounted for $5.15. I fixed the settings before examining exchange prices for **62 different games**. The repeat produced 22 signals in 13 games on 10 dates. Three opening orders failed. The other 19 positions cost $134.37 and paid $133, for **−$2.03 after the reserve**.
+A forecast of “no hit” on April 8 gets credit in the archive. Nimmo had two hits.
 
-![Three of 22 simulated openings failed. Twelve first-try covers earned $1.11. Seven positions needing retries lost $3.15. The unrounded total was a $2.03 loss.](investigation/figures/retries.svg)
+Both games started on April 8 in UTC. I found [55 pairs of games](audit/games.csv) on consecutive local dates with the same UTC date and the same archive ID. The data doesn’t reveal why.
 
-The result depends on a few games. Resampling whole dates 10,000 times gave a central 95% range of **−$6.26 to +$1.08**. That includes zero. The two samples shared some dates but no games. This is too little evidence to predict a long-run loss.
+**A check you can run.** [This SQL query](audit/starts.sql) flags IDs whose listed starts span more than six hours. In the matched sample, the sources disagreed on **14.0%** of flagged records (331 of 2,362) and **1.7%** of the rest (134 of 8,045). In [all 134 it missed](audit/README.md#what-the-time-check-missed), the archive’s hit count matched the player’s total the next local day. I’d verify outcomes against an independent game ID even when the check passes.
 
-I assumed five milliseconds each way, up to eight cover attempts, no added venue delay, all-or-nothing purchases and a reserve of half a cent per dollar of intended payout. Even at zero travel time the result was −$0.20. At 100 ms it was +$5.41, driven by one game. Real acceptance times and partial fills remain unknown.
+## When the grader changes the winner
 
-[Full NBA study](investigation/basketball.md) · [Trace all 22 signals](investigation/orders/README.md#all-22-decisions) · [Replay code](investigation/nba.py) · [Reproduce the result](investigation/orders/README.md#run-the-replay)
+Across those 55 game pairs, 204 players started on both days at least once. That gave me **441 comparisons**. The archive repeated the exact hit total every time. Retrosheet showed a different total in 292.
 
-### Lakers at Spurs, November 27
+I chose a forecast that would benefit from repeated results. **Repeat yesterday** predicts a hit if the player got one yesterday according to Retrosheet, and no hit otherwise. **Always predict a hit** says yes every time. Only the source used to score today changes.
 
-Two signals worth **+$0.34** after the reserve at their opening prices ended at **−$1.64**, with both positions covered.
+![In 441 comparisons with a reused game ID, repeating yesterday scored 75.5% with archive grades and 55.1% with independent box scores. Always predicting a hit scored 65.1% and 64.2% respectively.](audit/reversal.svg)
 
-| Simulated step | Total-points position | Winning-margin position |
-| --- | --- | --- |
-| Opening purchase at 5 ms | 7 shares | 5 shares |
-| Cover attempt at 15 ms | Price held, only 4 of 7 shares available | Price rose from 62¢ to 88.9¢ |
-| Substitute cover at 50 ms | 92.9¢ a share | 86¢ a share |
-| Net after reserve | −$0.68 | −$0.96 |
+**The ranking reversed only in that group.** Across [all 3,306 comparisons](audit/README.md#score-the-same-forecasts-twice), always predicting a hit won under both scoring methods.
 
-A price chart alone would miss the first failure. I chose this game after seeing the results because it accounts for most of the loss. [Work through the two trades](investigation/basketball.md#one-game-two-failures)
+[10,407 matched records](audit/hits.csv) · [Rebuild from source](audit/methods.md) · [Earlier audit of 42,655 statistics](investigation/lineups.md)
 
-## Some buyers did get both sides
+> The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
 
-I matched the NBA signals to [completed purchases by other traders](investigation/receipts.md). In **35 buyer–signal pairs**, the buyer took equal quantities on both sides. Each pair had a positive minimum after recorded fees, **+$9.77 in total**. The 12 unequal pairs had individual minimums totaling −$52.24. Across all 47 pairs, the individual minimums summed to **−$42.48** before rounding the groups.
+## Could I actually buy the second bet?
 
-Giving my simulation the [first successful buyers’ prices](investigation/receipts.md#could-the-replay-have-received-their-prices) would shrink the $2.03 loss to five cents. That assumes I could take their place in line. Failed attempts are invisible, so the chance of success is unknown.
+I looked for pairs of bets that would pay more than they cost whichever team won. In a Lakers–Spurs replay, the second price held steady, but [only four of seven shares remained](investigation/basketball.md#one-game-two-failures). A retry turned a projected **13¢ gain into a 68¢ loss**.
 
-## What five seconds of silence means
+A rule chosen on 115 NBA games produced 22 alerts in 13 of 62 different games. The simulator opened 19 positions. I kept those positions, the fees and a reserve of half a cent per dollar of payout fixed.
 
-In a [three-league replay](investigation/timing.md), 19 of 21 alerts still met both price limits after five seconds. None had a fresh qualifying report on both prices.
+| Same 19 NBA positions | Simulated net |
+| --- | ---: |
+| Buy both sides at the prices shown at the alert | **+$2.29** |
+| Buy one side, wait for confirmation, then buy the other | **−$2.03** |
 
-Look at the [12 baseball alerts](docs/baseball.md). Only 2 of 24 prices had any message within five seconds. Among the 22 that updated within five minutes, the median wait was **60.07 seconds**. In 75 earlier five-second windows from six of those games, both prices never reported together. The other six games had no comparable window. Silence alone can’t tell us whether a price was still available.
+The replay assumed five milliseconds each way and required each order to fill in full. Resampling whole dates gave a central 95% range of −$6.26 to +$1.08 for the second row. **I wouldn’t fund a trading system on this evidence.** No live orders were placed.
 
-[Reporting cadence](docs/cadence.md) · [12 MLB game histories](cases/README.md) · [Seattle drops and recovers within a second](cases/reds-mariners.md)
+[Trace all 22 alerts](investigation/orders/README.md) · [What other traders bought](investigation/receipts.md) · [NBA study](investigation/basketball.md)
 
-## The scale behind the decisions
+## The wider investigation
 
-![1,251,154,157 SmartStake source rows and 2,368,166,294 exchange recording rows. Separate tests made 9,368,825 sportsbook comparisons and 4,931,317,180 pair checks per NBA benchmark pass.](investigation/figures/scale.svg)
+The sportsbook search narrowed **9,368,825 comparisons across 12 competitions** to [71 decisions that passed a schedule check](investigation/retail.md). The [source inventory](investigation/archive.md) covers 1.25 billion SmartStake rows and 2.37 billion exchange records across studies. Many describe the same events and prices.
 
-Those counts overlap. They measure the data and the work of searching it. In the [sportsbook screen](investigation/retail.md), 5,893 game IDs yielded 712 with a price gap, 78 with a qualifying backup and **71** that also passed a separate schedule check.
+| Question | Evidence |
+| --- | --- |
+| Did any strategy hold up? | [Research guide](investigation/README.md) · [Sportsbook search](investigation/retail.md) · [Data costs](investigation/costs.md) |
+| Did both prices survive five seconds? | [Three-league replay](investigation/timing.md) · [Baseball results](docs/baseball.md) · [12 game histories](cases/README.md) |
+| Would a different approach help? | [Hockey payout proof](investigation/scores.md) · [Soccer and exchange tests](investigation/exchanges.md) · [C++ speed test](investigation/compute.md) |
+| How was the research done? | [Methods](investigation/methods.md) · [66 study designs](investigation/protocols/README.md) · [75 evidence tables](investigation/ledger/README.md) |
 
-The three-league replay screened **112,407,210** pregame records. A separate 22-hour exchange sample yielded **72,530,789** messages for the baseball and soccer tests. A search for portfolios covering every final score examined 22,375,273 exchange price states. In the [C++ benchmark](investigation/compute.md), 4.93 billion pair checks took a median 23.77 seconds on one laptop thread. That measures search speed. It says nothing about when a venue would accept an order.
+## Run the two examples
 
-[Source audit](investigation/archive.md) · [1,510 inputs (43.6 GB) and 574 result files](investigation/archive.md#the-wider-project-files)
+These commands use the included files and Python 3.9 or later. Run them from the repository root.
 
-<details>
-<summary>All 12 sportsbook competitions, including the zeros</summary>
+```sh
+python3 -m audit
+python3 -m audit.index
+python3 -m investigation.nba --signal S16
+```
 
-| Competition | Game IDs | Comparisons | With a gap | Checked decisions |
-| --- | ---: | ---: | ---: | ---: |
-| Men’s college basketball | 1,789 | 1,556,389 | 308 | 34 |
-| MLB | 1,155 | 737,996 | 205 | 13 |
-| College football | 946 | 3,469,211 | 4 | 0 |
-| NHL | 514 | 402,402 | 42 | 6 |
-| NBA | 385 | 706,438 | 94 | 8 |
-| Korean baseball (KBO) | 343 | 128,722 | 17 | 5 |
-| NFL | 224 | 1,431,802 | 0 | 0 |
-| WNBA | 179 | 382,794 | 39 | 5 |
-| English Premier League | 160 | 299,347 | 0 | 0 |
-| World Cup | 104 | 33,429 | 3 | 0 |
-| Champions League | 54 | 152,689 | 0 | 0 |
-| La Liga | 40 | 67,606 | 0 | 0 |
-| **All 12** | **5,893** | **9,368,825** | **712** | **71** |
+[Reproduction guide](investigation/replication.md) · [How to check the timing data](docs/cadence.md) · [All sources and terms](investigation/sources.md)
 
-[Every period and competition](investigation/ledger/competitions.csv)
-
-</details>
-
-## What each study found
-
-| Study | For the strategy | Against it |
-| --- | --- | --- |
-| [Sportsbooks across 12 competitions](investigation/retail.md) | 71 checked decisions earned **+$93.15** before data costs, or +$57.00 with twice the reserve | Men’s college basketball supplied $52.56 of the $93.15. On a separate, looser 95-case screen, forcing the next cover turned +$61.63 into −$31.33 |
-| [Paying for the data](investigation/costs.md) | The best of 114 monthly windows, picked in hindsight, kept **+$12.05** after a $30 bill | A one-cent reserve turned it into −$15.36 |
-| [Every possible score](investigation/scores.md) | Four Vegas–Montreal prices covered every score for **+$13.93** if all settled on the same final score including overtime and shootout | The recorder showed those prices for 22 ms. With a one-second hold only one order filled, leaving a −$1.42 minimum |
-| [Exchanges and soccer](investigation/exchanges.md) | The loosest quote-age check left **+$3.40** on 25 cross-exchange cases | Stricter versions gave −$0.63 and −$0.71. In a separate test, 167 soccer matches turned +$29.53 on paper into **−$54.46** |
-| [Combat sports and esports](investigation/exchanges.md#other-directions-worth-checking) | Five MMA fights gave +$4.02 at the next observation | Two fights rechecked six hours later gave −$2.21. In 15 categories, 106 of 107 buy gaps had warning signs |
-| [NFL player markets](investigation/players.md) | Receptions earned +$26.03 on $2,200 in weeks 10–18 | The rule came from season-wide summaries I had already seen |
-
-[Checking 42,655 MLB player statistics against box scores](investigation/lineups.md) exposed 2,302 disagreements. Of these, **2,291 matched the next local day**, suggesting a date or game-key mismatch.
-
-## Optional checks
-
-These commands use only local files. Run them from the repository root with Python 3.9 or newer.
-
-- `python3 -m investigation` checks the headline arithmetic.
-- `python3 -m investigation.nba` replays all 22 repeat NBA signals. Add `--signal S16` to follow the Lakers example order by order.
-- `python3 -m investigation.montreal` proves the hockey payout with exact fractions.
-- `python3 replay.py` recovers the 12 MLB alerts from 810,060 messages. `python3 -m study.cadence` checks the earlier windows.
-- `python3 -m unittest discover -s tests` runs the suite. Tests needing DuckDB, NumPy or a C++17 compiler skip without them.
-
-Restricted recordings and individual transaction histories stay outside this repository. [Replication guide](investigation/replication.md) · [Offline baseball replay with a time slider](docs/interactive/README.md)
+Baseball grades adapted from [SmartStake (2026), MLB Player Props](https://huggingface.co/datasets/SmartStake/mlb-player-props), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Checked December 16, 2026, at [revision `7cedfd3`](audit/methods.md).

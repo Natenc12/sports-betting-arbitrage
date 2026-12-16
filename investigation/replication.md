@@ -6,11 +6,13 @@ Everything in the [research guide](README.md) is readable on GitHub. The command
 
 ## Start here
 
-These five commands need only Python 3.9 or newer and the files in this repository. None of them uses the network.
+These seven commands need only Python 3.9 or newer and the files in this repository. None of them uses the network.
 
 ```sh
+python3 -m audit
+python3 -m audit.index
 python3 -m investigation
-python3 -m investigation.nba --signal S01
+python3 -m investigation.nba --signal S16
 python3 replay.py
 python3 -m investigation.montreal
 python3 -m study.cadence
@@ -18,6 +20,8 @@ python3 -m study.cadence
 
 | Command | What it shows | What it cannot show |
 | --- | --- | --- |
+| `python3 -m audit` | Recomputes the [repeated-ID scores](../audit/README.md) from [10,407 matched hitter-games](../audit/hits.csv) and prints the Brandon Nimmo case. | Why one archive ID covered two games, or how often that happens across the archive. |
+| `python3 -m audit.index` | Checks the [55 game pairs](../audit/games.csv) and compares disagreement rates on either side of the [six-hour threshold](../audit/starts.sql) from [the recorded starts](../audit/starts.csv). | The [neighboring-day checks](../audit/nearby.csv) require the original batting records. |
 | `python3 -m investigation` | Reconciles the headline figures with the evidence tables, then replays the NBA repeat test. It recomputes denominators, cross-checks related tables and stops on the first mismatch. | Whether a quoted price could have been bought. |
 | `python3 -m investigation.nba` | Replays the 22 repeat-test triggers at a fixed 5 ms each way from the [decision extract](orders/README.md). Add `--signal S16` to see the recorder’s decision times, limits, quantities, venue arrivals and charges for one signal. The total reconciles exactly to a net of **−$2.0339283**. `python3 -m investigation.decisions` prints the [decision table](orders/README.md#all-22-decisions). | The raw feed, which messages the recorder missed, lags that varied by order, and whether the venue would have accepted each order. |
 | `python3 replay.py` | Rebuilds the 12 [MLB alerts](../cases/README.md) from 810,060 included messages. [Baseball instructions](../docs/replication.md) | How often alerts occur across the full archive, because the extract was enriched with selected cases. |
@@ -30,6 +34,7 @@ The NBA replay is the most complete decision-level example. It fixes the delay a
 
 | Claim | What is here | Where the check stops |
 | --- | --- | --- |
+| [Repeated game IDs](../audit/README.md) | [Matched hitter-games](../audit/hits.csv), [scoring code](../audit/score.py) and [input digests](../audit/inputs.sha256) | Scores run here. Rebuilding the hits file needs the 18 source partitions and Retrosheet’s 2026 archive. [Methods](../audit/methods.md) |
 | [Source volume](archive.md) | File metadata for [127 SmartStake files](ledger/files.csv), [22 hourly recordings](ledger/recordings.csv) and [194 NFL file versions](ledger/versions.csv) | Totals and consistency are checkable here. Verifying original file contents requires those files. |
 | [Baseball](../docs/baseball.md) | [810,060 selected messages](../evidence/README.md), exact decision histories, renderer, full scan code and the [cadence comparison](../docs/cadence.md) | The included extract is deliberately enriched with selected cases. Estimating frequency requires the full source. |
 | [Three-league decisions](timing.md) | Fixture checks, eight screens, 972 decisions and 210 primary checkpoints | Rebuild from 101 public source files using the instructions below. |
@@ -51,7 +56,7 @@ python3 -m investigation.plots
 python3 -m unittest discover -s tests
 ```
 
-[The audit](audit.py) recomputes denominators and cross-checks tables. [The figure generator](plots.py) compares SVG content with the files in Git. Its optional `--write` flag regenerates the cross-sport figures.
+[The reconciliation check](audit.py) recomputes denominators and cross-checks tables. [The figure generator](plots.py) compares SVG content with the files in Git. Its optional `--write` flag regenerates the cross-sport figures.
 
 | To inspect | Run |
 | --- | --- |
@@ -91,6 +96,12 @@ Either way, the checks below then run offline.
 .venv/bin/python -m investigation.montreal
 .venv/bin/python -m investigation.demo
 .venv/bin/python -m unittest discover -s tests
+```
+
+The optional [baseball audit rebuild](../audit/methods.md) needs Python 3.11 or newer and DuckDB. Point it at a directory holding the files in [inputs.sha256](../audit/inputs.sha256). It verifies the four CSV files in `audit/` byte for byte without changing the repository and prints counts for the five- and fifteen-minute sensitivities.
+
+```sh
+.venv/bin/python -m audit.rebuild DIRECTORY
 ```
 
 No program in this repository installs packages, downloads data or sends orders on its own. The only download step is the explicit [baseball source fetch](../docs/replication.md#rebuild-the-full-scan).

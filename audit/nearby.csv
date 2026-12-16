@@ -1,0 +1,5 @@
+review,utc_day_later,disagreements,games,prev_available,prev_equal,next_available,next_equal,both_available,both_prev_equal,both_next_equal,prev_with_pa,prev_with_pa_equal,next_with_pa,next_with_pa_equal
+0,0,1,1,0,0,1,1,0,0,0,0,0,1,1
+0,1,133,23,98,35,133,133,98,35,98,96,33,130,130
+1,0,156,58,156,156,110,38,110,110,38,151,151,107,37
+1,1,175,61,144,55,175,175,144,55,144,144,55,171,171

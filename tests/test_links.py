@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDERS = ("cases", "docs", "study", "evidence", "investigation")
+FOLDERS = ("audit", "cases", "docs", "study", "evidence", "investigation")
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
 HEADING = re.compile(r" {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
 HTML_ANCHOR = re.compile(r"<a\b[^>]*?\b(?:id|name)=\"([^\"]+)\"")
@@ -166,6 +166,7 @@ FIXTURE = {
     "docs/page.md": '## [Linked heading](../README.md)\n<a id="custom"></a>\n'
     "[back](../README.md#home)\n[ref]: missing-ref.md\n",
     "docs/figure.svg": "<svg/>",
+    "audit/methods.md": "[table](absent.csv)\n",
     "docs/data.parquet": "",
     "notes/unpublished.md": "[skip](nowhere.md)\n",
     "../outside.md": "# Outside\n",
@@ -200,6 +201,7 @@ class LinkTests(unittest.TestCase):
         self.assertCountEqual(
             [(source, link) for source, _, link, _ in found],
             [
+                ("audit/methods.md", "absent.csv"),
                 ("README.md", "docs/gone.md"),
                 ("README.md", "docs/lost.svg"),
                 ("README.md", "docs/page.md#nowhere"),
