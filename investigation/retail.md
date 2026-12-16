@@ -1,6 +1,6 @@
 # The 12-competition sportsbook screen
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 **9,368,825 comparisons yielded 78 first decisions.** The first number counts repeated observations of markets. The second counts distinct game IDs under the break-even backup rule. Seven failed a separate schedule check.
 

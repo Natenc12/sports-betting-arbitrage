@@ -1,6 +1,6 @@
 # Did anyone actually buy both sides?
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 **Yes.** The recorded purchases show that some traders completed profitable pairs. They also show why counting wins alone is misleading. Of 47 matched address–signal pairs, **43 had a positive minimum payoff** after the recorded fees. The four other pairs outweighed them.
 

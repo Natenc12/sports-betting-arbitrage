@@ -1,6 +1,6 @@
 # What the box scores caught
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 **Of 2,302 disputed player statistics, 2,291 matched the next local day.** Checking the archive’s own win labels would have missed the problem. They agreed with its own statistics.
 

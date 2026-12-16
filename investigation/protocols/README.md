@@ -1,6 +1,6 @@
 # The research designs
 
-[The second price](../../README.md) · [Research guide](../README.md) · [Methods](../methods.md)
+[Labels & Fills](../../README.md) · [Research guide](../README.md) · [Methods](../methods.md)
 
 These 66 design records show what was already known when a test was proposed. They include the initial player-market work, the game and lineup studies, and 52 plans from the final decision study.
 

@@ -1,6 +1,6 @@
 # Where the evidence came from
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md) · [NBA decisions](orders/README.md) · [Reproduction guide](replication.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md) · [NBA decisions](orders/README.md) · [Reproduction guide](replication.md)
 
 The dates, rules and charges below describe the December 2026 research snapshot. Source links identify the material used, including historical versions where available. A later download can differ. The [reproduction guide](replication.md) distinguishes the checks this repository supports from those requiring additional recordings. Each published table and extract is a transformed summary or a limited selection. None contains a raw source file.
 

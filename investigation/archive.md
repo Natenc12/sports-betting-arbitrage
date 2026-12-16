@@ -1,6 +1,6 @@
 # What the source files count
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 **The 127 SmartStake files contain 1,251,154,157 rows before filtering.** They span six SmartStake datasets used in different parts of the project. The files occupy 5,211,476,347 bytes in compressed Parquet form. Each has a different SHA-256 digest. The same price can still appear many times.
 

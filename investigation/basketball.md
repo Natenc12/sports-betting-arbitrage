@@ -1,8 +1,8 @@
 # What a second attempt costs
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
-A seller offers a contract paying $1 if a team wins. Another offers a contract paying $1 if the other team wins or loses by fewer than four points. With common overtime and settlement rules, **at least one pays**. Sometimes both do. The test gives credit for just one payout.
+On Polymarket, one seller offers a contract paying $1 if a team wins. Another offers a contract paying $1 if the other team wins or loses by fewer than four points. With common overtime and settlement rules, **at least one pays**. Sometimes both do. The test gives credit for just one payout.
 
 The opening price is only half the decision. After buying one side, would you pay a worse price to make sure you were covered? In a repeat test on **62 different NBA games**, only 13 produced a signal. Across those games, securing the second side cost more than the original opportunities were worth.
 
@@ -11,9 +11,20 @@ The opening price is only half the decision. After buying one side, would you pa
 **In brief**
 
 - A rule chosen on 115 games earned a simulated **+$6.97** there. On 62 different games at the same assumed 5 ms each way it returned **−$2.03**, a loss of 1.51% on $134.37 spent.
-- All 19 openings were covered. The 12 covered on the first attempt gained $1.11. The seven that needed a retry lost $3.15.
+- Three of 22 signals never opened. All 19 positions that opened ended covered. The 12 covered on the first try gained $1.11 together. The seven that needed a retry lost $3.15.
 - Every planned stress test at 5 ms stayed negative. The one profitable delay setting, 100 ms, rests on a single game.
 - [Four decision files](orders/README.md) let a reader replay all 22 signals and recompute every dollar by hand.
+
+## Price on the screen versus a purchase
+
+Suppose both orders went through at the prices on the screen. The 19 positions that opened in the replay would have made **+$2.29**. This gives the comparison a common set of positions. We only know which 19 after running the replay.
+
+Two tests show why the $4.33 shortfall, calculated before rounding, cannot be attributed to the wait between orders alone.
+
+- **Remove network delay.** With zero extra travel time, [two of the 22 signals](ledger/retries.csv) never opened and four needed another attempt to cover. Even at the same timestamp, the recorder and venue can tell different stories about the available price or quantity.
+- **Send both orders together.** At five milliseconds each way the [simultaneous rule](ledger/basketball.csv) opened positions on all 22 signals. After fees, reserve and retries it lost **$2.99**. This rule could buy one side even when the cheaper order failed.
+
+In the replay, an order that met the size and price tests paid its submitted limit. Giving the buyer every recorded price improvement reduced the sequential loss from $2.03 to $1.41. The [22-signal extract](orders/README.md) lets you check the sequential orders at five milliseconds. The other settings are summaries.
 
 ## How the rule earned a second test
 

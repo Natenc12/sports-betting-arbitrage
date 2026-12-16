@@ -1,6 +1,6 @@
 # What was left after paying for data?
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 **The best $100 month left $12.05, about 11 cents per ticket.** This was the result of choosing the billing dates, competitions and markets with hindsight. Raising the cost reserve on the same purchases changed the result to a $15.36 loss.
 

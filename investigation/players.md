@@ -1,6 +1,6 @@
 # The NFL clue that started the study
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 A receiver either finishes with 49 yards or fewer, or reaches 50. One book might list **under 49½ yards** while another lists **50 or more**. Those two descriptions cover every yardage total. A comparison based only on identical market names can miss the pair entirely.
 

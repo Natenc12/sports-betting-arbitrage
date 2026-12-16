@@ -1,6 +1,6 @@
 # What changes when size is visible?
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 An exchange shows how many shares are offered at a price. A sportsbook price history often leaves that out. Visible quantity gives the replay a stricter test. It still leaves open who got to buy first.
 

@@ -1,8 +1,8 @@
 # One ID, two games
 
-[The Second Price](../README.md) · [Reproduce the audit](methods.md) · [55 game pairs](games.csv) · [10,407 hitter-games](hits.csv) · [Scoring code](score.py)
+[Labels & Fills](../README.md) · [Reproduce the audit](methods.md) · [55 game pairs](games.csv) · [10,407 hitter-games](hits.csv) · [Scoring code](score.py)
 
-The [SmartStake MLB player props guide](https://huggingface.co/datasets/SmartStake/mlb-player-props) recommends using `game_id` to group and grade records. In the 2026 release I checked, a single ID sometimes covered two games. The easiest way to see the consequence is to follow six hitters through a night game and the next afternoon’s game.
+The [SmartStake MLB player props guide](https://huggingface.co/datasets/SmartStake/mlb-player-props) recommends using `game_id` to group and grade records. In the 2026 release I checked, a single ID sometimes covered two games. If you trusted that ID, a prediction could earn credit even when the player did the opposite.
 
 > The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
 
@@ -10,7 +10,7 @@ The [SmartStake MLB player props guide](https://huggingface.co/datasets/SmartSta
 
 Seattle played at Texas on [April 7](https://www.baseball-almanac.com/box-scores/boxscore.php?boxid=202604070TEX) and [April 8](https://www.baseball-almanac.com/box-scores/boxscore.php?boxid=202604080TEX). The linked Baseball Almanac pages provide an independent cross-check. Both games started on April 8 in UTC, at 00:05 and 18:35. Retrosheet identifies them as `TEX202604070` and `TEX202604080`. The archive lists both under `m~019f63ae`.
 
-Six starting hitters met the matching criteria on both days. Each cell shows **April 7 → April 8** in hits.
+The [matching rules](methods.md#primary-file) retained six hitters who started both games. Each cell shows **April 7 → April 8** in hits.
 
 | Hitter | Archive | Box scores |
 | --- | ---: | ---: |
@@ -25,7 +25,9 @@ For Nimmo, the archive agrees with the first game. For Rodríguez, it agrees wit
 
 ## Score the same forecasts twice
 
-For each hitter who started on consecutive local dates for the same team against the same opponent, ask whether he got a hit in the second game.
+One *hitter-game* is one starting hitter in one game. Of 24,611 graded groups of quotes, 10,407 matched a hitter-game under the [exact-start rules](methods.md#primary-file).
+
+I paired starts on consecutive local dates for the same hitter, team and opponent. That gave 3,306 pairs. I then split the pairs by whether the archive reused the game ID. The question in both groups was whether the hitter got a hit in the second game.
 
 - **Repeat yesterday** predicts yes if the hitter got a hit in the first game, according to Retrosheet.
 - **Always predict a hit** predicts yes for everyone.
@@ -61,7 +63,7 @@ This check uses quotes exactly one minute before scheduled start. The ranking al
 
 ## A check to run before training a model
 
-1. **Inspect identifiers.** The [SQL query](starts.sql) flags a game ID when its earliest and latest listed start times differ by more than six hours. That marked 165 of 1,168 IDs for review. All 55 pairs above qualify by construction once you see their starts are 17 hours 25 minutes to 23 hours apart. The other 110 flags do not establish ID reuse.
+1. **Inspect identifiers.** The [SQL query](starts.sql) flags a game ID when its earliest and latest listed start times differ by more than six hours. That marked 165 of 1,168 IDs for review. The 55 known pairs started between 17 hours 25 minutes and 23 hours apart, so the rule catches them automatically. The 110 other flags need separate checks.
 2. **Match games independently.** Confirm clubs, local date and start time against another game identifier. Handle doubleheaders and suspended games separately.
 3. **Regrade outcomes.** A check that the archive’s win flag agrees with its own hit total passed for every graded group here. An independent box score can still disagree with both.
 
@@ -75,11 +77,16 @@ These rates describe the matched sample. The six-hour rule is an exploratory way
 
 ## What the time check missed
 
-In **all 134** disagreements on unflagged IDs, the archive’s hit total exactly matched that player’s box score on the next local date. Among the 98 with records on both neighboring dates, 98 matched the next day and 35 matched the day before. Requiring a plate appearance on the next day left 131 exact matches out of 131.
+I looked at neighboring dates after finding the disagreements. In **all 134** cases the screen missed, the archive’s hit total exactly matched that player’s total on the following local date. Among the 98 with records on both neighboring dates, 98 matched the next day and 35 matched the day before. Requiring a plate appearance on the next day left 131 exact matches out of 131.
 
-The direction can change. Among flagged disagreements, 175 starts fell a day later in UTC than locally. All 175 totals matched the next local day. For the other 156, the local and UTC dates agreed. All 156 matched the previous day.
+The direction depended on the start time among the 331 flagged disagreements.
 
-These comparisons came after finding the disagreements. Hit counts such as zero and one recur often. They give a reason to check which game a result belongs to, without proving how the archive assigned it. [Counts and denominators](nearby.csv) · [Matching rules](methods.md#checking-neighboring-dates)
+| Game date in UTC | Exact match to the archive |
+| --- | --- |
+| One day later than local | All 175 matched the next local day |
+| Same as local | All 156 matched the previous local day |
+
+Zero and one are common hit totals, and one value can agree with both dates. The pattern calls for an independent check of game identity. The archive doesn’t tell us how it assigned the result. [Counts and denominators](nearby.csv) · [Matching rules](methods.md#checking-neighboring-dates)
 
 ## Follow the evidence
 

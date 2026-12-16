@@ -1,6 +1,6 @@
 # What a two-ticket search misses
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 **The cleanest exception was a hockey game.** Four prices could collectively cover every possible final score. Throw away any one of the four and some score loses. The recorder showed all four prices together for a single 22-millisecond price-state interval. That figure describes the recorder's view only. The full price history is omitted, and the interval does not measure how long all four purchases were possible at the venue. The market had a one-second order delay.
 

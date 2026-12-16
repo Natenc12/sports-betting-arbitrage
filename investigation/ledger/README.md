@@ -1,6 +1,6 @@
 # Evidence by question
 
-[The second price](../../README.md) · [Research guide](../README.md) · [Sources](../sources.md) · [NBA decisions](../orders/README.md) · [Reproduction guide](../replication.md)
+[Labels & Fills](../../README.md) · [Research guide](../README.md) · [Sources](../sources.md) · [NBA decisions](../orders/README.md) · [Reproduction guide](../replication.md)
 
 These **75 CSV tables** contain 8,077 rows of file information, selected public cases and numerical results. Each link opens a table directly on GitHub. The following extracts sit outside this count. The [MLB extract](../../evidence/README.md) contains the message-level history for the detailed baseball replay. The [NBA decision extract](../orders/README.md) records every simulated attempt for the 22 repeat-test triggers at 5 ms. Its total equals the `stress` value of −2.0339283 in the reserved, cheaper-first, 5 ms row of `basketball`. The [hockey example](../scores.md#the-four-ticket-hockey-case) includes selected prices and sizes for one four-claim portfolio.
 

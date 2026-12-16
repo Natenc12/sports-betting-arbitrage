@@ -2,9 +2,11 @@
 
 [What a second attempt costs](../basketball.md) · [Where the evidence came from](../sources.md#exchange-books-and-prices) · [Evidence tables](../ledger/README.md)
 
-These four tables reconstruct every decision in the [repeat NBA test](../basketball.md#the-repeat-test) at the primary setting of 5 ms each way. They cover all 22 signals, including the three openings that failed. With them a reader can follow each simulated order, see the cover prices available when it was chosen and recompute every dollar by hand.
+Start with [the Lakers–Spurs example](../basketball.md#one-game-two-failures). In one signal, there were too few contracts. In the next, the price changed. The four tables here let you follow every order behind those two results and the other 20 signals.
 
-Everything here comes from a historical simulation run offline on archived recordings. No order was placed. No brokerage, account or exchange order log exists for these decisions, and none is included. The source recordings stay outside the repository.
+The [NBA rule](../basketball.md#the-repeat-test) buys the cheaper side first. A *cover* is a second contract that guarantees at least one payout together with the first. It can still cost enough to lock in a loss. The replay assumes five milliseconds of travel each way.
+
+Every order here is simulated. The original market recordings stay outside the repository. The files let you check how the simulator handled these 22 signals, including the three that never opened. They cannot show whether the recorder missed other opportunities.
 
 | File | One row per | What it shows |
 | --- | --- | --- |

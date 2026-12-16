@@ -1,6 +1,6 @@
 # How much speed did the search need?
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 **The recorded price search fit comfortably on a laptop.** The harder constraint was what happened after a price was spotted. Even a perfect search cannot make two different purchases arrive together.
 

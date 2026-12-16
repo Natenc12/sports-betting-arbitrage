@@ -1,6 +1,6 @@
 # Did the second price survive five seconds?
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
 **Nineteen of 21 pairs still looked profitable after five seconds. None had two new qualifying price reports.** Both statements can be true because an archive carries a price forward until it records a new one. The zero has to be read against how often these prices were reported at all. For the MLB selections, a new message within five seconds was rare, so this test cannot separate a price that stayed on offer from one that was withdrawn.
 

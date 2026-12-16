@@ -1,8 +1,8 @@
 # Five seconds in Major League Baseball
 
-[The second price](../README.md) · [Three-league comparison](../investigation/timing.md) · [All 12 games](../cases/README.md)
+[Labels & Fills](../README.md) · [Three-league comparison](../investigation/timing.md) · [All 12 games](../cases/README.md)
 
-This chapter follows the baseball part of the wider price replay from source messages to individual decisions. Every chart and game history is readable here on GitHub.
+This chapter checks how long quoted prices lasted. For the separate question of whether a hitter’s result was recorded correctly, see [the baseball grading audit](../audit/README.md).
 
 **Five seconds after 12 MLB arbitrage alerts, all 12 pairs still looked profitable. None had a new report on both prices.**
 

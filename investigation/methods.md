@@ -1,10 +1,14 @@
 # What would count as evidence of an edge?
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md)
 
-A profitable pair has to do three things. Its settlement rules must cover the outcomes. Both purchases have to go through at a workable size. Enough must be left after the bad attempts to pay for finding the next one.
+I would fund a strategy only if the evidence supported all three claims.
 
-The research passed the first test in many settings. Some completed purchases also passed the second. **The records do not justify funding a system on the third.** I treat that as a decision under uncertainty. The positive results and the strongest objections are set out below with their own denominators.
+1. **Coverage.** The contracts pay enough in every allowed outcome under compatible settlement rules.
+2. **Execution.** Both orders can go through at the required prices and quantities.
+3. **Profit after costs.** The gains cover failed attempts, fees and the cost of finding more opportunities.
+
+The [hockey example](scores.md#the-four-ticket-hockey-case) proves coverage for four prices. [Completed purchases](receipts.md) show that some traders obtained both sides. We cannot see all the failed attempts. **I couldn’t establish a repeatable profit after costs.**
 
 ## Start with a payout
 
@@ -52,7 +56,7 @@ Several results point toward an edge. Each one is measured on its own sample, so
 | --- | --- |
 | [The checked sportsbook decisions were positive in all three windows.](retail.md#same-rule-on-other-dates) | The 71 checked decisions made about $93 in total at the half-cent reserve and stayed positive in every window at one cent. Both purchases are assumed to succeed, and no data bill is charged. The window that set the rule was examined first. The two earlier windows tested it retrospectively on the same source. |
 | [All 35 equal-size matched pairs had positive minima.](receipts.md#which-part-was-profitable) | They summed to +$9.77 after recorded fees. Copying completed purchases excludes failed attempts. The 12 unequal pairs summed to −$52.24, so unequal quantities left meaningful exposure. |
-| [The separate NBA sample lost just $2.03 at 5 ms.](basketball.md#the-repeat-test) | Its 22 signals came from games fixed before their exchange prices were examined. Resampling whole dates gave a central 95% range of −$6.26 to +$1.08. That range includes zero. It supports declining to fund. It cannot show that the long-run return is negative. |
+| [The separate NBA sample lost just $2.03 at 5 ms.](basketball.md#the-repeat-test) | Its 22 signals came from games fixed before their exchange prices were examined. Resampling whole dates gave a central 95% range of −$6.26 to +$1.08. That range includes zero. The true long-run return could still be positive. |
 | [A more selective, larger subscription strategy made money.](costs.md) | At $200 and a higher entry reserve, one exploratory result retained $12.81, or 69 cents without its best day. One adverse refund took it to −$134.74. The best ordinary paid month left $12.05 after data at half a cent and lost $15.36 at one cent. That month is a separate hindsight search with a looser backup rule. |
 | [A four-ticket position covered all scores.](scores.md#the-four-ticket-hockey-case) | The payout can be proved exactly. Availability through the venue hold is a different question. |
 | [Faster code can search billions of pairs.](compute.md) | The search was already fast on the recorded workload. Faster arithmetic cannot certify acceptance, clock alignment or a fee. |

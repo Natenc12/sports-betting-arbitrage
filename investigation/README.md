@@ -1,23 +1,25 @@
 # The sports arbitrage investigation
 
-[The second price](../README.md) · [Baseball data audit](../audit/README.md) · [Methods](methods.md) · [Data sources](sources.md) · [Evidence tables](ledger/README.md) · [NBA decisions](orders/README.md) · [Reproduction guide](replication.md)
+[Labels & Fills](../README.md) · [Baseball data audit](../audit/README.md) · [Methods](methods.md) · [Data sources](sources.md) · [Evidence tables](ledger/README.md) · [NBA decisions](orders/README.md) · [Reproduction guide](replication.md)
 
-A pair of prices can promise the same payout whichever side wins. This investigation asked what happens **between the first purchase and the second**. It followed that question across football, basketball, baseball, hockey, soccer and combat sports, through sportsbooks, exchanges and other traders’ completed purchases.
+Sports arbitrage means buying bets that together pay more than they cost whichever outcome occurs. The first purchase leaves you exposed until the other one goes through. I tested what happens in between, using historical prices from sportsbooks and exchanges.
 
-The research is exploratory. Every strategy test ran offline on historical recordings. I placed no orders. A separate chapter examines recorded purchases by other traders.
+**I would pass on funding a system.** Some price gaps survived the tests, but the case for repeatable profit depends on orders I can’t confirm. I placed no orders. The [completed purchases](receipts.md) study examines transactions by other traders.
 
 ## What the work showed
 
-**A price gap is useful only if the second purchase is still available in the quantity you need.** The clearest example comes from a repeat test on 62 NBA games.
+A rule chosen on 115 NBA games produced 22 signals in 13 of 62 different games. Three opening orders failed. The simulator eventually covered all 19 positions it opened by buying a second contract that guaranteed a payout.
 
-| Same 19 simulated NBA positions | Positions | Net after fees and reserve |
+| NBA simulation | Positions | Net after costs |
 | --- | ---: | ---: |
 | Both sides bought at the prices seen at the alert | 19 | +$2.29 |
 | Order by order, covered on the first try | 12 | +$1.11 |
 | Order by order, cover needed a retry | 7 | −$3.15 |
 | **Order by order, all positions** | **19** | **−$2.03** |
 
-Amounts are rounded after adding the individual results, so the displayed subtotals differ from the total by one cent. Every row uses the same fee rule and the same reserve of half a cent per dollar of payout. The order-by-order rows assume five milliseconds each way. Every position ended covered. The whole $4.33 difference comes from the seven positions whose first cover missed on price or size. At the alert prices those seven would have earned $1.18 together.
+The seven retries explain the full **$4.33 shortfall**. Those positions would have gained $1.18 at the displayed prices. They lost $3.15 instead. All totals use unrounded amounts, so the displayed numbers can differ by one cent.
+
+Both scenarios include fees and a reserve of half a cent per dollar of payout. The replay assumes five milliseconds each way and requires the whole order to fill at one price. A separate test [sent both orders at once](basketball.md#the-repeat-test). It opened 22 positions and lost $2.99. The difference between displayed prices and simulated purchases reflects more than sequencing.
 
 In [Lakers at Spurs](basketball.md#one-game-two-failures), signal S16 found its cover price unchanged with only four of the seven shares left. The retry on a substitute line turned a 13-cent gain into a 68-cent loss. A price chart alone would show nothing wrong.
 
@@ -41,20 +43,20 @@ Each row has its own sample, rules and costs. The amounts do not add.
 | [Combat sports and esports](exchanges.md#other-directions-worth-checking) | Five MMA fights gave +$4.02 at the next observation. Two fights rechecked six hours later gave −$2.21. In 15 categories, 106 of 107 buy gaps had warning signs. |
 | [NFL player markets](players.md) | Receptions earned +$26.03 on $2,200 in weeks 10–18. The rule came from season-wide summaries I had already seen. |
 
-**I would not fund a trading system on this evidence.** The positive results rest on assumed fills, hindsight choices or other traders’ successful purchases. The negative results rest on assumed delays and small samples. [Why pass when some results were positive?](methods.md#why-pass-when-some-results-were-positive)
+The positive results depend on assumed purchases, hindsight choices or other traders’ successful orders. Small samples and assumed delays also limit what the losses tell us. [Why pass when some results were positive?](methods.md#why-pass-when-some-results-were-positive)
 
 ## From price gaps to a baseball data problem
 
-Grading simulated MLB entries against independent box scores turned up a data problem. Of [42,655 player statistics](lineups.md), 2,302 disagreed with the box scores and 2,291 of those matched the player’s statistic on the next local day. Regrading 181 May–June entries changed seven outcomes and moved the return from −7.56% to −5.94%. Both versions lost money.
+I also tested a different idea. If a hitter moved up in the batting order, could I use that news to predict a price change? Those bets depended on the hitter’s actual result, so I checked the archived grades against independent box scores. Of [42,655 player statistics](lineups.md), 2,302 disagreed with the box scores and 2,291 of those matched the player’s statistic on the next local day. Regrading 181 May–June entries changed seven outcomes and moved the return from −7.56% to −5.94%. Both versions lost money.
 
-The [follow-up audit](../audit/README.md) uses another sample from the same baseball archive. It shows how two different games can end up under one ID and how that can change which forecast scores better. [Check the 55 pairs](../audit/games.csv) or run `python3 -m audit` from the repository root.
+A [follow-up audit](../audit/README.md) kept different start times separate. The archive sometimes grouped two games under one ID. Scoring against the archive reversed two forecasts’ ranking in that group alone. [Check the 55 pairs](../audit/games.csv) or run `python3 -m audit` from the repository root.
 
 > The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
 
 ## Three places to start
 
 - [Vegas at Montreal](scores.md#the-four-ticket-hockey-case) shows why a four-ticket payoff covers every score. Eight total goals and a one-goal margin cannot happen together.
-- [The NBA replication](basketball.md) follows a rule chosen on 115 games into 62 different games. Every opening was covered at the assumed five-millisecond delay. The net was negative.
+- [The NBA replication](basketball.md) follows a rule chosen on 115 games into 62 different games. Three signals never opened. The other 19 ended covered at a combined loss.
 - [The best billing month](costs.md) gives the strategy the benefit of hindsight. Its best $100 month could absorb about 22 more cents per $100 of payout.
 
 ```sh
@@ -63,7 +65,7 @@ python3 -m investigation.nba
 python3 -m investigation.costs --bps 100 --fee 30
 ```
 
-The NBA command replays all 22 repeat-test triggers from the [decision-level extract](orders/README.md), including the three that never opened. Add `--signal S16` to follow the Lakers example order by order. The [reproduction guide](replication.md#start-here) explains what each command prints and where its evidence stops.
+The NBA command replays [all 22 signals](orders/README.md), including the three failed openings. Add `--signal S16` to follow the Lakers example order by order. The [reproduction guide](replication.md#start-here) explains what each command prints and where its evidence stops.
 
 ## The research record
 

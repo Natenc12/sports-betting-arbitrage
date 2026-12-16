@@ -8,6 +8,8 @@ SmartStake (2026). [*MLB Player Props*](https://huggingface.co/datasets/SmartSta
 
 ## Run it
 
+**Choose what to verify.** The included rows are enough to check the forecast rankings and the six-hour rule. To check which players made the sample or which date a hit count matched, use the original files.
+
 From the repository root, these commands need only Python 3.9 or later.
 
 ```sh
@@ -49,7 +51,14 @@ A player can appear in several comparisons. Hitters in the same game share condi
 
 **Retrosheet.** Regular season, March 24 to June 24, 2026. Keep game number 0, drop suspended games and require one game for the two clubs that local date, which removes doubleheaders. Convert local starts to UTC by park time zone. Keep starters (`b_seq` 1) with a plate appearance whose normalized name maps to one Retrosheet ID and who appear once that date.
 
-**Join.** Lowercase each name, decompose accented letters and strip everything except ASCII letters and digits. Match the resulting name and the exact UTC start. Among the graded groups, drop a hitter-game reached by two archive rows, a box reached by two archive IDs, an archive game and start reaching two boxes, and any match lacking players from both clubs. One archive ID may still reach several boxes at different starts. That reuse is what the audit measures.
+**Match the games.** Lowercase names, decompose accented letters and keep only ASCII letters and digits. Match this name and the exact UTC start. Among graded groups, exclude ambiguous matches in four cases.
+
+- Two archive rows point to the same player in the same game.
+- Two archive IDs point to the same Retrosheet game.
+- One archive ID at one start time points to two Retrosheet games.
+- The matched starting hitters come from just one club.
+
+One archive ID can still point to two games **at different starts**. Keeping the starts separate lets the audit detect that reuse.
 
 The one-minute snapshot produced 26,652 groups across books. Of these, 2,041 lacked a usable grade, leaving 24,611 graded groups. Matching and exclusions retained 10,407 hitter-games in 761 games. Of those 10,407, 465 had different hit/no-hit grades.
 

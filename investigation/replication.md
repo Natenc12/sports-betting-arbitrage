@@ -1,18 +1,23 @@
 # How to check the results
 
-[The second price](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md) · [NBA decisions](orders/README.md) · [Sources](sources.md)
+[Labels & Fills](../README.md) · [Research guide](README.md) · [Evidence tables](ledger/README.md) · [NBA decisions](orders/README.md) · [Sources](sources.md)
 
 Everything in the [research guide](README.md) is readable on GitHub. The commands below are for readers who want to check a claim. Run them from the repository root. The programs work on local files. There is no live feed, account connection or order interface. The programs simulate the study’s orders. The [completed purchases](receipts.md) chapter also examines other people’s recorded trades.
 
 ## Start here
 
-These seven commands need only Python 3.9 or newer and the files in this repository. None of them uses the network.
+The first three commands check the homepage findings offline with Python 3.9 or newer. They use the supplied records. Rebuilding the baseball sample from the original files is [a separate check](../audit/methods.md#run-it).
 
 ```sh
 python3 -m audit
 python3 -m audit.index
-python3 -m investigation
 python3 -m investigation.nba --signal S16
+```
+
+Look for 465 disagreements, 134 missed by the time check, and a second order that found only four of the seven contracts requested. The following commands cover the wider study and also run offline.
+
+```sh
+python3 -m investigation
 python3 replay.py
 python3 -m investigation.montreal
 python3 -m study.cadence
@@ -23,12 +28,12 @@ python3 -m study.cadence
 | `python3 -m audit` | Recomputes the [repeated-ID scores](../audit/README.md) from [10,407 matched hitter-games](../audit/hits.csv) and prints the Brandon Nimmo case. | Why one archive ID covered two games, or how often that happens across the archive. |
 | `python3 -m audit.index` | Checks the [55 game pairs](../audit/games.csv) and compares disagreement rates on either side of the [six-hour threshold](../audit/starts.sql) from [the recorded starts](../audit/starts.csv). | The [neighboring-day checks](../audit/nearby.csv) require the original batting records. |
 | `python3 -m investigation` | Reconciles the headline figures with the evidence tables, then replays the NBA repeat test. It recomputes denominators, cross-checks related tables and stops on the first mismatch. | Whether a quoted price could have been bought. |
-| `python3 -m investigation.nba` | Replays the 22 repeat-test triggers at a fixed 5 ms each way from the [decision extract](orders/README.md). Add `--signal S16` to see the recorder’s decision times, limits, quantities, venue arrivals and charges for one signal. The total reconciles exactly to a net of **−$2.0339283**. `python3 -m investigation.decisions` prints the [decision table](orders/README.md#all-22-decisions). | The raw feed, which messages the recorder missed, lags that varied by order, and whether the venue would have accepted each order. |
+| `python3 -m investigation.nba` | Replays the 22 signals from the repeat test at a fixed 5 ms each way from the [decision extract](orders/README.md). Add `--signal S16` to see the recorder’s decision times, limits, quantities, venue arrivals and charges for one signal. The total reconciles exactly to a net of **−$2.0339283**. `python3 -m investigation.decisions` prints the [decision table](orders/README.md#all-22-decisions). | The raw feed, which messages the recorder missed, lags that varied by order, and whether the venue would have accepted each order. |
 | `python3 replay.py` | Rebuilds the 12 [MLB alerts](../cases/README.md) from 810,060 included messages. [Baseball instructions](../docs/replication.md) | How often alerts occur across the full archive, because the extract was enriched with selected cases. |
 | `python3 -m investigation.montreal` | Proves with exact fractions that the four [Vegas at Montreal](scores.md#the-four-ticket-hockey-case) prices cover every legal final score and that no smaller set does. The modeled minimum at 72 shares each is +$13.9348656. With NumPy installed it repeats the check with a second, independent algorithm. | Whether the four orders would have filled. The [selected observations](scores.md#the-four-ticket-hockey-case) suffice to reconstruct the one-second hold and repair, but the full recording is excluded. |
 | `python3 -m study.cadence` | Checks the 12 MLB alerts and compares six of them with 75 earlier windows in the same games. [Cadence results](../docs/cadence.md) | The remaining six MLB alerts have no eligible comparison. The [three-league result](timing.md) also includes nine college football alerts. |
 
-The NBA replay is the most complete decision-level example. It fixes the delay at 5 ms. The other delays in [basketball.csv](ledger/basketball.csv) remain summary results.
+The NBA replay reconstructs the sequential orders at 5 ms. The other delays and the simultaneous rule in [basketball.csv](ledger/basketball.csv) are summary results.
 
 ## What is reproducible?
 
